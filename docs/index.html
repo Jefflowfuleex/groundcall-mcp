@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GroundCall — Global Ground-Execution API for MCP, A2A &amp; A2H Agents</title>
+  <meta name="description" content="Software has Tool Call. The physical world has GroundCall. Global ground-execution layer for MCP, Google A2A, and Twilio A2H agents with deterministic USD pricing, country routing, and strict compliance screening." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">GC</span>
+        <span class="brand-name">GroundCall</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#routes">Routes</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#simulator">Simulator</a>
+        <a href="#quickstart">Quickstart</a>
+        <a href="#compliance">Compliance</a>
+        <a class="nav-pill" href="./.well-known/agent.json">Agent Card</a>
+        <a class="nav-pill nav-pill-dark" href="https://github.com/Jefflowfuleex/groundcall-mcp" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">MCP &middot; Google A2A &middot; Twilio A2H &middot; Sandbox Preview</div>
+        <h1>Software has Tool Call. The physical world has GroundCall.</h1>
+        <p class="hero-lead">
+          A global ground-execution API that lets AI agents discover country-routed runner coverage, run mandatory 5-category commercial compliance checks, calculate deterministic USD quotes, and dispatch verified physical-world tasks with structured English evidence.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#simulator">Run Quote &amp; Compliance Simulator</a>
+          <a class="btn btn-secondary" href="./.well-known/agent.json">Inspect <code>/.well-known/agent.json</code></a>
+        </div>
+        <dl class="metrics-strip">
+          <div>
+            <dt>Active Day-1</dt>
+            <dd>SG &middot; CN &middot; MY &middot; SEA &middot; IN</dd>
+          </div>
+          <div>
+            <dt>Global Expansion</dt>
+            <dd>US &middot; UK &middot; EU &middot; JP (Waitlist)</dd>
+          </div>
+          <div>
+            <dt>Entry Rate</dt>
+            <dd>US$30 / hr</dd>
+          </div>
+          <div>
+            <dt>Compliance Gate</dt>
+            <dd>5 Whitelisted Classes</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="routes" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Global Country Routing</h2>
+          <p>Each operating corridor has its own canonical route, regional minimum, and SLA. Active corridors fulfill Day-1 orders; expanding corridors return honest <code>waitlist</code> status.</p>
+        </div>
+
+        <div class="route-grid">
+          <a class="route-card" href="./sg/">
+            <div class="route-card-top">
+              <span class="route-path">/sg/</span>
+              <span class="badge badge-active">active</span>
+            </div>
+            <div class="route-name">Singapore</div>
+            <div class="route-meta">On-site US$50/hr (2h min) &middot; Remote US$35/hr</div>
+          </a>
+
+          <a class="route-card" href="./cn/">
+            <div class="route-card-top">
+              <span class="route-path">/cn/</span>
+              <span class="badge badge-active">active</span>
+            </div>
+            <div class="route-name">China</div>
+            <div class="route-meta">Remote US$30/hr (1h min) &middot; On-site US$30/hr (3h min)</div>
+          </a>
+
+          <a class="route-card" href="./my/">
+            <div class="route-card-top">
+              <span class="route-path">/my/</span>
+              <span class="badge badge-active">active</span>
+            </div>
+            <div class="route-name">Malaysia &amp; SEA</div>
+            <div class="route-meta">MY, TH, VN, ID, PH &middot; On-site US$30/hr (2h min)</div>
+          </a>
+
+          <a class="route-card" href="./in/">
+            <div class="route-card-top">
+              <span class="route-path">/in/</span>
+              <span class="badge badge-active">active</span>
+            </div>
+            <div class="route-name">India</div>
+            <div class="route-meta">6 Tier-1 hubs &middot; On-site US$30/hr (2h min)</div>
+          </a>
+
+          <a class="route-card" href="./us/">
+            <div class="route-card-top">
+              <span class="route-path">/us/</span>
+              <span class="badge badge-waitlist">waitlist</span>
+            </div>
+            <div class="route-name">US, UK, EU, JP</div>
+            <div class="route-meta">Expanding &middot; Request via GitHub Discussions</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Transparent Regional Pricing</h2>
+          <p>Deterministic USD rates with explicit regional minimums. Sandbox orders enter <code>awaiting_invoice_approval</code> with zero live Stripe charges until approved per partner.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Region</th>
+                <th>Route</th>
+                <th>Status</th>
+                <th>Core Hubs</th>
+                <th>Remote Verification</th>
+                <th>On-Site Execution</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>SG</strong> &middot; Singapore</td>
+                <td><a class="route-link" href="./sg/">/sg/</a></td>
+                <td><span class="badge badge-active">active</span></td>
+                <td>Singapore</td>
+                <td class="mono">US$35/hr &middot; 1h min (US$35)</td>
+                <td class="mono">US$50/hr &middot; 2h min (US$100)</td>
+              </tr>
+              <tr>
+                <td><strong>CN</strong> &middot; China</td>
+                <td><a class="route-link" href="./cn/">/cn/</a></td>
+                <td><span class="badge badge-active">active</span></td>
+                <td>Shenzhen, Shanghai, Beijing, Guangzhou, Yiwu, Hangzhou, Suzhou</td>
+                <td class="mono">US$30/hr &middot; 1h min (US$30)</td>
+                <td class="mono">US$30/hr &middot; 3h min (US$90)</td>
+              </tr>
+              <tr>
+                <td><strong>MY / SEA</strong> &middot; Southeast Asia</td>
+                <td><a class="route-link" href="./my/">/my/</a></td>
+                <td><span class="badge badge-active">active</span></td>
+                <td>Kuala Lumpur, Penang, Bangkok, Jakarta, Ho Chi Minh City, Hanoi, Manila</td>
+                <td class="mono">US$30/hr &middot; 1h min (US$30)</td>
+                <td class="mono">US$30/hr &middot; 2h min (US$60)</td>
+              </tr>
+              <tr>
+                <td><strong>IN</strong> &middot; India</td>
+                <td><a class="route-link" href="./in/">/in/</a></td>
+                <td><span class="badge badge-active">active</span></td>
+                <td>Bengaluru, Mumbai, Delhi NCR, Hyderabad, Chennai, Pune</td>
+                <td class="mono">US$30/hr &middot; 1h min (US$30)</td>
+                <td class="mono">US$30/hr &middot; 2h min (US$60)</td>
+              </tr>
+              <tr>
+                <td><strong>US / UK / EU / JP</strong></td>
+                <td><a class="route-link" href="./us/">/us/</a></td>
+                <td><span class="badge badge-waitlist">waitlist</span></td>
+                <td>Global expansion corridors</td>
+                <td class="mono">Waitlist</td>
+                <td class="mono">Waitlist</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulator" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Interactive Quote &amp; Compliance Simulator</h2>
+          <p>Mirrors the exact whitelist compliance engine, regional minimums, and waitlist rules inside <code>groundcall-mcp</code>.</p>
+        </div>
+
+        <div class="preset-row" aria-label="Quick presets">
+          <button type="button" class="preset-btn" data-preset="sg">SG Storefront (US$100)</button>
+          <button type="button" class="preset-btn" data-preset="cn">CN Factory Check (US$90)</button>
+          <button type="button" class="preset-btn" data-preset="us">US Waitlist Route</button>
+          <button type="button" class="preset-btn" data-preset="blocked">Blocked Surveillance Task</button>
+        </div>
+
+        <div class="sim-grid">
+          <form id="sim-form" class="panel">
+            <div class="form-grid">
+              <div class="field">
+                <label for="sim-region">Region</label>
+                <select id="sim-region">
+                  <option value="SG">SG — Singapore (Active)</option>
+                  <option value="CN">CN — China (Active)</option>
+                  <option value="MY">MY — Malaysia (Active)</option>
+                  <option value="SEA">SEA — Southeast Asia (Active)</option>
+                  <option value="IN">IN — India (Active)</option>
+                  <option value="US">US — United States (Waitlist)</option>
+                  <option value="UK">UK — United Kingdom (Waitlist)</option>
+                  <option value="EU">EU — European Union (Waitlist)</option>
+                  <option value="JP">JP — Japan (Waitlist)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sim-city">City</label>
+                <input id="sim-city" type="text" value="Singapore" />
+              </div>
+              <div class="field">
+                <label for="sim-mode">Execution Mode</label>
+                <select id="sim-mode">
+                  <option value="on_site">on_site (Physical presence)</option>
+                  <option value="remote">remote (Phone &amp; registry)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sim-hours">Estimated Hours</label>
+                <input id="sim-hours" type="number" min="0.5" max="40" step="0.5" value="2" />
+              </div>
+              <div class="field field-full">
+                <label for="sim-category">Whitelisted Task Category</label>
+                <select id="sim-category">
+                  <option value="storefront_photo_check">storefront_photo_check</option>
+                  <option value="supplier_factory_verification">supplier_factory_verification</option>
+                  <option value="local_phone_registry_check">local_phone_registry_check</option>
+                  <option value="sample_pickup_inspection">sample_pickup_inspection</option>
+                  <option value="lawful_business_errand">lawful_business_errand</option>
+                </select>
+              </div>
+              <div class="field field-full">
+                <label for="sim-location">Commercial Target Location</label>
+                <input id="sim-location" type="text" value="Orchard Road retail showroom" />
+              </div>
+              <div class="field field-full">
+                <label for="sim-desc">Task Description</label>
+                <textarea id="sim-desc">Capture timestamped exterior storefront photos, posted opening hours, and unit signage.</textarea>
+              </div>
+            </div>
+            <div class="sim-actions">
+              <button type="submit" class="btn btn-primary">Evaluate quote_task</button>
+            </div>
+          </form>
+
+          <div class="panel">
+            <div class="result-head">
+              <strong>Simulated MCP Tool Output</strong>
+              <span id="sim-badge" class="badge badge-active">QUOTABLE</span>
+            </div>
+            <p id="sim-summary" class="result-summary"></p>
+            <pre id="sim-output" class="code-block"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>MCP &amp; A2A Quickstart</h2>
+          <p>Zero runtime dependencies on Node.js 18+. Connect from Claude Desktop, Cursor, or any MCP/A2A/A2H agent runtime.</p>
+        </div>
+
+        <div class="cards-2">
+          <div class="panel">
+            <h3 class="card-title">MCP Client Config (<code>npx</code>)</h3>
+            <pre class="code-block">{
+  "mcpServers": {
+    "groundcall": {
+      "command": "npx",
+      "args": ["-y", "github:Jefflowfuleex/groundcall-mcp"]
+    }
+  }
+}</pre>
+          </div>
+          <div class="panel">
+            <h3 class="card-title">Google A2A Agent Card Discovery</h3>
+            <pre class="code-block">curl -s https://jefflowfuleex.github.io/groundcall-mcp/.well-known/agent.json | jq .
+
+# Four MCP / A2A tools:
+# 1. list_regions
+# 2. quote_task
+# 3. create_order
+# 4. get_order_status</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compliance" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Strict Whitelist Compliance Policy</h2>
+          <p>Every <code>quote_task</code> and <code>create_order</code> call passes deterministic compliance screening before pricing or runner assignment.</p>
+        </div>
+
+        <div class="cards-2">
+          <div class="panel">
+            <h3 class="card-title">5 Permitted Commercial Categories</h3>
+            <ul class="list-clean">
+              <li><code>storefront_photo_check</code> &mdash; Public retail exterior, signage, and hours.</li>
+              <li><code>supplier_factory_verification</code> &mdash; Physical presence check of a named commercial facility.</li>
+              <li><code>local_phone_registry_check</code> &mdash; Published business phone call and corporate registry check.</li>
+              <li><code>sample_pickup_inspection</code> &mdash; Authorized commercial sample pickup and unboxing photos.</li>
+              <li><code>lawful_business_errand</code> &mdash; Trade-show booth check, public brochures, or sealed B2B drop-off.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3 class="card-title">Zero-Tolerance Blocklist</h3>
+            <ul class="list-clean">
+              <li>Private residences, residential addresses, personal surveillance, or stalking.</li>
+              <li>Military, defense, police, customs, or restricted government facilities.</li>
+              <li>Harassment, intimidation, deceptive impersonation, or social engineering.</li>
+              <li>Weapons, narcotics, counterfeit goods, or regulated controlled substances.</li>
+              <li>Physical cash couriering, OTC crypto settlement, bullion, or licensed medical/legal advice.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>GroundCall &middot; Global Ground-Execution Layer for AI Agents &middot; MIT License</div>
+      <div class="footer-links">
+        <a href="./sg/">/sg/</a>
+        <a href="./cn/">/cn/</a>
+        <a href="./my/">/my/</a>
+        <a href="./in/">/in/</a>
+        <a href="./us/">/us/</a>
+        <a href="./.well-known/agent.json">agent.json</a>
+        <a href="https://github.com/Jefflowfuleex/groundcall-mcp/discussions" target="_blank" rel="noopener noreferrer">Waitlist &amp; Discussions</a>
+        <a href="https://github.com/Jefflowfuleex/groundcall-mcp" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

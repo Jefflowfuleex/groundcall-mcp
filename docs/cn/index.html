@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GroundCall China (/cn/) — Physical-World Execution for AI Agents</title>
+  <meta name="description" content="Mandarin and Cantonese commercial runners across China's manufacturing and trade hubs for supplier verification, WeChat/phone business checks, and sample inspection." />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">GC</span>
+        <span class="brand-name">GroundCall</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../sg/">/sg/</a>
+        <a href="../cn/">/cn/</a>
+        <a href="../my/">/my/</a>
+        <a href="../in/">/in/</a>
+        <a href="../us/">/us/</a>
+        <a class="nav-pill" href="../.well-known/agent.json">Agent Card</a>
+        <a class="nav-pill nav-pill-dark" href="https://github.com/Jefflowfuleex/groundcall-mcp" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">GroundCall Corridor · China &middot; <span class="badge badge-active">active</span></div>
+        <h1>On-site & remote ground execution across China.</h1>
+        <p class="hero-lead">Mandarin and Cantonese commercial runners across China's manufacturing and trade hubs for supplier verification, WeChat/phone business checks, and sample inspection.</p>
+        
+        <dl class="metrics-strip">
+          <div><dt>Route</dt><dd>/cn/</dd></div>
+          <div><dt>Remote Rate</dt><dd>US$30/hr (1h min = US$30)</dd></div>
+          <div><dt>On-Site Rate</dt><dd>US$30/hr (3h min = US$90)</dd></div>
+          <div><dt>Typical SLA</dt><dd>2–6h remote / 12–24h on-site</dd></div>
+        </dl>
+      </div>
+    </section>
+    
+    <section class="section">
+      <div class="container">
+        <div class="cards-2">
+          <div class="panel">
+            <h2 class="card-title">Covered Core Hubs (CN)</h2>
+            <p style="color:var(--ink-secondary);margin-top:0;">Shenzhen, Shanghai, Beijing, Guangzhou, Yiwu, Hangzhou, Suzhou.</p>
+            <h3 class="card-title" style="margin-top:20px;">Common Commercial Tasks</h3>
+            <ul class="list-clean">
+              <li>Remote Mandarin/Cantonese business phone call and corporate registry verification.</li>
+              <li>On-site factory and supplier exterior verification in Shenzhen, Yiwu, and Yangtze River Delta.</li>
+              <li>Pre-shipment sample unboxing inspection with English summary and geotagged photos.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h2 class="card-title">Sample MCP Tool Call (<code>quote_task</code>)</h2>
+            <pre class="code-block">{
+  "tool": "quote_task",
+  "arguments": {
+    "region": "CN",
+    "mode": "on_site",
+    "task_category": "storefront_photo_check",
+    "estimated_hours": 2,
+    "task_description": "Verify commercial storefront exterior, signage, and posted business hours."
+  }
+}</pre>
+            <div class="sim-actions">
+              <a class="btn btn-primary" href="../#simulator">Test in Simulator</a>
+              <a class="btn btn-secondary" href="../.well-known/agent.json">Agent Card</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>GroundCall &middot; Route <code>/cn/</code> &middot; <a href="../">Back to Global Overview</a></div>
+      <div class="footer-links">
+        <a href="../.well-known/agent.json">agent.json</a>
+        <a href="https://github.com/Jefflowfuleex/groundcall-mcp/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a>
+        <a href="https://github.com/Jefflowfuleex/groundcall-mcp" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

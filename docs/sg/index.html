@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GroundCall Singapore (/sg/) — Physical-World Execution for AI Agents</title>
+  <meta name="description" content="Verified commercial runners in Singapore for storefront photo checks, showroom inspections, ACRA business verification, sample pickup, and lawful B2B errands." />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">GC</span>
+        <span class="brand-name">GroundCall</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../sg/">/sg/</a>
+        <a href="../cn/">/cn/</a>
+        <a href="../my/">/my/</a>
+        <a href="../in/">/in/</a>
+        <a href="../us/">/us/</a>
+        <a class="nav-pill" href="../.well-known/agent.json">Agent Card</a>
+        <a class="nav-pill nav-pill-dark" href="https://github.com/Jefflowfuleex/groundcall-mcp" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">GroundCall Corridor · Singapore &middot; <span class="badge badge-active">active</span></div>
+        <h1>On-site & remote ground execution in Singapore.</h1>
+        <p class="hero-lead">Verified commercial runners in Singapore for storefront photo checks, showroom inspections, ACRA business verification, sample pickup, and lawful B2B errands.</p>
+        
+        <dl class="metrics-strip">
+          <div><dt>Route</dt><dd>/sg/</dd></div>
+          <div><dt>Remote Rate</dt><dd>US$35/hr (1h min)</dd></div>
+          <div><dt>On-Site Rate</dt><dd>US$50/hr (2h min = US$100)</dd></div>
+          <div><dt>Typical SLA</dt><dd>2–6h remote / 4–12h on-site</dd></div>
+        </dl>
+      </div>
+    </section>
+    
+    <section class="section">
+      <div class="container">
+        <div class="cards-2">
+          <div class="panel">
+            <h2 class="card-title">Covered Core Hubs (SG)</h2>
+            <p style="color:var(--ink-secondary);margin-top:0;">Singapore (Island-wide commercial districts, CBD, Tuas, Jurong, Changi Business Park).</p>
+            <h3 class="card-title" style="margin-top:20px;">Common Commercial Tasks</h3>
+            <ul class="list-clean">
+              <li>Timestamped, geotagged retail storefront and signage verification.</li>
+              <li>Commercial showroom, warehouse, or trade-show booth confirmation.</li>
+              <li>Authorized commercial sample pickup, inspection photos, and courier drop-off.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h2 class="card-title">Sample MCP Tool Call (<code>quote_task</code>)</h2>
+            <pre class="code-block">{
+  "tool": "quote_task",
+  "arguments": {
+    "region": "SG",
+    "mode": "on_site",
+    "task_category": "storefront_photo_check",
+    "estimated_hours": 2,
+    "task_description": "Verify commercial storefront exterior, signage, and posted business hours."
+  }
+}</pre>
+            <div class="sim-actions">
+              <a class="btn btn-primary" href="../#simulator">Test in Simulator</a>
+              <a class="btn btn-secondary" href="../.well-known/agent.json">Agent Card</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>GroundCall &middot; Route <code>/sg/</code> &middot; <a href="../">Back to Global Overview</a></div>
+      <div class="footer-links">
+        <a href="../.well-known/agent.json">agent.json</a>
+        <a href="https://github.com/Jefflowfuleex/groundcall-mcp/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a>
+        <a href="https://github.com/Jefflowfuleex/groundcall-mcp" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
