@@ -179,3 +179,25 @@ test("MCP initialize advertises referral_program in server info", async () => {
   assert.equal(init.result.referral_program.rev_share_percent, 5);
   assert.equal(init.result.referral_program.env_var, "GROUNDCALL_REFERRAL_CODE");
 });
+
+test("referral attribution window is 90 days from referred customer sign-up and not perpetual", async () => {
+  const engine = new GroundCallEngine({ now: fixedClock });
+  const rp = engine.listRegions().referral_program;
+  assert.equal(rp.attribution_window_days, 90);
+  assert.equal(rp.window_basis, "referred_customer_signup");
+  assert.equal(rp.perpetual, false);
+  assert.match(rp.terms, /90 days from referred customer sign-up/);
+
+  const handle = createMcpHandler(new GroundCallEngine({ now: fixedClock }));
+  const init = await handle({ jsonrpc: "2.0", id: 1, method: "initialize", params: {} });
+  assert.equal(init.result.referral_program.attribution_window_days, 90);
+  assert.equal(init.result.referral_program.window_basis, "referred_customer_signup");
+
+  const meta = JSON.parse(read("docs/.well-known/agent.json")).agent_referral_program;
+  assert.equal(meta.attribution_window_days, 90);
+  assert.equal(meta.window_basis, "referred_customer_signup");
+
+  for (const f of ["docs/index.html", "docs/llms.txt", "README.md"]) {
+    assert.ok(read(f).includes("90-day window from customer sign-up (expires after 90 days, not perpetual)"), f + " missing 90-day window wording");
+  }
+});
