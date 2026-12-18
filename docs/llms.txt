@@ -66,7 +66,7 @@ Agent and Skill authors can embed GroundCall and set one environment variable in
 
 - Rev-share: 5% of completed paid order GMV.
 - Eligibility: new-customer orders only, and only once paid and delivered. Self-referral is excluded.
-- Attribution window: 90 days from referred customer sign-up. 90-day window from customer sign-up (expires after 90 days, not perpetual).
+- Sign-up attribution: 90-day sign-up attribution window; lifetime 5% rev-share once the referred customer signs up. The referred customer must sign up or place their first attributed order within 90 days of the referral.
 - Settlement: monthly after verified delivery.
 - Attribution: create_order records referral_code (trimmed, lowercased, pattern ^[a-z0-9][a-z0-9_-]{1,39}$). An explicit referral_code overrides GROUNDCALL_REFERRAL_CODE; when omitted, the environment variable is used. Invalid codes return INVALID_REFERRAL_CODE. Absent codes are stored as null.
 - Register a code: https://github.com/Jefflowfuleex/groundcall-mcp/discussions (no email collection).

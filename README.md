@@ -51,7 +51,7 @@ Add one environment variable to your MCP client config:
 
 `create_order` also accepts an optional `referral_code`, which overrides `GROUNDCALL_REFERRAL_CODE`. Codes are trimmed, lowercased and must match `^[a-z0-9][a-z0-9_-]{1,39}$`; invalid codes return `INVALID_REFERRAL_CODE`. The stored `referral_code` (or `null`) is returned by `create_order` and `get_order_status`, and `list_regions` publishes the program terms under `referral_program`.
 
-Rules: 5% of completed paid order GMV; new-customer orders only, and only once paid and delivered; no self-referral; 90-day window from customer sign-up (expires after 90 days, not perpetual); settled monthly after verified delivery. Register a code on [GitHub Discussions](https://github.com/Jefflowfuleex/groundcall-mcp/discussions). No email address is collected. The sandbox records the code for attribution only; no payment or payout runs.
+Rules: 5% of completed paid order GMV; new-customer orders only, and only once paid and delivered; no self-referral; 90-day sign-up attribution window; lifetime 5% rev-share once the referred customer signs up (the referred customer must sign up or place their first attributed order within 90 days of the referral); settled monthly after verified delivery. Register a code on [GitHub Discussions](https://github.com/Jefflowfuleex/groundcall-mcp/discussions). No email address is collected. The sandbox records the code for attribution only; no payment or payout runs.
 
 ## Top 10 Popular Services by Market
 
