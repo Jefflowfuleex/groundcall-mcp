@@ -4,7 +4,7 @@ import { GroundCallEngine, GroundCallError } from "../src/engine.js";
 
 const fixedClock = () => new Date("2026-12-18T06:00:00.000Z");
 
-test("listRegions returns active Day-1 regions and global waitlist regions with routes", () => {
+test("listRegions returns active sandbox regions and global waitlist regions with routes", () => {
   const engine = new GroundCallEngine({ now: fixedClock });
   const all = engine.listRegions();
   assert.equal(all.service, "GroundCall");

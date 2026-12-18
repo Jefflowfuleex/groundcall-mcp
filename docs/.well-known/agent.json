@@ -1,40 +1,22 @@
 {
   "name": "GroundCall",
-  "description": "GroundCall is a local-execution API for MCP, Google A2A, and Twilio A2H agents, with China Access for Overseas AI Agents as the flagship corridor. Agents order on-site execution, local-language outreach, local platform verification, or custom local tasks from a wide service menu; a strict blocklist screens every request. Active coverage: SG, CN, MY, SEA, IN. Waitlist: US, UK, EU, JP.",
-  "url": "https://agents.talentpool.com.sg/",
   "version": "0.3.0",
-  "protocolVersion": "0.2.1",
-  "provider": {
-    "organization": "GroundCall",
-    "url": "https://agents.talentpool.com.sg/"
-  },
-  "documentationUrl": "https://github.com/Jefflowfuleex/groundcall-mcp#readme",
-  "capabilities": {
-    "streaming": false,
-    "pushNotifications": false,
-    "stateTransitionHistory": true
-  },
-  "defaultInputModes": [
-    "application/json",
-    "text/plain"
+  "description": "Local MCP sandbox. No external execution, payment or hosted agent.",
+  "tools": [
+    "list_regions",
+    "quote_task",
+    "create_order",
+    "get_order_status"
   ],
-  "defaultOutputModes": [
-    "application/json",
-    "text/plain"
-  ],
-  "authentication": {
-    "schemes": [
-      "none"
-    ],
-    "credentials": "Sandbox preview mode (awaiting_invoice_approval); no live billing without partner approval."
-  },
+  "transport": "stdio",
+  "localDiscovery": "Run npm run a2a locally for read-only discovery.",
   "routes": {
     "active": {
       "SG": "https://agents.talentpool.com.sg/sg/",
       "CN": "https://agents.talentpool.com.sg/cn/",
+      "IN": "https://agents.talentpool.com.sg/in/",
       "MY": "https://agents.talentpool.com.sg/my/",
-      "SEA": "https://agents.talentpool.com.sg/my/",
-      "IN": "https://agents.talentpool.com.sg/in/"
+      "SEA": "https://agents.talentpool.com.sg/my/"
     },
     "waitlist": {
       "US": "https://agents.talentpool.com.sg/us/",
@@ -43,78 +25,5 @@
       "JP": "https://agents.talentpool.com.sg/us/#global-expansion"
     }
   },
-  "skills": [
-    {
-      "id": "list_regions",
-      "name": "List Global Ground Execution Regions",
-      "description": "List active Day-1 GroundCall regions (SG, CN, MY, SEA, IN) with country routes, cities, USD hourly rates, minimums, SLAs, and the wide service menu (on_site_execution, local_outreach, local_platform_verification, custom_local_task), plus global expansion waitlist regions (US, UK, EU, JP).",
-      "tags": [
-        "regions",
-        "pricing",
-        "ground-execution",
-        "physical-world",
-        "mcp",
-        "a2a",
-        "a2h"
-      ],
-      "examples": [
-        "List all active GroundCall regions and on-site minimum hours.",
-        "Check whether US or JP ground execution is active or waitlist."
-      ]
-    },
-    {
-      "id": "quote_task",
-      "name": "Quote & Compliance Screen Physical Task",
-      "description": "Screen a proposed real-world or remote commercial task against the strict compliance blocklist (wide menu incl. custom_local_task), returning a deterministic USD quote, SLA, and required evidence schema for active regions or honest waitlist status for expanding regions.",
-      "tags": [
-        "quote",
-        "compliance",
-        "blocklist",
-        "pricing",
-        "on-site"
-      ],
-      "examples": [
-        "Quote a 3-hour supplier factory verification in Shenzhen.",
-        "Quote a 2-hour storefront photo check in Singapore."
-      ]
-    },
-    {
-      "id": "create_order",
-      "name": "Dispatch Ground Execution Order",
-      "description": "Create a compliance-screened physical-world order in an active region with a deterministic GC-YYYYMMDD-XXXXXX order ID in sandbox invoice approval mode.",
-      "tags": [
-        "order",
-        "dispatch",
-        "ground-execution",
-        "sandbox"
-      ],
-      "examples": [
-        "Create a storefront photo check order in Singapore for a retail showroom.",
-        "Create a sample pickup inspection order in Bengaluru."
-      ]
-    },
-    {
-      "id": "get_order_status",
-      "name": "Get Order Status & Structured Evidence",
-      "description": "Retrieve current execution status, payment approval state, timeline, and structured evidence deliverables (geotagged_photos, verification_checklist, english_summary, completed_at).",
-      "tags": [
-        "status",
-        "evidence",
-        "tracking"
-      ],
-      "examples": [
-        "Check status and evidence for order GC-20261218-A1B2C3."
-      ]
-    }
-  ],
-  "service_categories": [
-    "on_site_execution",
-    "local_outreach",
-    "local_platform_verification",
-    "custom_local_task"
-  ],
-  "flagship": {
-    "name": "China Access for Overseas AI Agents",
-    "route": "https://agents.talentpool.com.sg/cn/"
-  }
+  "url": "https://agents.talentpool.com.sg/"
 }

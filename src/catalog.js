@@ -17,14 +17,14 @@ export const REGIONS = Object.freeze({
         hourly_rate_usd: 50,
         min_hours: 2,
         min_total_usd: 100,
-        sla_hours: { min: 4, max: 12 },
+        window_hours: { min: 4, max: 12 },
         summary: "On-site execution in Singapore: factory, warehouse, store, trade-show, sample, and document tasks."
       },
       remote: {
         hourly_rate_usd: 35,
         min_hours: 1,
         min_total_usd: 35,
-        sla_hours: { min: 2, max: 6 },
+        window_hours: { min: 2, max: 6 },
         summary: "Remote local outreach or public registry and platform verification in Singapore."
       }
     }
@@ -43,14 +43,14 @@ export const REGIONS = Object.freeze({
         hourly_rate_usd: 30,
         min_hours: 1,
         min_total_usd: 30,
-        sla_hours: { min: 2, max: 6 },
+        window_hours: { min: 2, max: 6 },
         summary: "Remote Mandarin/Cantonese supplier calls, WeChat business quote and stock checks, and public research on Chinese platforms (1688, Dianping, Xiaohongshu, registries)."
       },
       on_site: {
         hourly_rate_usd: 30,
         min_hours: 3,
         min_total_usd: 90,
-        sla_hours: { min: 12, max: 24 },
+        window_hours: { min: 12, max: 24 },
         summary: "On-site factory, warehouse, store, trade-show, sample, and document execution across mainland China."
       }
     }
@@ -68,14 +68,14 @@ export const REGIONS = Object.freeze({
         hourly_rate_usd: 30,
         min_hours: 1,
         min_total_usd: 30,
-        sla_hours: { min: 2, max: 8 },
+        window_hours: { min: 2, max: 8 },
         summary: "Remote local-language business outreach or public registry and platform verification in Malaysia."
       },
       on_site: {
         hourly_rate_usd: 30,
         min_hours: 2,
         min_total_usd: 60,
-        sla_hours: { min: 12, max: 24 },
+        window_hours: { min: 12, max: 24 },
         summary: "On-site storefront, supplier, sample, document, or other compliant local task across major Malaysian hubs."
       }
     }
@@ -93,14 +93,14 @@ export const REGIONS = Object.freeze({
         hourly_rate_usd: 30,
         min_hours: 1,
         min_total_usd: 30,
-        sla_hours: { min: 2, max: 8 },
+        window_hours: { min: 2, max: 8 },
         summary: "Remote local-language business outreach or public registry and platform verification across core SEA hubs."
       },
       on_site: {
         hourly_rate_usd: 30,
         min_hours: 2,
         min_total_usd: 60,
-        sla_hours: { min: 12, max: 24 },
+        window_hours: { min: 12, max: 24 },
         summary: "On-site storefront, supplier, sample, document, or other compliant local task across MY, TH, VN, ID, and PH."
       }
     }
@@ -118,14 +118,14 @@ export const REGIONS = Object.freeze({
         hourly_rate_usd: 30,
         min_hours: 1,
         min_total_usd: 30,
-        sla_hours: { min: 2, max: 8 },
+        window_hours: { min: 2, max: 8 },
         summary: "Remote Hindi/English business outreach or public GST/MCA registry and local platform verification in India."
       },
       on_site: {
         hourly_rate_usd: 30,
         min_hours: 2,
         min_total_usd: 60,
-        sla_hours: { min: 12, max: 24 },
+        window_hours: { min: 12, max: 24 },
         summary: "On-site storefront, supplier, sample, document, or other compliant local task across major Indian hubs."
       }
     }
@@ -139,7 +139,7 @@ export const REGIONS = Object.freeze({
     cities: [],
     currency: "USD",
     modes: null,
-    waitlist_note: "Global expansion region. Not yet accepting live dispatch orders; request priority coverage via GitHub Discussions."
+    waitlist_note: "Preview unavailable in this example region. No registration or dispatch."
   },
   UK: {
     code: "UK",
@@ -150,7 +150,7 @@ export const REGIONS = Object.freeze({
     cities: [],
     currency: "USD",
     modes: null,
-    waitlist_note: "Global expansion region. Not yet accepting live dispatch orders; request priority coverage via GitHub Discussions."
+    waitlist_note: "Preview unavailable in this example region. No registration or dispatch."
   },
   EU: {
     code: "EU",
@@ -161,7 +161,7 @@ export const REGIONS = Object.freeze({
     cities: [],
     currency: "USD",
     modes: null,
-    waitlist_note: "Global expansion region. Not yet accepting live dispatch orders; request priority coverage via GitHub Discussions."
+    waitlist_note: "Preview unavailable in this example region. No registration or dispatch."
   },
   JP: {
     code: "JP",
@@ -172,7 +172,7 @@ export const REGIONS = Object.freeze({
     cities: [],
     currency: "USD",
     modes: null,
-    waitlist_note: "Global expansion region. Not yet accepting live dispatch orders; request priority coverage via GitHub Discussions."
+    waitlist_note: "Preview unavailable in this example region. No registration or dispatch."
   }
 });
 
@@ -183,7 +183,7 @@ export const SERVICE_CATEGORIES = Object.freeze({
     id: "on_site_execution",
     label: "On-Site Execution",
     description:
-      "A verified local runner is physically present at a commercial site to inspect, photograph, collect, or deliver.",
+      "Commercial site inspection, material collection and documentation examples.",
     default_mode: "on_site",
     scenarios: [
       { id: "factory_warehouse_verification", label: "Factory or warehouse verification", example: "Visit a named supplier factory or warehouse, confirm it operates, and photograph exterior, signage, and loading area." },
@@ -200,7 +200,7 @@ export const SERVICE_CATEGORIES = Object.freeze({
     id: "local_outreach",
     label: "Local Outreach",
     description:
-      "A local-language runner contacts a business by phone, WeChat, or WhatsApp on behalf of the requesting agent and reports what was confirmed.",
+      "Examples of local-language checks using a published business channel.",
     default_mode: "remote",
     scenarios: [
       { id: "mandarin_supplier_call", label: "Mandarin supplier phone call", example: "Call a Shenzhen supplier in Mandarin to confirm MOQ, lead time, and current unit price." },
@@ -233,10 +233,10 @@ export const SERVICE_CATEGORIES = Object.freeze({
     id: "custom_local_task",
     label: "Custom Local Task",
     description:
-      "Any other compliant physical or local-access task not listed above, priced transparently by hourly rate and regional minimum, subject to strict blocklist screening and operator review.",
+      "Additional local business examples. Unrecognized requests stop without submission.",
     default_mode: "on_site",
     scenarios: [
-      { id: "other_compliant_local_task", label: "Any other compliant local or physical task", example: "Describe the task, location, and expected deliverable; it is quoted by hourly rate and regional minimum if it passes blocklist screening." }
+      { id: "other_compliant_local_task", label: "Any other compliant local or physical task", example: "Collect a printed catalog from a trade association office in Singapore." }
     ],
     required_evidence: ["verification_checklist", "english_summary"]
   }

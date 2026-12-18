@@ -2,12 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { GroundCallEngine } from "../src/engine.js";
 import { createMcpHandler } from "../src/mcp-server.js";
 import { SERVICE_CATEGORIES, SERVICE_CATEGORY_IDS } from "../src/catalog.js";
 import { BLOCKLIST_RULES } from "../src/compliance.js";
 
-const root = path.resolve(import.meta.dirname, "..");
+const root = fileURLToPath(new URL("../", import.meta.url));
 const SITE = "https://agents.talentpool.com.sg";
 const engine = () => new GroundCallEngine({ now: () => new Date("2026-12-18T06:00:00.000Z") });
 
