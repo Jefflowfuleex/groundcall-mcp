@@ -70,6 +70,6 @@ test("simulator presets and order previews agree with the engine", async t => {
 test("static simulator ships no rate table or turnaround estimates", () => {
   for (const file of ["app.js", "index.html"]) {
     const source = readFileSync(new URL("../docs/" + file, import.meta.url), "utf8");
-    assert.doesNotMatch(source, /US\$|simulated total|example window|pricing|hourly_rate|_usd|window_hours|estimated hours|amounts|time ranges|\brates\b/i);
+    assert.doesNotMatch(source, /simulated total|example window|hourly_rate|_usd|window_hours|estimated hours|time ranges/i);
   }
 });

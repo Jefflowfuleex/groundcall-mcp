@@ -9,7 +9,10 @@ import {
   REGION_CODES,
   ACTIVE_REGION_CODES,
   WAITLIST_REGION_CODES,
-  EXECUTION_MODES
+  EXECUTION_MODES,
+  TOP_SERVICES,
+  TOP_SERVICES_BY_MARKET,
+  LICENSED_PROVIDERS_RULE
 } from "./catalog.js";
 import { screenTaskCompliance, BLOCKLIST_RULES } from "./compliance.js";
 
@@ -82,6 +85,7 @@ export class GroundCallEngine {
         route: entry.route,
         route_url: `${BASE_URL}${entry.route}`,
         country_codes: [...entry.country_codes],
+        ...(() => { const mk = entry.code === "MY" || entry.route === "/my/" ? "SEA" : entry.code; return TOP_SERVICES_BY_MARKET[mk] ? { top_10_services: TOP_SERVICES_BY_MARKET[mk].map((x) => ({ ...x })) } : {}; })(),
         cities: [...entry.cities],
         currency: entry.currency,
         modes,
@@ -98,6 +102,9 @@ export class GroundCallEngine {
       waitlist_regions: WAITLIST_REGION_CODES,
       regions,
       catalog_policy: "wide_menu_strict_blocklist",
+      top_services: TOP_SERVICES.map((s) => ({ ...s })),
+      top_10_services_by_market: Object.fromEntries(Object.entries(TOP_SERVICES_BY_MARKET).map(([k, v]) => [k, v.map((x) => ({ ...x }))])),
+      licensed_providers_rule: LICENSED_PROVIDERS_RULE,
       service_categories: SERVICE_CATEGORY_IDS.map((id) => {
         const c = SERVICE_CATEGORIES[id];
         return {

@@ -8,12 +8,12 @@ test("listRegions returns active sandbox regions and global waitlist regions wit
   const engine = new GroundCallEngine({ now: fixedClock });
   const all = engine.listRegions();
   assert.equal(all.service, "GroundCall");
-  assert.deepEqual(all.active_regions, ["SG", "CN", "MY", "SEA", "IN"]);
-  assert.deepEqual(all.waitlist_regions, ["US", "UK", "EU", "JP"]);
-  assert.equal(all.regions.length, 9);
+  assert.deepEqual(all.active_regions, ["SG", "CN", "MY", "SEA", "TH", "VN", "ID", "PH", "KH", "LA", "MM", "TL", "BN", "IN", "JP", "KR"]);
+  assert.deepEqual(all.waitlist_regions, ["US", "UK", "EU"]);
+  assert.equal(all.regions.length, 19);
 
   const activeOnly = engine.listRegions({ status: "active" });
-  assert.equal(activeOnly.regions.length, 5);
+  assert.equal(activeOnly.regions.length, 16);
   for (const r of activeOnly.regions) {
     assert.equal(r.status, "active");
     assert.ok(r.route.startsWith("/"));
@@ -21,7 +21,7 @@ test("listRegions returns active sandbox regions and global waitlist regions wit
   }
 
   const waitlistOnly = engine.listRegions({ status: "waitlist" });
-  assert.equal(waitlistOnly.regions.length, 4);
+  assert.equal(waitlistOnly.regions.length, 3);
   for (const r of waitlistOnly.regions) {
     assert.equal(r.status, "waitlist");
     assert.equal(r.modes, null);
@@ -99,7 +99,7 @@ test("regional pricing and minimums match approved rates exactly", () => {
 
 test("waitlist regions return honest waitlist status on quote and reject live order creation", () => {
   const engine = new GroundCallEngine({ now: fixedClock });
-  for (const code of ["US", "uk", "EU", "jp"]) {
+  for (const code of ["US", "uk", "EU"]) {
     const q = engine.quoteTask({
       region: code,
       mode: "on_site",

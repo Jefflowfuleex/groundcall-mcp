@@ -8,7 +8,10 @@ import { screenTaskCompliance as browserScreen } from "../docs/policy.js";
 const examples = {
   on_site_execution: "核对深圳供应商工厂的公开招牌和装卸区。",
   local_outreach: "致电供应商公开业务电话确认库存。",
+  medical_escort: "陪同客户到广州医院就诊，协助挂号流程并提供普通话翻译。",
+  travel_companion: "在樟宜机场迎接来访的商务旅客，并协助安排酒店接送。",
   local_platform_verification: "查阅公开企业登记资料并记录营业状态。",
+  remote_va: "远程协助整理供应商报价表并跟进订单进度。",
   custom_local_task: "到展会服务台领取公开的参展商目录。",
   storefront_photo_check: "Check the public storefront sign and hours.",
   supplier_factory_verification: "确认供应商工厂的公开招牌和营业时间",

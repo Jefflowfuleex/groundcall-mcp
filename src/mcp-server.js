@@ -31,7 +31,7 @@ export const TOOLS = Object.freeze([
         region: {
           type: "string",
           enum: REGION_CODES,
-          description: "Optional region filter (SG, CN, MY, SEA, IN)."
+          description: "Optional region filter. Active: SG, CN, MY, SEA, TH, VN, ID, PH, KH, LA, MM, TL, BN, IN, JP, KR. Waitlist: US, UK, EU."
         },
         mode: {
           type: "string",
@@ -53,7 +53,7 @@ export const TOOLS = Object.freeze([
         region: {
           type: "string",
           enum: REGION_CODES,
-          description: "Target region code: SG, CN, MY, SEA, or IN."
+          description: "Target region code. Active: SG, CN, MY, SEA or a Southeast Asian country code (TH, VN, ID, PH, KH, LA, MM, TL, BN), IN, JP, KR. Waitlist: US, UK, EU."
         },
         city: {
           maxLength: 4096,

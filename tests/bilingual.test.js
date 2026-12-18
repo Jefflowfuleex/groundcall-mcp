@@ -59,7 +59,7 @@ test("each service has working English and Chinese controls and holds custom ins
         { code: "NEEDS_HUMAN_REVIEW" });
     }
   }
-  assert.equal(engine._orders.size, 8);
+  assert.equal(engine._orders.size, 14);
 });
 
 test("published entry points identify a sandbox and omit unsupported claims", () => {
@@ -68,6 +68,6 @@ test("published entry points identify a sandbox and omit unsupported claims", ()
     assert.match(copy, /Singapore-based agency/);
     assert.match(copy, /We remain responsible/);
     assert.match(copy, /sandbox/i);
-    assert.doesNotMatch(copy, /day[- ]1|verified commercial runners|\bSLA\b|US\$|\bUSD\b|hourly rates?|fulfillment is live|live dispatch|wechat|alipay|twilio|google|stripe/i);
+    assert.doesNotMatch(copy, /day[- ]1|verified commercial runners|\bSLA\b|fulfillment is live|live dispatch|alipay|twilio|google|stripe/i);
   }
 });

@@ -14,6 +14,106 @@ Use Node.js 18 or newer. No dependency installation is required.
 - Run `npm start` for MCP over standard input and output. In a client, use `node` with the absolute path to `bin/groundcall-mcp.js` as its argument.
 - Serve `docs/` with a local static server to use the [simulator](docs/index.html). The browser runs its own copy of the example session using the same screening module.
 
+## Regions
+
+Active sandbox regions: `SG`, `CN`, `MY`, `SEA`, `TH`, `VN`, `ID`, `PH`, `KH`, `LA`, `MM`, `TL`, `BN`, `IN`, `JP`, `KR`. Waitlist: `US`, `UK`, `EU`.
+
+Southeast Asia (`SEA`) covers 10 countries: Malaysia (MY), Thailand (TH), Vietnam (VN), Indonesia (ID), Philippines (PH), Cambodia (KH), Laos (LA), Myanmar (MM), Timor-Leste (TL) and Brunei (BN). Each country code is accepted by `list_regions`, `quote_task` and `create_order`. On-site examples are US$30/hr with a 2-hour minimum (US$60). Singapore, Japan and South Korea are US$50/hr on-site with a 2-hour minimum (US$100).
+
+## Become a Runner or Local Partner (70% Payout / 30% Platform Fee)
+
+GroundCall charges a 30% platform fee; the local runner or partner receives 70% (US$21/hr in China, Southeast Asia and India; US$35/hr in Singapore, Japan and South Korea). Verified individuals and local businesses, agencies or merchants can apply across all live regions; US, UK and EU can pre-register. Every applicant goes through compliance onboarding. Licensed Providers Only for Regulated Services: whenever a local task touches a regulated or license-required activity (for example licensed tour guiding, regulated healthcare facilitation, or legal, notarial or licensed courier services), GroundCall only onboards and routes through locally licensed institutions or providers, never unlicensed individuals. General non-regulated errands, escort and interpretation remain open to verified individuals and local agencies. Apply on [GitHub Discussions](https://github.com/Jefflowfuleex/groundcall-mcp/discussions). No email address is collected.
+
+## Top 10 Popular Services by Market
+
+Each live market has its own Top 10.
+
+### China (CN)
+1. 1688 / WeChat / Dianping / Xiaohongshu platform check
+2. Mandarin supplier and factory phone calls
+3. Shenzhen, Guangzhou and Yiwu factory site audit
+4. Sample pickup and international forwarding
+5. Canton Fair and trade show booth visit
+6. Chinese business license and office verification
+7. Cross-border hospital navigation and non-clinical escort (Beijing, Shanghai, Guangzhou)
+8. Airport pickup and arrival meet-and-greet (接机), Mandarin business interpreter, local companion (地陪) and licensed tour guide (导游) where regulated
+9. Personal shopping guide and retail sourcing (导购) in Guangzhou and Shenzhen markets, plus retail and warehouse photo/video verification; or hotel check, local booking and on-ground concierge (酒店), or custom China ground task
+10. Remote workers and virtual assistants (VAs): bilingual admin, supplier follow-ups and back-office ops
+
+### Singapore (SG)
+1. Cross-border medical escort and hospital navigation (Mount Elizabeth, Gleneagles, SGH, NUH; non-clinical, licensed providers where regulated)
+2. CBD and registered-office physical verification
+3. Commercial and residential property viewing and video walkthrough
+4. F&B and retail mystery check, venue scouting, and personal shopping guide (导购) on Orchard Road
+5. Marina Bay Sands and Suntec conference and expo booth representative
+6. Local document courier and drop-off
+7. Airport pickup and VIP arrival meet-and-greet (接机, via licensed transport partners where regulated) and travel concierge
+8. Hotel check, local booking and on-ground concierge (酒店), corporate admin accompaniment (non-signing logistics)
+9. Local distributor and venue phone outreach, local companion (地陪) and licensed tour guide (导游) where regulated; or custom Singapore ground task
+10. Remote workers and virtual assistants (VAs): bilingual admin, scheduling and document preparation
+
+### Southeast Asia (SEA: MY, TH, VN, ID, PH, KH, LA, MM, TL, BN)
+1. Vietnam, Malaysia and Thailand factory, textile and electronics supplier audit
+2. Penang, Bangkok and Kuala Lumpur cross-border medical escort (non-clinical, licensed providers where regulated)
+3. Local mall and retail shelf distribution check, personal shopping guide (导购) in Bangkok and Kuala Lumpur malls
+4. Local-language phone outreach (Malay, Thai, Vietnamese, Indonesian, Tagalog, Khmer, Lao)
+5. Sample consolidation and courier handoff
+6. Commercial space and showroom inspection
+7. Regional trade show ground representative
+8. Airport pickup and welcome meet-and-greet (接机), local travel companion (地陪) and licensed tour guide (导游) where regulated
+9. Local marketplace and platform check (Shopee, Lazada, Grab, local listings), hotel check and on-ground concierge (酒店); or custom Southeast Asia ground task
+10. Remote workers and virtual assistants (VAs) in the Philippines and across Southeast Asia: customer support, admin and data cleanup
+
+### India (IN)
+1. Manufacturing, pharma, textile and IT supplier site audit (Mumbai, Bengaluru, Delhi NCR, Chennai, Hyderabad)
+2. Medical tourism non-clinical hospital escort and navigation (licensed providers where regulated)
+3. Hindi and regional-language vendor verification calls
+4. Sample pickup and export-ready inspection
+5. Distributor and retail shelf audit, personal shopping guide and retail sourcing (导购)
+6. Office and property physical verification
+7. Trade expo booth visit
+8. Document handoff and local errands
+9. Airport pickup and arrival meet-and-greet (接机), local business travel companion (地陪), licensed tour guide (导游) where regulated, hotel check and concierge (酒店); or custom India ground task
+10. Remote workers and virtual assistants (VAs): back-office ops, human-verified research and data cleanup
+
+### Japan (JP)
+1. Japanese-language phone calls (restaurants, ryokan, clinics, suppliers where online booking fails)
+2. Tokyo, Osaka and Kyoto restaurant and venue reservation and check
+3. Health checkup and hospital non-clinical escort with Japanese interpretation (licensed providers where regulated)
+4. Akihabara, Ginza and specialty retail sourcing, personal shopping guide (导购) and in-store stock check
+5. Factory and craft supplier site visit
+6. Tokyo Big Sight and Makuhari Messe trade show visit
+7. Real estate, akiya and commercial space video walkthrough
+8. Airport pickup and arrival meet-and-greet (接机), local travel companion (地陪) and cultural concierge with licensed tour guide (导游) where regulated
+9. Hotel and ryokan check, local-language booking and on-ground concierge (酒店); sample and parcel pickup and international forwarding; or custom Japan ground task
+10. Remote workers and virtual assistants (VAs): bilingual admin, booking follow-ups and document preparation
+
+### South Korea (KR)
+1. Seoul medical and aesthetics clinic non-clinical escort and Korean interpretation (Gangnam, Apgujeong; licensed facilitators where required)
+2. Dongdaemun, Seongsu and K-beauty wholesale and supplier sourcing visit, personal shopping guide (导购)
+3. Korean-language phone calls (clinics, venues, factories)
+4. Naver Map, Coupang and Korean local platform verification
+5. K-beauty and consumer goods sample pickup and inspection
+6. Pop-up store and retail trend photo and video audit
+7. COEX and KINTEX trade show booth visit
+8. Airport pickup and arrival meet-and-greet (接机), Seoul and Busan local travel companion (地陪) and concierge with licensed tour guide (导游) where regulated
+9. Hotel check, local-language booking and on-ground concierge (酒店); office and property walkthrough; or custom Korea ground task
+10. Remote workers and virtual assistants (VAs): bilingual admin, supplier follow-ups and scheduling
+
+## Hospitality, Travel and Remote Support
+
+The travel_companion category covers airport pickup and arrival meet-and-greet (接机, via licensed transport partners where regulated), local companion and ground escort (地陪), licensed tour guide (导游, routed through locally licensed guides or travel agencies where regulated), personal shopping guide and retail sourcing (导购), and hotel check, local booking and on-ground concierge (酒店).
+
+The remote_va category covers Remote Workers & Virtual Assistants (VAs) across all live markets: bilingual admin, customer support, supplier follow-ups, scheduling, local-platform back-office operations, human-verified research and data cleanup, and document preparation, with no credential use, KYC for others or account renting.
+
+Remote mode has a 1-hour minimum in every live region: US$30/hr in China, Southeast Asia and India (US$30), and US$50/hr in Singapore, Japan and South Korea (US$50). On-site minimums are unchanged: China 3h (US$90), Southeast Asia and India 2h (US$60), Singapore, Japan and South Korea 2h (US$100).
+
+list_regions returns top_10_services for each live region and top_10_services_by_market. Japan is at [/jp/](https://agents.talentpool.com.sg/jp/) and South Korea at [/kr/](https://agents.talentpool.com.sg/kr/).
+
+## Licensed Providers Only for Regulated Services
+
+Licensed Providers Only for Regulated Services: whenever a local task touches a regulated or license-required activity (for example licensed tour guiding, regulated healthcare facilitation, or legal, notarial or licensed courier services), GroundCall only onboards and routes through locally licensed institutions or providers, never unlicensed individuals. General non-regulated errands, escort and interpretation remain open to verified individuals and local agencies.
+
 ## What the sandbox accepts
 
 1. Call `list_regions`. An active region has configured examples. Waitlist regions have no order preview and collect no registrations.

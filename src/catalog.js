@@ -21,11 +21,11 @@ export const REGIONS = Object.freeze({
         summary: "On-site execution in Singapore: factory, warehouse, store, trade-show, sample, and document tasks."
       },
       remote: {
-        hourly_rate_usd: 35,
+        hourly_rate_usd: 50,
         min_hours: 1,
-        min_total_usd: 35,
+        min_total_usd: 50,
         window_hours: { min: 2, max: 6 },
-        summary: "Remote local outreach or public registry and platform verification in Singapore."
+        summary: "Remote workers and virtual assistants, local outreach, or public registry and platform verification in Singapore."
       }
     }
   },
@@ -82,11 +82,11 @@ export const REGIONS = Object.freeze({
   },
   SEA: {
     code: "SEA",
-    name: "Southeast Asia (MY, TH, VN, ID, PH)",
+    name: "Southeast Asia (MY, TH, VN, ID, PH, KH, LA, MM, TL, BN)",
     status: "active",
     route: "/my/",
-    country_codes: ["MY", "TH", "VN", "ID", "PH"],
-    cities: ["Kuala Lumpur", "Bangkok", "Jakarta", "Ho Chi Minh City", "Hanoi", "Manila"],
+    country_codes: ["MY", "TH", "VN", "ID", "PH", "KH", "LA", "MM", "TL", "BN"],
+    cities: ["Kuala Lumpur", "Bangkok", "Ho Chi Minh City", "Hanoi", "Jakarta", "Manila", "Phnom Penh", "Vientiane", "Yangon", "Dili", "Bandar Seri Begawan"],
     currency: "USD",
     modes: {
       remote: {
@@ -101,7 +101,232 @@ export const REGIONS = Object.freeze({
         min_hours: 2,
         min_total_usd: 60,
         window_hours: { min: 12, max: 24 },
-        summary: "On-site storefront, supplier, sample, document, or other compliant local task across MY, TH, VN, ID, and PH."
+        summary: "On-site storefront, supplier, sample, document, or other compliant local task across MY, TH, VN, ID, PH, KH, LA, MM, TL, and BN."
+      }
+    }
+  },
+  TH: {
+    code: "TH",
+    name: "Thailand",
+    status: "active",
+    route: "/my/",
+    country_codes: ["TH"],
+    cities: ["Bangkok", "Chiang Mai"],
+    currency: "USD",
+    modes: {
+      remote: {
+        hourly_rate_usd: 30,
+        min_hours: 1,
+        min_total_usd: 30,
+        window_hours: { min: 2, max: 8 },
+        summary: "Remote local-language business outreach or public registry and platform verification in Thailand."
+      },
+      on_site: {
+        hourly_rate_usd: 30,
+        min_hours: 2,
+        min_total_usd: 60,
+        window_hours: { min: 12, max: 24 },
+        summary: "On-site storefront, supplier, sample, document, or other compliant local task in Thailand."
+      }
+    }
+  },
+  VN: {
+    code: "VN",
+    name: "Vietnam",
+    status: "active",
+    route: "/my/",
+    country_codes: ["VN"],
+    cities: ["Ho Chi Minh City", "Hanoi", "Da Nang"],
+    currency: "USD",
+    modes: {
+      remote: {
+        hourly_rate_usd: 30,
+        min_hours: 1,
+        min_total_usd: 30,
+        window_hours: { min: 2, max: 8 },
+        summary: "Remote local-language business outreach or public registry and platform verification in Vietnam."
+      },
+      on_site: {
+        hourly_rate_usd: 30,
+        min_hours: 2,
+        min_total_usd: 60,
+        window_hours: { min: 12, max: 24 },
+        summary: "On-site storefront, supplier, sample, document, or other compliant local task in Vietnam."
+      }
+    }
+  },
+  ID: {
+    code: "ID",
+    name: "Indonesia",
+    status: "active",
+    route: "/my/",
+    country_codes: ["ID"],
+    cities: ["Jakarta", "Surabaya", "Bali"],
+    currency: "USD",
+    modes: {
+      remote: {
+        hourly_rate_usd: 30,
+        min_hours: 1,
+        min_total_usd: 30,
+        window_hours: { min: 2, max: 8 },
+        summary: "Remote local-language business outreach or public registry and platform verification in Indonesia."
+      },
+      on_site: {
+        hourly_rate_usd: 30,
+        min_hours: 2,
+        min_total_usd: 60,
+        window_hours: { min: 12, max: 24 },
+        summary: "On-site storefront, supplier, sample, document, or other compliant local task in Indonesia."
+      }
+    }
+  },
+  PH: {
+    code: "PH",
+    name: "Philippines",
+    status: "active",
+    route: "/my/",
+    country_codes: ["PH"],
+    cities: ["Manila", "Cebu"],
+    currency: "USD",
+    modes: {
+      remote: {
+        hourly_rate_usd: 30,
+        min_hours: 1,
+        min_total_usd: 30,
+        window_hours: { min: 2, max: 8 },
+        summary: "Remote local-language business outreach or public registry and platform verification in Philippines."
+      },
+      on_site: {
+        hourly_rate_usd: 30,
+        min_hours: 2,
+        min_total_usd: 60,
+        window_hours: { min: 12, max: 24 },
+        summary: "On-site storefront, supplier, sample, document, or other compliant local task in Philippines."
+      }
+    }
+  },
+  KH: {
+    code: "KH",
+    name: "Cambodia",
+    status: "active",
+    route: "/my/",
+    country_codes: ["KH"],
+    cities: ["Phnom Penh", "Siem Reap"],
+    currency: "USD",
+    modes: {
+      remote: {
+        hourly_rate_usd: 30,
+        min_hours: 1,
+        min_total_usd: 30,
+        window_hours: { min: 2, max: 8 },
+        summary: "Remote local-language business outreach or public registry and platform verification in Cambodia."
+      },
+      on_site: {
+        hourly_rate_usd: 30,
+        min_hours: 2,
+        min_total_usd: 60,
+        window_hours: { min: 12, max: 24 },
+        summary: "On-site storefront, supplier, sample, document, or other compliant local task in Cambodia."
+      }
+    }
+  },
+  LA: {
+    code: "LA",
+    name: "Laos",
+    status: "active",
+    route: "/my/",
+    country_codes: ["LA"],
+    cities: ["Vientiane"],
+    currency: "USD",
+    modes: {
+      remote: {
+        hourly_rate_usd: 30,
+        min_hours: 1,
+        min_total_usd: 30,
+        window_hours: { min: 2, max: 8 },
+        summary: "Remote local-language business outreach or public registry and platform verification in Laos."
+      },
+      on_site: {
+        hourly_rate_usd: 30,
+        min_hours: 2,
+        min_total_usd: 60,
+        window_hours: { min: 12, max: 24 },
+        summary: "On-site storefront, supplier, sample, document, or other compliant local task in Laos."
+      }
+    }
+  },
+  MM: {
+    code: "MM",
+    name: "Myanmar",
+    status: "active",
+    route: "/my/",
+    country_codes: ["MM"],
+    cities: ["Yangon", "Mandalay"],
+    currency: "USD",
+    modes: {
+      remote: {
+        hourly_rate_usd: 30,
+        min_hours: 1,
+        min_total_usd: 30,
+        window_hours: { min: 2, max: 8 },
+        summary: "Remote local-language business outreach or public registry and platform verification in Myanmar."
+      },
+      on_site: {
+        hourly_rate_usd: 30,
+        min_hours: 2,
+        min_total_usd: 60,
+        window_hours: { min: 12, max: 24 },
+        summary: "On-site storefront, supplier, sample, document, or other compliant local task in Myanmar."
+      }
+    }
+  },
+  TL: {
+    code: "TL",
+    name: "Timor-Leste",
+    status: "active",
+    route: "/my/",
+    country_codes: ["TL"],
+    cities: ["Dili"],
+    currency: "USD",
+    modes: {
+      remote: {
+        hourly_rate_usd: 30,
+        min_hours: 1,
+        min_total_usd: 30,
+        window_hours: { min: 2, max: 8 },
+        summary: "Remote local-language business outreach or public registry and platform verification in Timor-Leste."
+      },
+      on_site: {
+        hourly_rate_usd: 30,
+        min_hours: 2,
+        min_total_usd: 60,
+        window_hours: { min: 12, max: 24 },
+        summary: "On-site storefront, supplier, sample, document, or other compliant local task in Timor-Leste."
+      }
+    }
+  },
+  BN: {
+    code: "BN",
+    name: "Brunei",
+    status: "active",
+    route: "/my/",
+    country_codes: ["BN"],
+    cities: ["Bandar Seri Begawan"],
+    currency: "USD",
+    modes: {
+      remote: {
+        hourly_rate_usd: 30,
+        min_hours: 1,
+        min_total_usd: 30,
+        window_hours: { min: 2, max: 8 },
+        summary: "Remote local-language business outreach or public registry and platform verification in Brunei."
+      },
+      on_site: {
+        hourly_rate_usd: 30,
+        min_hours: 2,
+        min_total_usd: 60,
+        window_hours: { min: 12, max: 24 },
+        summary: "On-site storefront, supplier, sample, document, or other compliant local task in Brunei."
       }
     }
   },
@@ -166,13 +391,52 @@ export const REGIONS = Object.freeze({
   JP: {
     code: "JP",
     name: "Japan",
-    status: "waitlist",
-    route: "/us/#global-expansion",
+    status: "active",
+    route: "/jp/",
     country_codes: ["JP"],
-    cities: [],
+    cities: ["Tokyo", "Osaka", "Nagoya", "Kyoto", "Fukuoka"],
     currency: "USD",
-    modes: null,
-    waitlist_note: "Preview unavailable in this example region. No registration or dispatch."
+    modes: {
+      on_site: {
+        hourly_rate_usd: 50,
+        min_hours: 2,
+        min_total_usd: 100,
+        window_hours: { min: 4, max: 12 },
+        summary: "On-site execution in Japan: factory, warehouse, store, trade-show, sample, and document tasks."
+      },
+      remote: {
+        hourly_rate_usd: 50,
+        min_hours: 1,
+        min_total_usd: 50,
+        window_hours: { min: 2, max: 6 },
+        summary: "Remote workers and virtual assistants, local outreach, or public registry and platform verification in Japan."
+      }
+    }
+  },
+  KR: {
+    code: "KR",
+    name: "South Korea",
+    status: "active",
+    route: "/kr/",
+    country_codes: ["KR"],
+    cities: ["Seoul", "Busan", "Incheon"],
+    currency: "USD",
+    modes: {
+      on_site: {
+        hourly_rate_usd: 50,
+        min_hours: 2,
+        min_total_usd: 100,
+        window_hours: { min: 4, max: 12 },
+        summary: "On-site execution in South Korea: factory, warehouse, store, trade-show, sample, and document tasks."
+      },
+      remote: {
+        hourly_rate_usd: 50,
+        min_hours: 1,
+        min_total_usd: 50,
+        window_hours: { min: 2, max: 6 },
+        summary: "Remote workers and virtual assistants, local outreach, or public registry and platform verification in South Korea."
+      }
+    }
   }
 });
 
@@ -229,6 +493,53 @@ export const SERVICE_CATEGORIES = Object.freeze({
     ],
     required_evidence: ["structured_json", "source_references", "english_summary"]
   },
+  medical_escort: {
+    id: "medical_escort",
+    label: "Cross-Border Medical Escort & Hospital Navigation",
+    description:
+      "Strictly non-clinical: hospital accompaniment, registration and appointment logistics, Mandarin or local-language interpretation, and pharmacy pickup of over-the-counter or authorized items. No clinical advice, diagnosis, or medical sign-off.",
+    default_mode: "on_site",
+    scenarios: [
+      { id: "hospital_accompaniment", label: "Hospital accompaniment and registration logistics", example: "Accompany a visiting client to a hospital appointment in Guangzhou, help with registration logistics, and interpret between Mandarin and English." },
+      { id: "hospital_interpretation", label: "Mandarin or local-language interpretation at a hospital", example: "陪同客户到广州医院就诊，协助挂号流程并提供普通话翻译。" },
+      { id: "pharmacy_pickup_authorized", label: "Pharmacy pickup of over-the-counter or authorized items", example: "Pick up an authorized over-the-counter item from a pharmacy for a visiting client." }
+    ],
+    required_evidence: ["verification_checklist", "english_summary"]
+  },
+  travel_companion: {
+    id: "travel_companion",
+    label: "Local Travel Companion & On-Ground Concierge",
+    description:
+      "Airport pickup and arrival meet-and-greet (接机), local companion and ground escort (地陪), licensed tour guide (导游) where regulated, personal shopping guide and retail sourcing (导购), hotel check, local booking and on-ground concierge (酒店), local translation, and restaurant or venue booking checks.",
+    default_mode: "on_site",
+    scenarios: [
+      { id: "airport_meet_and_greet", label: "Airport meet-and-greet coordination", example: "Meet and greet a visiting business traveller at Changi Airport and coordinate the hotel transfer." },
+      { id: "venue_booking_check", label: "Restaurant or venue booking and check", example: "Check a restaurant reservation and confirm the venue booking for a visiting business delegation in Bangkok." },
+      { id: "itinerary_ground_support", label: "City logistics and itinerary ground support", example: "Guide a visiting business delegation between scheduled meetings and confirm each venue address in Shanghai." },
+      { id: "local_translation_companion", label: "Local translation and travel companion", example: "在樟宜机场迎接来访的商务旅客，并协助安排酒店接送。" },
+      { id: "airport_pickup_arrival", label: "Airport pickup and arrival meet-and-greet (接机)", example: "Meet and greet a visiting business traveller at Changi Airport and coordinate the hotel transfer.", note: "Via licensed transport or transfer partners where regulated." },
+      { id: "local_companion_ground_escort", label: "Local companion and ground escort (地陪)", example: "Guide a visiting business delegation between scheduled meetings and confirm each venue address in Shanghai." },
+      { id: "licensed_tour_guide", label: "Licensed tour guide (导游)", example: "Guide a visiting business delegation between scheduled meetings and confirm each venue address in Shanghai.", note: "Routed through locally licensed tour guides or licensed travel agencies where regulated." },
+      { id: "personal_shopping_guide", label: "Personal shopping guide and retail sourcing (导购)", example: "Check a retail store, record shelf availability and posted price tags for listed products.", note: "Tokyo Ginza and Akihabara, Seoul Dongdaemun, Gangnam and Seongsu, Singapore Orchard, Bangkok and Kuala Lumpur malls, Guangzhou and Shenzhen markets." },
+      { id: "hotel_check_concierge", label: "Hotel check, local booking and on-ground concierge (酒店)", example: "Check a restaurant reservation and confirm the venue booking for a visiting business delegation in Bangkok.", note: "Room and venue verification, local-language hotel booking requests, luggage and check-in logistics." }
+    ],
+    required_evidence: ["verification_checklist", "english_summary"]
+  },
+  remote_va: {
+    id: "remote_va",
+    label: "Remote Workers & Virtual Assistants (VAs)",
+    description:
+      "Remote support available across all live markets: bilingual admin, customer support, supplier follow-ups, scheduling, local-platform back-office operations, human-verified research and data cleanup, and document preparation. Strictly compliant: no credential use, KYC for others, or account renting. Remote mode, 1-hour minimum.",
+    default_mode: "remote",
+    scenarios: [
+      { id: "bilingual_admin_support", label: "Bilingual admin and customer support", example: "远程协助整理供应商报价表并跟进订单进度。" },
+      { id: "supplier_follow_up_scheduling", label: "Supplier follow-ups and scheduling", example: "Follow up with the Shenzhen supplier by email on the pending written quote and update the order schedule." },
+      { id: "platform_back_office_ops", label: "Local-platform back-office operations", example: "Update the public product listing details in the supplier back office using the approved product sheet." },
+      { id: "verified_research_data_cleanup", label: "Human-verified research and data cleanup", example: "Compile publicly posted prices from local platform listings for a product category." },
+      { id: "document_preparation", label: "Document preparation", example: "Prepare a bilingual product specification sheet from the supplier public catalog." }
+    ],
+    required_evidence: ["structured_json", "english_summary"]
+  },
   custom_local_task: {
     id: "custom_local_task",
     label: "Custom Local Task",
@@ -277,6 +588,13 @@ export const ALLOWED_TASK_CATEGORIES = Object.freeze({
     })
   )
 });
+
+export const TOP_SERVICES_BY_MARKET = Object.freeze(Object.fromEntries(Object.entries({"CN": [{"rank": 1, "name": "1688 / WeChat / Dianping / Xiaohongshu platform check"}, {"rank": 2, "name": "Mandarin supplier and factory phone calls"}, {"rank": 3, "name": "Shenzhen, Guangzhou and Yiwu factory site audit"}, {"rank": 4, "name": "Sample pickup and international forwarding"}, {"rank": 5, "name": "Canton Fair and trade show booth visit"}, {"rank": 6, "name": "Chinese business license and office verification"}, {"rank": 7, "name": "Cross-border hospital navigation and non-clinical escort (Beijing, Shanghai, Guangzhou)"}, {"rank": 8, "name": "Airport pickup and arrival meet-and-greet (接机), Mandarin business interpreter, local companion (地陪) and licensed tour guide (导游) where regulated"}, {"rank": 9, "name": "Personal shopping guide and retail sourcing (导购) in Guangzhou and Shenzhen markets, plus retail and warehouse photo/video verification; or hotel check, local booking and on-ground concierge (酒店), or custom China ground task"}, {"rank": 10, "name": "Remote workers and virtual assistants (VAs): bilingual admin, supplier follow-ups and back-office ops"}], "SG": [{"rank": 1, "name": "Cross-border medical escort and hospital navigation (Mount Elizabeth, Gleneagles, SGH, NUH; non-clinical, licensed providers where regulated)"}, {"rank": 2, "name": "CBD and registered-office physical verification"}, {"rank": 3, "name": "Commercial and residential property viewing and video walkthrough"}, {"rank": 4, "name": "F&B and retail mystery check, venue scouting, and personal shopping guide (导购) on Orchard Road"}, {"rank": 5, "name": "Marina Bay Sands and Suntec conference and expo booth representative"}, {"rank": 6, "name": "Local document courier and drop-off"}, {"rank": 7, "name": "Airport pickup and VIP arrival meet-and-greet (接机, via licensed transport partners where regulated) and travel concierge"}, {"rank": 8, "name": "Hotel check, local booking and on-ground concierge (酒店), corporate admin accompaniment (non-signing logistics)"}, {"rank": 9, "name": "Local distributor and venue phone outreach, local companion (地陪) and licensed tour guide (导游) where regulated; or custom Singapore ground task"}, {"rank": 10, "name": "Remote workers and virtual assistants (VAs): bilingual admin, scheduling and document preparation"}], "SEA": [{"rank": 1, "name": "Vietnam, Malaysia and Thailand factory, textile and electronics supplier audit"}, {"rank": 2, "name": "Penang, Bangkok and Kuala Lumpur cross-border medical escort (non-clinical, licensed providers where regulated)"}, {"rank": 3, "name": "Local mall and retail shelf distribution check, personal shopping guide (导购) in Bangkok and Kuala Lumpur malls"}, {"rank": 4, "name": "Local-language phone outreach (Malay, Thai, Vietnamese, Indonesian, Tagalog, Khmer, Lao)"}, {"rank": 5, "name": "Sample consolidation and courier handoff"}, {"rank": 6, "name": "Commercial space and showroom inspection"}, {"rank": 7, "name": "Regional trade show ground representative"}, {"rank": 8, "name": "Airport pickup and welcome meet-and-greet (接机), local travel companion (地陪) and licensed tour guide (导游) where regulated"}, {"rank": 9, "name": "Local marketplace and platform check (Shopee, Lazada, Grab, local listings), hotel check and on-ground concierge (酒店); or custom Southeast Asia ground task"}, {"rank": 10, "name": "Remote workers and virtual assistants (VAs) in the Philippines and across Southeast Asia: customer support, admin and data cleanup"}], "IN": [{"rank": 1, "name": "Manufacturing, pharma, textile and IT supplier site audit (Mumbai, Bengaluru, Delhi NCR, Chennai, Hyderabad)"}, {"rank": 2, "name": "Medical tourism non-clinical hospital escort and navigation (licensed providers where regulated)"}, {"rank": 3, "name": "Hindi and regional-language vendor verification calls"}, {"rank": 4, "name": "Sample pickup and export-ready inspection"}, {"rank": 5, "name": "Distributor and retail shelf audit, personal shopping guide and retail sourcing (导购)"}, {"rank": 6, "name": "Office and property physical verification"}, {"rank": 7, "name": "Trade expo booth visit"}, {"rank": 8, "name": "Document handoff and local errands"}, {"rank": 9, "name": "Airport pickup and arrival meet-and-greet (接机), local business travel companion (地陪), licensed tour guide (导游) where regulated, hotel check and concierge (酒店); or custom India ground task"}, {"rank": 10, "name": "Remote workers and virtual assistants (VAs): back-office ops, human-verified research and data cleanup"}], "JP": [{"rank": 1, "name": "Japanese-language phone calls (restaurants, ryokan, clinics, suppliers where online booking fails)"}, {"rank": 2, "name": "Tokyo, Osaka and Kyoto restaurant and venue reservation and check"}, {"rank": 3, "name": "Health checkup and hospital non-clinical escort with Japanese interpretation (licensed providers where regulated)"}, {"rank": 4, "name": "Akihabara, Ginza and specialty retail sourcing, personal shopping guide (导购) and in-store stock check"}, {"rank": 5, "name": "Factory and craft supplier site visit"}, {"rank": 6, "name": "Tokyo Big Sight and Makuhari Messe trade show visit"}, {"rank": 7, "name": "Real estate, akiya and commercial space video walkthrough"}, {"rank": 8, "name": "Airport pickup and arrival meet-and-greet (接机), local travel companion (地陪) and cultural concierge with licensed tour guide (导游) where regulated"}, {"rank": 9, "name": "Hotel and ryokan check, local-language booking and on-ground concierge (酒店); sample and parcel pickup and international forwarding; or custom Japan ground task"}, {"rank": 10, "name": "Remote workers and virtual assistants (VAs): bilingual admin, booking follow-ups and document preparation"}], "KR": [{"rank": 1, "name": "Seoul medical and aesthetics clinic non-clinical escort and Korean interpretation (Gangnam, Apgujeong; licensed facilitators where required)"}, {"rank": 2, "name": "Dongdaemun, Seongsu and K-beauty wholesale and supplier sourcing visit, personal shopping guide (导购)"}, {"rank": 3, "name": "Korean-language phone calls (clinics, venues, factories)"}, {"rank": 4, "name": "Naver Map, Coupang and Korean local platform verification"}, {"rank": 5, "name": "K-beauty and consumer goods sample pickup and inspection"}, {"rank": 6, "name": "Pop-up store and retail trend photo and video audit"}, {"rank": 7, "name": "COEX and KINTEX trade show booth visit"}, {"rank": 8, "name": "Airport pickup and arrival meet-and-greet (接机), Seoul and Busan local travel companion (地陪) and concierge with licensed tour guide (导游) where regulated"}, {"rank": 9, "name": "Hotel check, local-language booking and on-ground concierge (酒店); office and property walkthrough; or custom Korea ground task"}, {"rank": 10, "name": "Remote workers and virtual assistants (VAs): bilingual admin, supplier follow-ups and scheduling"}]}).map(([k,v]) => [k, Object.freeze(v.map(Object.freeze))])));
+
+// Backward-compatible alias: the China list.
+export const TOP_SERVICES = TOP_SERVICES_BY_MARKET.CN;
+
+export const LICENSED_PROVIDERS_RULE = "Licensed Providers Only for Regulated Services: whenever a local task touches a regulated or license-required activity (for example licensed tour guiding, regulated healthcare facilitation, or legal, notarial or licensed courier services), GroundCall only onboards and routes through locally licensed institutions or providers, never unlicensed individuals. General non-regulated errands, escort and interpretation remain open to verified individuals and local agencies.";
 
 export const REGION_CODES = Object.freeze(Object.keys(REGIONS));
 export const ACTIVE_REGION_CODES = Object.freeze(
