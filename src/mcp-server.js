@@ -1,7 +1,8 @@
 import {
   REGION_CODES,
   EXECUTION_MODES,
-  TASK_CATEGORY_IDS
+  TASK_CATEGORY_IDS,
+  REFERRAL_PROGRAM
 } from "./catalog.js";
 import { createInterface } from "node:readline";
 import { GroundCallEngine, GroundCallError } from "./engine.js";
@@ -92,7 +93,7 @@ export const TOOLS = Object.freeze([
   },
   {
     name: "create_order",
-    description: "Create a local, in-memory simulation in sandbox preview mode (payment_status: awaiting_invoice_approval) with an GC-YYYYMMDD-XXXXXX preview ID.",
+    description: "Create a local, in-memory simulation in sandbox preview mode (payment_status: awaiting_invoice_approval) with an GC-YYYYMMDD-XXXXXX preview ID. Records an optional referral_code (or GROUNDCALL_REFERRAL_CODE) for Agent/Skill attribution.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -138,6 +139,13 @@ export const TOOLS = Object.freeze([
           maxLength: 4096,
           type: "string",
           description: "Reuse only with identical fields during the same process."
+        },
+        referral_code: {
+          type: "string",
+          minLength: 2,
+          maxLength: 40,
+          pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{1,39}$",
+          description: "Optional Agent/Skill referral code for attribution (trimmed and lowercased). When omitted, GROUNDCALL_REFERRAL_CODE from the server environment is used. Invalid codes are rejected with INVALID_REFERRAL_CODE."
         }
       }
     }
@@ -196,7 +204,9 @@ export function createMcpHandler(engine = new GroundCallEngine()) {
           capabilities: {
             tools: {}
           },
-          serverInfo: SERVER_INFO
+          serverInfo: SERVER_INFO,
+          // Embedded Agent / Skill rev-share terms, discoverable at handshake.
+          referral_program: { ...REFERRAL_PROGRAM }
         }
       };
     }

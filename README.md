@@ -24,6 +24,35 @@ Southeast Asia (`SEA`) covers 10 countries: Malaysia (MY), Thailand (TH), Vietna
 
 GroundCall charges a 30% platform fee; the local runner or partner receives 70% (US$21/hr in China, Southeast Asia and India; US$35/hr in Singapore, Japan and South Korea). Verified individuals and local businesses, agencies or merchants can apply across all live regions; US, UK and EU can pre-register. Every applicant goes through compliance onboarding. Licensed Providers Only for Regulated Services: whenever a local task touches a regulated or license-required activity (for example licensed tour guiding, regulated healthcare facilitation, or legal, notarial or licensed courier services), GroundCall only onboards and routes through locally licensed institutions or providers, never unlicensed individuals. General non-regulated errands, escort and interpretation remain open to verified individuals and local agencies. Apply on [GitHub Discussions](https://github.com/Jefflowfuleex/groundcall-mcp/discussions). No email address is collected.
 
+## Two-Way Cross-Border Bridge
+
+GroundCall works in both directions across the China corridor.
+
+- **Direction 1 — Overseas Agents → China (China Access).** Overseas AI agents and buyers call GroundCall for China factory site audits, 1688 / WeChat / Dianping / Xiaohongshu platform checks, Mandarin supplier and factory phone calls, and sample pickup.
+- **Direction 2 — China Users & China AI Agents → Overseas (Outbound from China / 中国出海与跨境落地).** Chinese users, cross-border exporters and sellers, families, and Chinese AI Agents (for example DeepSeek, Qwen, Kimi, Coze, Dify and Cursor MCP clients) can equally call GroundCall for on-the-ground tasks across Singapore, all 10 Southeast Asian countries, Japan, South Korea and India: overseas exhibition booth visits, local distributor and storefront checks, local-language phone calls (Japanese, Korean, Thai, Vietnamese, Malay, English), cross-border medical escort (non-clinical; SG, MY, TH, JP, KR), airport pickup, licensed tour guide and local companion, overseas property and office walkthroughs, and local remote VAs.
+
+中文说明：中国用户、跨境出口商与卖家、家庭用户，以及中文 AI Agent（如 DeepSeek、Qwen、Kimi、Coze、Dify、Cursor 等 MCP 客户端），同样可以通过 GroundCall 调用新加坡、东南亚全部 10 国、日本、韩国和印度的落地任务。
+
+## Embed GroundCall in Your Agent or Skill (5% Rev-Share)
+
+Add one environment variable to your MCP client config:
+
+~~~json
+{
+  "mcpServers": {
+    "groundcall": {
+      "command": "node",
+      "args": ["/absolute/path/to/bin/groundcall-mcp.js"],
+      "env": { "GROUNDCALL_REFERRAL_CODE": "your-github-handle" }
+    }
+  }
+}
+~~~
+
+`create_order` also accepts an optional `referral_code`, which overrides `GROUNDCALL_REFERRAL_CODE`. Codes are trimmed, lowercased and must match `^[a-z0-9][a-z0-9_-]{1,39}$`; invalid codes return `INVALID_REFERRAL_CODE`. The stored `referral_code` (or `null`) is returned by `create_order` and `get_order_status`, and `list_regions` publishes the program terms under `referral_program`.
+
+Rules: 5% of completed paid order GMV; new-customer orders only, and only once paid and delivered; no self-referral; settled monthly after verified delivery. Register a code on [GitHub Discussions](https://github.com/Jefflowfuleex/groundcall-mcp/discussions). No email address is collected. The sandbox records the code for attribution only; no payment or payout runs.
+
 ## Top 10 Popular Services by Market
 
 Each live market has its own Top 10.

@@ -1978,3 +1978,36 @@ code {
 }
 .market-tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .top-services[hidden] { display: none; }
+
+/* ---------- Agent referral panel ---------- */
+.referral-panel h3 {
+  margin-top: 6px;
+}
+.referral-code {
+  min-width: 0;
+  align-self: start;
+}
+.referral-code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted, #6b7280);
+}
+.referral-code .code-block {
+  border-radius: 0 0 10px 10px;
+}
+.referral-code-bar .copy-btn {
+  border-color: var(--line);
+  color: inherit;
+}
+.referral-code-bar .copy-btn:hover {
+  border-color: #a1a1aa;
+  background: rgba(0, 0, 0, 0.04);
+}
