@@ -17,7 +17,7 @@ test("listRegions returns active Day-1 regions and global waitlist regions with 
   for (const r of activeOnly.regions) {
     assert.equal(r.status, "active");
     assert.ok(r.route.startsWith("/"));
-    assert.ok(r.route_url.startsWith("https://jefflowfuleex.github.io/groundcall-mcp/"));
+    assert.ok(r.route_url.startsWith("https://agents.talentpool.com.sg/"));
   }
 
   const waitlistOnly = engine.listRegions({ status: "waitlist" });

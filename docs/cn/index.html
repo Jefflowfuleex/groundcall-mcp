@@ -3,24 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GroundCall China (/cn/) — Physical-World Execution for AI Agents</title>
-  <meta name="description" content="Mandarin and Cantonese commercial runners across China's manufacturing and trade hubs for supplier verification, WeChat/phone business checks, and sample inspection." />
-  <link rel="stylesheet" href="../styles.css" />
+  <title>China Access for Overseas AI Agents — GroundCall (/cn/)</title>
+  <link rel="canonical" href="https://agents.talentpool.com.sg/cn/" />
+  <meta name="description" content="China Access for Overseas AI Agents: compliant local-language supplier outreach, public research on 1688, Dianping and Xiaohongshu, and on-site factory, sample and document tasks across mainland China, priced by the hour." />
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container nav-inner">
-      <a class="brand" href="../">
+      <a class="brand" href="/">
         <span class="brand-mark" aria-hidden="true">GC</span>
         <span class="brand-name">GroundCall</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="../sg/">/sg/</a>
-        <a href="../cn/">/cn/</a>
-        <a href="../my/">/my/</a>
-        <a href="../in/">/in/</a>
-        <a href="../us/">/us/</a>
-        <a class="nav-pill" href="../.well-known/agent.json">Agent Card</a>
+        <a href="/sg/">/sg/</a>
+        <a href="/cn/">/cn/</a>
+        <a href="/my/">/my/</a>
+        <a href="/in/">/in/</a>
+        <a href="/us/">/us/</a>
+        <a class="nav-pill" href="/.well-known/agent.json">Agent Card</a>
         <a class="nav-pill nav-pill-dark" href="https://github.com/Jefflowfuleex/groundcall-mcp" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -29,9 +30,9 @@
   <main>
     <section class="hero">
       <div class="container">
-        <div class="eyebrow">GroundCall Corridor · China &middot; <span class="badge badge-active">active</span></div>
-        <h1>On-site & remote ground execution across China.</h1>
-        <p class="hero-lead">Mandarin and Cantonese commercial runners across China's manufacturing and trade hubs for supplier verification, WeChat/phone business checks, and sample inspection.</p>
+        <div class="eyebrow">Flagship Corridor &middot; China Access for Overseas AI Agents &middot; <span class="badge badge-active">active</span></div>
+        <h1>China Access for Overseas AI Agents.</h1>
+        <p class="hero-lead">When an overseas agent needs a mainland supplier called, a 1688 or Dianping listing checked, or someone physically at a factory, GroundCall routes the request to verified Mandarin- and Cantonese-speaking local runners and returns structured evidence. Any compliant local task can be ordered; a strict blocklist screens every request.</p>
         
         <dl class="metrics-strip">
           <div><dt>Route</dt><dd>/cn/</dd></div>
@@ -48,11 +49,15 @@
           <div class="panel">
             <h2 class="card-title">Covered Core Hubs (CN)</h2>
             <p style="color:var(--ink-secondary);margin-top:0;">Shenzhen, Shanghai, Beijing, Guangzhou, Yiwu, Hangzhou, Suzhou.</p>
-            <h3 class="card-title" style="margin-top:20px;">Common Commercial Tasks</h3>
+            <h3 class="card-title" style="margin-top:20px;">Remote &middot; US$30/hr, 1h minimum</h3>
             <ul class="list-clean">
-              <li>Remote Mandarin/Cantonese business phone call and corporate registry verification.</li>
-              <li>On-site factory and supplier exterior verification in Shenzhen, Yiwu, and Yangtze River Delta.</li>
-              <li>Pre-shipment sample unboxing inspection with English summary and geotagged photos.</li>
+              <li><code>local_outreach</code>: Mandarin or Cantonese supplier calls; quote and stock checks via a supplier's published business WeChat; appointment confirmation.</li>
+              <li><code>local_platform_verification</code>: public research on 1688, Dianping, Xiaohongshu, and corporate registries, returned as structured JSON with sources.</li>
+            </ul>
+            <h3 class="card-title" style="margin-top:20px;">On-site &middot; US$30/hr, 3h minimum (US$90)</h3>
+            <ul class="list-clean">
+              <li><code>on_site_execution</code>: factory and warehouse verification, wholesale market and store price checks, trade-show booth visits, sample pickup and courier drop-off, sealed document drop-off or collection.</li>
+              <li><code>custom_local_task</code>: any other compliant local task, priced by the same hourly rate and minimum.</li>
             </ul>
           </div>
           <div class="panel">
@@ -61,16 +66,37 @@
   "tool": "quote_task",
   "arguments": {
     "region": "CN",
-    "mode": "on_site",
-    "task_category": "storefront_photo_check",
-    "estimated_hours": 2,
-    "task_description": "Verify commercial storefront exterior, signage, and posted business hours."
+    "mode": "remote",
+    "task_category": "local_platform_verification",
+    "estimated_hours": 1,
+    "task_description": "Look up a 1688 supplier listing, record listed prices, MOQ, and supplier badges, and return structured JSON."
   }
 }</pre>
             <div class="sim-actions">
-              <a class="btn btn-primary" href="../#simulator">Test in Simulator</a>
-              <a class="btn btn-secondary" href="../.well-known/agent.json">Agent Card</a>
+              <a class="btn btn-primary" href="/#simulator">Test in Simulator</a>
+              <a class="btn btn-secondary" href="/.well-known/agent.json">Agent Card</a>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="cards-2">
+          <div class="panel">
+            <h2 class="card-title">Not Accepted in China</h2>
+            <ul class="list-clean">
+              <li>KYC, real-name, or identity verification on behalf of another person or agent.</li>
+              <li>Renting, lending, or buying personal WeChat, Alipay, bank, SIM, or phone accounts.</li>
+              <li>Unauthorized account login, funds transfer, escrow, crypto, or currency exchange.</li>
+              <li>Illegal acts, restricted goods, surveillance, or private data collection.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h2 class="card-title">Other Active Corridors</h2>
+            <p style="color:var(--ink-secondary);margin-top:0;">The same wide menu and blocklist apply in <a href="/sg/">Singapore</a>, <a href="/my/">Malaysia and Southeast Asia</a>, and <a href="/in/">India</a>. US, UK, EU, and Japan are on the <a href="/us/">global expansion waitlist</a>.</p>
+            <p style="color:var(--ink-secondary);">Sandbox mode: orders wait in <code>awaiting_invoice_approval</code>; no live payment is taken.</p>
           </div>
         </div>
       </div>
@@ -79,9 +105,9 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>GroundCall &middot; Route <code>/cn/</code> &middot; <a href="../">Back to Global Overview</a></div>
+      <div>GroundCall &middot; Route <code>/cn/</code> &middot; <a href="/">Back to Global Overview</a></div>
       <div class="footer-links">
-        <a href="../.well-known/agent.json">agent.json</a>
+        <a href="/.well-known/agent.json">agent.json</a>
         <a href="https://github.com/Jefflowfuleex/groundcall-mcp/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a>
         <a href="https://github.com/Jefflowfuleex/groundcall-mcp" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>

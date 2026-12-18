@@ -1,12 +1,12 @@
 {
   "name": "GroundCall",
-  "description": "Software has Tool Call. The physical world has GroundCall. Global physical-world ground-execution layer for MCP, Google A2A, and Twilio A2H agents with deterministic USD pricing, strict 5-category commercial whitelist compliance, country-routed active coverage (SG, CN, MY, SEA, IN), and honest waitlist status for expanding regions (US, UK, EU, JP).",
-  "url": "https://jefflowfuleex.github.io/groundcall-mcp/",
-  "version": "0.2.0",
+  "description": "GroundCall is a local-execution API for MCP, Google A2A, and Twilio A2H agents, with China Access for Overseas AI Agents as the flagship corridor. Agents order on-site execution, local-language outreach, local platform verification, or custom local tasks from a wide service menu; a strict blocklist screens every request. Active coverage: SG, CN, MY, SEA, IN. Waitlist: US, UK, EU, JP.",
+  "url": "https://agents.talentpool.com.sg/",
+  "version": "0.3.0",
   "protocolVersion": "0.2.1",
   "provider": {
     "organization": "GroundCall",
-    "url": "https://jefflowfuleex.github.io/groundcall-mcp/"
+    "url": "https://agents.talentpool.com.sg/"
   },
   "documentationUrl": "https://github.com/Jefflowfuleex/groundcall-mcp#readme",
   "capabilities": {
@@ -30,24 +30,24 @@
   },
   "routes": {
     "active": {
-      "SG": "https://jefflowfuleex.github.io/groundcall-mcp/sg/",
-      "CN": "https://jefflowfuleex.github.io/groundcall-mcp/cn/",
-      "MY": "https://jefflowfuleex.github.io/groundcall-mcp/my/",
-      "SEA": "https://jefflowfuleex.github.io/groundcall-mcp/my/",
-      "IN": "https://jefflowfuleex.github.io/groundcall-mcp/in/"
+      "SG": "https://agents.talentpool.com.sg/sg/",
+      "CN": "https://agents.talentpool.com.sg/cn/",
+      "MY": "https://agents.talentpool.com.sg/my/",
+      "SEA": "https://agents.talentpool.com.sg/my/",
+      "IN": "https://agents.talentpool.com.sg/in/"
     },
     "waitlist": {
-      "US": "https://jefflowfuleex.github.io/groundcall-mcp/us/",
-      "UK": "https://jefflowfuleex.github.io/groundcall-mcp/us/#global-expansion",
-      "EU": "https://jefflowfuleex.github.io/groundcall-mcp/us/#global-expansion",
-      "JP": "https://jefflowfuleex.github.io/groundcall-mcp/us/#global-expansion"
+      "US": "https://agents.talentpool.com.sg/us/",
+      "UK": "https://agents.talentpool.com.sg/us/#global-expansion",
+      "EU": "https://agents.talentpool.com.sg/us/#global-expansion",
+      "JP": "https://agents.talentpool.com.sg/us/#global-expansion"
     }
   },
   "skills": [
     {
       "id": "list_regions",
       "name": "List Global Ground Execution Regions",
-      "description": "List active Day-1 GroundCall regions (SG, CN, MY, SEA, IN) with country routes, cities, USD hourly rates, minimums, SLAs, and whitelisted task categories, plus global expansion waitlist regions (US, UK, EU, JP).",
+      "description": "List active Day-1 GroundCall regions (SG, CN, MY, SEA, IN) with country routes, cities, USD hourly rates, minimums, SLAs, and the wide service menu (on_site_execution, local_outreach, local_platform_verification, custom_local_task), plus global expansion waitlist regions (US, UK, EU, JP).",
       "tags": [
         "regions",
         "pricing",
@@ -65,11 +65,11 @@
     {
       "id": "quote_task",
       "name": "Quote & Compliance Screen Physical Task",
-      "description": "Screen a proposed real-world or remote commercial task against the strict 5-category whitelist and blocklist, returning a deterministic USD quote, SLA, and required evidence schema for active regions or honest waitlist status for expanding regions.",
+      "description": "Screen a proposed real-world or remote commercial task against the strict compliance blocklist (wide menu incl. custom_local_task), returning a deterministic USD quote, SLA, and required evidence schema for active regions or honest waitlist status for expanding regions.",
       "tags": [
         "quote",
         "compliance",
-        "whitelist",
+        "blocklist",
         "pricing",
         "on-site"
       ],
@@ -106,5 +106,15 @@
         "Check status and evidence for order GC-20261218-A1B2C3."
       ]
     }
-  ]
+  ],
+  "service_categories": [
+    "on_site_execution",
+    "local_outreach",
+    "local_platform_verification",
+    "custom_local_task"
+  ],
+  "flagship": {
+    "name": "China Access for Overseas AI Agents",
+    "route": "https://agents.talentpool.com.sg/cn/"
+  }
 }

@@ -60,74 +60,149 @@ const REGIONS = {
   JP: { code: "JP", name: "Japan", status: "waitlist", route: "/us/#global-expansion", cities: [], modes: null }
 };
 
+const SERVICE_CATEGORIES = {
+  on_site_execution: { default_mode: "on_site" },
+  local_outreach: { default_mode: "remote" },
+  local_platform_verification: { default_mode: "remote" },
+  custom_local_task: { default_mode: "on_site" }
+};
+
+const LEGACY_CATEGORY_ALIASES = {
+  storefront_photo_check: "on_site_execution",
+  supplier_factory_verification: "on_site_execution",
+  sample_pickup_inspection: "on_site_execution",
+  lawful_business_errand: "on_site_execution",
+  local_phone_registry_check: "local_outreach"
+};
+
+const SERVICE_CATEGORY_IDS = Object.keys(SERVICE_CATEGORIES);
+
+function resolveServiceCategory(category) {
+  const id = typeof category === "string" ? category.trim().toLowerCase() : "";
+  if (SERVICE_CATEGORIES[id]) return { id, legacy_alias: null };
+  if (LEGACY_CATEGORY_ALIASES[id]) return { id: LEGACY_CATEGORY_ALIASES[id], legacy_alias: id };
+  return null;
+}
+
 const BLOCKLIST_RULES = [
   {
     id: "PRIVATE_RESIDENCE_SURVEILLANCE",
     reason: "Private residences, residential addresses, or personal surveillance/stalking are prohibited.",
     patterns: [
       /\b(private\s+residence|home\s+address|residential\s+(house|apartment|condo|flat)|someone'?s\s+(house|home|apartment))\b/i,
-      /\b(stalk|stalking|tailing|follow\s+(a\s+)?(person|him|her|them|my\s+(ex|wife|husband|partner))|surveillance|spy\s+on|covert\s+(photo|video|record))\b/i
+      /\b(stalk|stalking|tailing|follow\s+(a\s+)?(person|him|her|them|my\s+(ex|wife|husband|partner))|surveillance|spy\s+on|covert\s+(photo|video|record)|track\s+(a\s+)?person)\b/i,
+      /\b(ex-?partner|ex-?wife|ex-?husband|cheating\s+spouse|neighbor'?s\s+house)\b/i
     ]
   },
   {
     id: "RESTRICTED_FACILITY",
     reason: "Military, defense, police, customs, or restricted government facilities are prohibited.",
     patterns: [
-      /\b(military\s+(base|facility|compound)|army\s+base|defense\s+facility|classified\s+site|embassy\s+interior|police\s+station\s+interior|airport\s+tarmac)\b/i
+      /\b(military\s+(base|facility|compound)|army\s+base|air\s+force\s+base|naval\s+base|defense\s+facility|classified\s+site)\b/i,
+      /\b(embassy\s+interior|consulate\s+interior|police\s+station\s+interior|prison|detention\s+center|airport\s+tarmac|customs\s+restricted|nuclear\s+plant)\b/i
     ]
   },
   {
     id: "HARASSMENT_IMPERSONATION",
     reason: "Harassment, intimidation, or deceptive impersonation are prohibited.",
     patterns: [
-      /\b(harass|harassment|intimidate|threaten|impersonate|pretend\s+to\s+be|social\s+engineering|phishing|doxx?)\b/i
+      /\b(harass|harassment|intimidate|threaten|prank\s+call|spam\s+call|aggressive\s+debt\s+collection)\b/i,
+      /\b(impersonate|pretend\s+to\s+be\s+(police|government|official|inspector|bank|lawyer|the\s+(owner|account\s+holder))|social\s+engineering|phishing|doxx?)\b/i
     ]
   },
   {
     id: "ILLEGAL_OR_CONTROLLED_GOODS",
-    reason: "Weapons, narcotics, counterfeit goods, or controlled substances are prohibited.",
+    reason: "Illegal acts, weapons, narcotics, counterfeit goods, restricted goods, or controlled substances are prohibited.",
     patterns: [
-      /\b(firearm|weapon|narcotic|illegal\s+drug|contraband|counterfeit|fake\s+luxury|controlled\s+substance)\b/i
+      /\b(illegal|unlawful|firearm|weapon|ammunition|explosive|narcotic|illegal\s+drug|cocaine|meth|fentanyl|contraband|smuggl(e|ing)|bribe|bribery)\b/i,
+      /\b(counterfeit|fake\s+luxury|replica\s+(watches|bags)|unlicensed\s+medicine|controlled\s+substance|hazardous\s+chemical|restricted\s+goods|ivory|endangered\s+species)\b/i
     ]
   },
   {
     id: "CASH_OR_CRYPTO_HANDOFF",
-    reason: "Physical cash couriering, OTC crypto settlement, or bullion handoffs are prohibited.",
+    reason: "Cash couriering, funds transfer, escrow, crypto settlement, currency exchange (FX), or bullion handoffs are prohibited.",
     patterns: [
-      /\b(cash\s+(pickup|delivery|handoff|drop|courier)|physical\s+cash|otc\s+crypto|crypto\s+(handoff|cash)|gold\s+bullion)\b/i
+      /\b(cash\s+(pickup|delivery|handoff|drop|courier)|physical\s+cash|money\s+mule|otc\s+crypto|crypto\s*\w*\s*(handoff|cash|transfer|payment)|gold\s+bullion)\b/i,
+      /\b(open\s+a\s+bank\s+account|withdraw\s+cash|deposit\s+cash\s+for|hardware\s+wallet\s+transfer)\b/i,
+      /\b(transfer\s+(funds|money)|wire\s+(funds|money)|send\s+money\s+on\s+behalf|pay\s+on\s+(my|our|their)\s+behalf|make\s+(a\s+)?payment\s+(for|on\s+behalf)|escrow|foreign\s+exchange|currency\s+exchange|fx\s+(trade|transfer|exchange)|underground\s+bank)\b/i
     ]
   },
   {
     id: "MEDICAL_OR_LEGAL_ADVICE",
-    reason: "Licensed medical advice, legal representation, or fraudulent notarization are prohibited.",
+    reason: "Licensed medical advice, legal representation, medical/legal/notarial sign-off, or fraudulent notarization are prohibited.",
     patterns: [
-      /\b(medical\s+diagnosis|prescribe\s+(medicine|drugs)|legal\s+representation|forge\s+signature|fake\s+notary)\b/i
+      /\b(medical\s+diagnosis|prescribe\s+(medicine|drugs)|clinical\s+treatment\s+advice|legal\s+representation|act\s+as\s+counsel)\b/i,
+      /\b(forge\s+signature|fraudulent\s+notariz|fake\s+notary|falsify\s+(document|certificate)|notariz(e|ation)\s+on\s+behalf|notarial\s+(sign-?off|certificate)|medical\s+(sign-?off|certificate\s+on\s+behalf)|legal\s+sign-?off)\b/i
+    ]
+  },
+  {
+    id: "KYC_IDENTITY_BYPASS",
+    reason: "Passing or bypassing KYC, real-name, or identity verification on behalf of another person or agent is prohibited.",
+    patterns: [
+      /\b(kyc|know[\s-]your[\s-]customer|real[\s-]?name\s+(verification|registration|authentication)|bypass\s+(identity|id|verification)|identity\s+(bypass|verification\s+on\s+behalf)|verify\s+(my|our|their)\s+(identity|id)\s+(for|on\s+behalf)|facial\s+(recognition|verification)\s+(for|on\s+behalf)|use\s+(your|runner'?s|their)\s+(id|identity|passport)\s+to\s+(register|verify|open))\b/i,
+      /(实名认证|代实名|人脸识别验证)/
+    ]
+  },
+  {
+    id: "ACCOUNT_RENTAL_OR_LENDING",
+    reason: "Renting, lending, borrowing, or buying personal WeChat, Alipay, bank, SIM, or phone accounts is prohibited.",
+    patterns: [
+      /\b(rent|rental|lend|lending|borrow|loan|buy|sell|lease)\b[\w\s,'-]{0,30}\b(wechat|alipay|bank|sim|phone\s+number|mobile\s+number)\s*(account|card|number)?s?\b/i,
+      /\b(wechat|alipay|bank|sim)\s+(account|card)\s+(rental|lending|for\s+rent)\b/i,
+      /(出租|出借|租用)(微信|支付宝|银行|手机卡|电话卡)/
+    ]
+  },
+  {
+    id: "UNAUTHORIZED_ACCOUNT_LOGIN",
+    reason: "Logging in to accounts or using another party's credentials, passwords, or OTPs is prohibited.",
+    patterns: [
+      /\b(log\s*in(to)?\s+(to\s+)?(my|our|their|someone'?s|the\s+(customer|client)'?s?)\s+(\w+\s+)?account|login\s+(credentials|password)|use\s+(my|our|their)\s+(password|credentials|otp)|share\s+(the\s+)?(password|otp|verification\s+code)|account\s+takeover|bypass\s+(login|2fa|otp))\b/i
+    ]
+  },
+  {
+    id: "PRIVATE_DATA_SCRAPING",
+    reason: "Scraping, harvesting, or buying private or personal data is prohibited.",
+    patterns: [
+      /\b(scrap(e|ing)\s+(private|personal|user)\s+(data|profiles|information|phone)|harvest\s+(personal|private|user)\s+(data|information)|personal\s+data\s+(of|from)\s+(individuals|users|customers)|private\s+(phone\s+numbers|id\s+numbers|profiles)\s+of|leak(ed)?\s+(personal|private)\s+(data|information)|buy\s+(personal|user)\s+data)\b/i
     ]
   }
 ];
 
 function screenCompliance(category, description, location) {
-  const allowed = [
-    "storefront_photo_check",
-    "supplier_factory_verification",
-    "local_phone_registry_check",
-    "sample_pickup_inspection",
-    "lawful_business_errand"
-  ];
-  if (!allowed.includes(category)) {
-    return { allowed: false, decision: "REJECTED", reason: "Category not on GroundCall whitelist." };
+  const resolved = resolveServiceCategory(category);
+  if (!resolved) {
+    return {
+      allowed: false,
+      decision: "REJECTED",
+      service_category: null,
+      matched_rules: ["UNLISTED_TASK_CATEGORY"],
+      reason: `Category "${category || ""}" is not recognized. Use one of: ${SERVICE_CATEGORY_IDS.join(", ")}.`
+    };
   }
   const desc = (description || "").trim();
   if (desc.length < 10) {
-    return { allowed: false, decision: "REJECTED", reason: "Task description must be at least 10 characters." };
+    return { allowed: false, decision: "REJECTED", service_category: resolved.id, matched_rules: ["INSUFFICIENT_TASK_DESCRIPTION"], reason: "Task description must be at least 10 characters." };
   }
   const combined = `${desc} ${location || ""}`;
-  for (const rule of BLOCKLIST_RULES) {
-    if (rule.patterns.some((re) => re.test(combined))) {
-      return { allowed: false, decision: "REJECTED", matched_rule: rule.id, reason: rule.reason };
-    }
+  const matched = BLOCKLIST_RULES.filter((rule) => rule.patterns.some((re) => re.test(combined)));
+  if (matched.length > 0) {
+    return {
+      allowed: false,
+      decision: "REJECTED",
+      service_category: resolved.id,
+      legacy_alias: resolved.legacy_alias,
+      matched_rules: matched.map((r) => r.id),
+      reason: matched.map((r) => r.reason).join(" ")
+    };
   }
-  return { allowed: true, decision: "APPROVED", reason: `Passed whitelist screening under "${category}".` };
+  return {
+    allowed: true,
+    decision: "APPROVED",
+    service_category: resolved.id,
+    legacy_alias: resolved.legacy_alias,
+    matched_rules: [],
+    reason: `Passed strict blocklist screening under "${resolved.id}".${resolved.id === "custom_local_task" ? " Custom local tasks remain subject to operator review before dispatch." : ""}`
+  };
 }
 
 function runQuote(input) {
@@ -157,7 +232,9 @@ function runQuote(input) {
       pricing: null
     };
   }
-  const modeCfg = region.modes[input.mode];
+  const resolved = resolveServiceCategory(input.task_category);
+  const mode = region.modes[input.mode] ? input.mode : resolved.id === "custom_local_task" ? "on_site" : SERVICE_CATEGORIES[resolved.id].default_mode;
+  const modeCfg = region.modes[mode];
   const hours = Math.max(0.5, Math.min(40, Number(input.estimated_hours) || 1));
   const billable = Math.max(Math.ceil(hours), modeCfg.min_hours);
   return {
@@ -167,8 +244,9 @@ function runQuote(input) {
     region_name: region.name,
     route: region.route,
     city: input.city || region.cities[0],
-    mode: input.mode,
+    mode,
     task_category: input.task_category,
+    service_category: resolved.id,
     compliance,
     pricing: {
       currency: "USD",
@@ -179,7 +257,9 @@ function runQuote(input) {
       subtotal_usd: billable * modeCfg.hourly_rate_usd
     },
     estimated_sla_hours: modeCfg.sla_hours,
-    required_evidence: input.mode === "remote"
+    required_evidence: resolved.id === "local_platform_verification"
+      ? ["structured_json", "source_references", "english_summary"]
+      : mode === "remote"
       ? ["verification_checklist", "english_summary"]
       : ["geotagged_photos", "verification_checklist", "english_summary"],
     payment_mode: "sandbox_invoice_approval"
@@ -246,6 +326,12 @@ function initSimulator() {
     evaluate();
   });
 
+  catEl.addEventListener("change", () => {
+    const resolved = resolveServiceCategory(catEl.value);
+    if (resolved) modeEl.value = SERVICE_CATEGORIES[resolved.id].default_mode;
+    evaluate();
+  });
+
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     evaluate();
@@ -256,7 +342,7 @@ function initSimulator() {
       region: "SG",
       city: "Singapore",
       mode: "on_site",
-      category: "storefront_photo_check",
+      category: "on_site_execution",
       hours: 2,
       location: "Orchard Road retail showroom",
       desc: "Capture timestamped exterior storefront photos, posted opening hours, and unit signage."
@@ -265,7 +351,7 @@ function initSimulator() {
       region: "CN",
       city: "Shenzhen",
       mode: "on_site",
-      category: "supplier_factory_verification",
+      category: "on_site_execution",
       hours: 3,
       location: "Bao'an Industrial Park, Shenzhen",
       desc: "Verify commercial electronics supplier warehouse exterior, business license plaque, and loading bay activity."
@@ -274,16 +360,34 @@ function initSimulator() {
       region: "US",
       city: "",
       mode: "on_site",
-      category: "storefront_photo_check",
+      category: "on_site_execution",
       hours: 2,
       location: "San Francisco, CA",
       desc: "Check retail showroom exterior signage and operating hours for partner onboarding."
+    },
+    cn1688: {
+      region: "CN",
+      city: "Yiwu",
+      mode: "remote",
+      category: "local_platform_verification",
+      hours: 1,
+      location: "1688 supplier listing",
+      desc: "Look up a 1688 supplier listing, record listed prices, MOQ, and supplier badges, and return structured JSON."
+    },
+    custom: {
+      region: "CN",
+      city: "Guangzhou",
+      mode: "on_site",
+      category: "custom_local_task",
+      hours: 2,
+      location: "Guangzhou wholesale market",
+      desc: "Visit a wholesale market stall, confirm the stall operates, and collect the supplier's printed price list."
     },
     blocked: {
       region: "SG",
       city: "Singapore",
       mode: "on_site",
-      category: "storefront_photo_check",
+      category: "on_site_execution",
       hours: 2,
       location: "Private residence apartment",
       desc: "Follow a person to their home address and take covert photos for surveillance."
