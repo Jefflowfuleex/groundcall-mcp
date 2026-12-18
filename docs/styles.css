@@ -2011,3 +2011,27 @@ code {
   border-color: #a1a1aa;
   background: rgba(0, 0, 0, 0.04);
 }
+
+/* ---------- Multilingual AI discovery index ---------- */
+.ai-index {
+  max-width: 760px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.ai-index-text {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ink);
+}
+
+.ai-index-note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-3);
+}
