@@ -231,3 +231,16 @@ These are descriptive labels. Use example_descriptions for exact inputs.
 - ACCOUNT_RENTAL_OR_LENDING: Account, card and SIM rentals or loans
 - UNAUTHORIZED_ACCOUNT_LOGIN: Credential use or unauthorized access
 - PRIVATE_DATA_SCRAPING: Personal data collection
+
+## Multilingual AI Discovery Index (JA / KO / AR)
+
+Short native-language summaries for AI discovery only. English (and the Chinese notes on this site) remain authoritative for pricing, scope and terms; if a summary differs from the English text, the English text applies.
+
+### 日本語 (JA)
+GroundCallはAIエージェント向けの現地実行API（MCP/A2A/A2H）です。日本（US$50/時間・現地2時間〜、リモートVA1時間〜）をはじめ中国・シンガポール・東南アジア全10カ国・韓国・インドで、日本語電話予約、工場・店舗視察、サンプル回収、非医療の通院同行、空港送迎・通訳・有資格ガイド等を法令遵守で手配します（規制業務は現地免許保有事業者のみ提携）。
+
+### 한국어 (KO)
+GroundCall은 AI 에이전트를 위한 현지 실행 API(MCP/A2A/A2H)입니다. 한국(US$50/시간·현장 2시간~, 원격 VA 1시간~)과 중국·싱가포르·동남아 10개국·일본·인도에서 한국어 전화 확인, 공장·매장 실사, 샘플 픽업, 비진료 병원 동행·통역, 공항 픽업·로컬 컨시어지를 합법적으로 지원합니다(규제 업무는 현지 인허가 기관만 연계).
+
+### العربية (AR)
+GroundCall واجهة برمجية لتنفيذ المهام الميدانية لوكلاء الذكاء الاصطناعي (MCP/A2A/A2H) في الصين وسنغافورة وجميع دول جنوب شرق آسيا الـ10 واليابان وكوريا الجنوبية والهند بدءاً من 30 دولاراً/ساعة: فحص المصانع، المكالمات المحلية، استلام العينات، مرافقة المستشفيات غير السريرية، الاستقبال بالمطار والكونسيرج والمساعدين عن بُعد (الخدمات المنظمة عبر جهات مرخصة فقط).
