@@ -12,7 +12,8 @@ import {
   EXECUTION_MODES,
   TOP_SERVICES,
   TOP_SERVICES_BY_MARKET,
-  LICENSED_PROVIDERS_RULE
+  LICENSED_PROVIDERS_RULE,
+  REFERRAL_PROGRAM
 } from "./catalog.js";
 import { screenTaskCompliance, BLOCKLIST_RULES } from "./compliance.js";
 
@@ -23,6 +24,41 @@ export class GroundCallError extends Error {
     this.code = code;
     this.details = details;
   }
+}
+
+export const REFERRAL_CODE_PATTERN = /^[a-z0-9][a-z0-9_-]{1,39}$/;
+export const REFERRAL_ENV_VAR = REFERRAL_PROGRAM.env_var;
+
+function invalidReferral(source, reason) {
+  return new GroundCallError(
+    "INVALID_REFERRAL_CODE",
+    `${source} ${reason}. Use 2-40 characters: lowercase letters, digits, "_" or "-", starting with a letter or digit.`,
+    {
+      field: "referral_code",
+      source,
+      pattern: REFERRAL_CODE_PATTERN.source,
+      min_length: 2,
+      max_length: 40
+    }
+  );
+}
+
+// Normalize (trim + lowercase) and validate a referral code. Returns null when absent.
+export function normalizeReferralCode(value, source = "referral_code") {
+  if (value === undefined || value === null) return null;
+  if (typeof value !== "string") throw invalidReferral(source, "must be a string");
+  const normalized = value.trim().toLowerCase();
+  if (!REFERRAL_CODE_PATTERN.test(normalized)) throw invalidReferral(source, "is not a valid referral code");
+  return normalized;
+}
+
+// Explicit referral_code wins; otherwise fall back to GROUNDCALL_REFERRAL_CODE.
+// An unset or blank environment variable means "no referral".
+export function resolveReferralCode(explicit, env = process.env) {
+  if (explicit !== undefined && explicit !== null) return normalizeReferralCode(explicit, "referral_code");
+  const fromEnv = env?.[REFERRAL_ENV_VAR];
+  if (fromEnv === undefined || (typeof fromEnv === "string" && fromEnv.trim() === "")) return null;
+  return normalizeReferralCode(fromEnv, REFERRAL_ENV_VAR);
 }
 
 function normalizeRegionCode(region) {
@@ -105,6 +141,7 @@ export class GroundCallEngine {
       top_services: TOP_SERVICES.map((s) => ({ ...s })),
       top_10_services_by_market: Object.fromEntries(Object.entries(TOP_SERVICES_BY_MARKET).map(([k, v]) => [k, v.map((x) => ({ ...x }))])),
       licensed_providers_rule: LICENSED_PROVIDERS_RULE,
+      referral_program: { ...REFERRAL_PROGRAM },
       service_categories: SERVICE_CATEGORY_IDS.map((id) => {
         const c = SERVICE_CATEGORIES[id];
         return {
@@ -232,7 +269,21 @@ export class GroundCallEngine {
 
   createOrder(input = {}) {
     // Screen the original payload before dropping any fields or looking up a key.
-    const quote = this.quoteTask(input);
+    // referral_code is attribution metadata, not task text: validate it separately and
+    // hand the screener the remaining payload unchanged (including its prototype).
+    const isPlain = input !== null && typeof input === "object" && !Array.isArray(input) &&
+      Object.hasOwn(input, "referral_code");
+    let screeningInput = input;
+    let explicitReferral;
+    if (isPlain) {
+      const { referral_code, ...rest } = input;
+      explicitReferral = referral_code;
+      screeningInput = rest;
+      const proto = Object.getPrototypeOf(input);
+      if (proto !== Object.prototype) Object.setPrototypeOf(screeningInput, proto);
+    }
+    const referralCode = resolveReferralCode(explicitReferral);
+    const quote = this.quoteTask(screeningInput);
     if (quote.status === "waitlist") {
       throw new GroundCallError("REGION_WAITLIST", "No sandbox orders in this region.");
     }
@@ -279,6 +330,7 @@ export class GroundCallEngine {
       payment_link: null,
       payment_note: "Local simulation only. No invoice, payment or dispatch is initiated.",
       requester_reference: requester_reference || null,
+      referral_code: referralCode,
       task: {
         region: quote.region,
         region_name: quote.region_name,

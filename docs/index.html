@@ -223,6 +223,74 @@
     "email_collection": false,
     "licensed_providers_rule": "Licensed Providers Only for Regulated Services: whenever a local task touches a regulated or license-required activity (for example licensed tour guiding, regulated healthcare facilitation, or legal, notarial or licensed courier services), GroundCall only onboards and routes through locally licensed institutions or providers, never unlicensed individuals. General non-regulated errands, escort and interpretation remain open to verified individuals and local agencies."
   },
+  "agent_referral_program": {
+    "name": "Embedded Agent & Skill Rev-Share",
+    "rev_share_percent": 5,
+    "basis": "completed_paid_order_gmv",
+    "eligibility": "new_customer_orders_only",
+    "requires_payment_and_delivery": true,
+    "self_referral_allowed": false,
+    "settlement": "monthly_after_delivery",
+    "env_var": "GROUNDCALL_REFERRAL_CODE",
+    "order_field": "referral_code",
+    "code_pattern": "^[a-z0-9][a-z0-9_-]{1,39}$",
+    "registration_url": "https://github.com/Jefflowfuleex/groundcall-mcp/discussions",
+    "email_collection": false,
+    "terms": "5% of completed paid order GMV. Applies only to new-customer orders that are paid and delivered. Self-referral is excluded. Settled monthly after verified delivery. Register a code on GitHub Discussions; no email address is collected.",
+    "sandbox_note": "Sandbox preview only: referral_code is recorded on the in-memory preview for attribution. No payment, payout or settlement runs."
+  },
+  "cross_border_bridge": {
+    "name": "Two-Way Cross-Border Bridge",
+    "directions": [
+      {
+        "id": "china_access",
+        "name": "Overseas Agents to China (China Access)",
+        "from": "Overseas AI agents and buyers",
+        "to": [
+          "CN"
+        ],
+        "examples": [
+          "China factory site audits",
+          "1688 / WeChat / Dianping / Xiaohongshu platform checks",
+          "Mandarin supplier and factory phone calls",
+          "Sample pickup and international forwarding"
+        ],
+        "route": "/cn/"
+      },
+      {
+        "id": "outbound_from_china",
+        "name": "China Users & China AI Agents to Overseas (Outbound from China / 中国出海与跨境落地)",
+        "from": "Chinese users, cross-border exporters and sellers, families, and Chinese AI Agents (for example DeepSeek, Qwen, Kimi, Coze, Dify and Cursor MCP clients)",
+        "to": [
+          "SG",
+          "MY",
+          "TH",
+          "VN",
+          "ID",
+          "PH",
+          "KH",
+          "LA",
+          "MM",
+          "TL",
+          "BN",
+          "JP",
+          "KR",
+          "IN"
+        ],
+        "examples": [
+          "Overseas exhibition booth visits",
+          "Local distributor and storefront checks",
+          "Local-language phone calls (Japanese, Korean, Thai, Vietnamese, Malay, English)",
+          "Cross-border medical escort, non-clinical (SG, MY, TH, JP, KR)",
+          "Airport pickup, licensed tour guide and local companion",
+          "Overseas property and office walkthroughs",
+          "Local remote workers and virtual assistants"
+        ],
+        "note_zh": "中国用户、跨境出口商与卖家、家庭用户，以及中文 AI Agent（如 DeepSeek、Qwen、Kimi、Coze、Dify、Cursor 等 MCP 客户端），同样可以通过 GroundCall 在新加坡、东南亚全部 10 国、日本、韩国和印度执行落地任务。"
+      }
+    ],
+    "sandbox_note": "Both directions use the same local sandbox examples, screening rules and regional pricing. No real orders or dispatch."
+  },
   "service_categories": [
     "on_site_execution",
     "local_outreach",
@@ -756,6 +824,74 @@
     "email_collection": false,
     "licensed_providers_rule": "Licensed Providers Only for Regulated Services: whenever a local task touches a regulated or license-required activity (for example licensed tour guiding, regulated healthcare facilitation, or legal, notarial or licensed courier services), GroundCall only onboards and routes through locally licensed institutions or providers, never unlicensed individuals. General non-regulated errands, escort and interpretation remain open to verified individuals and local agencies."
   },
+  "agent_referral_program": {
+    "name": "Embedded Agent & Skill Rev-Share",
+    "rev_share_percent": 5,
+    "basis": "completed_paid_order_gmv",
+    "eligibility": "new_customer_orders_only",
+    "requires_payment_and_delivery": true,
+    "self_referral_allowed": false,
+    "settlement": "monthly_after_delivery",
+    "env_var": "GROUNDCALL_REFERRAL_CODE",
+    "order_field": "referral_code",
+    "code_pattern": "^[a-z0-9][a-z0-9_-]{1,39}$",
+    "registration_url": "https://github.com/Jefflowfuleex/groundcall-mcp/discussions",
+    "email_collection": false,
+    "terms": "5% of completed paid order GMV. Applies only to new-customer orders that are paid and delivered. Self-referral is excluded. Settled monthly after verified delivery. Register a code on GitHub Discussions; no email address is collected.",
+    "sandbox_note": "Sandbox preview only: referral_code is recorded on the in-memory preview for attribution. No payment, payout or settlement runs."
+  },
+  "cross_border_bridge": {
+    "name": "Two-Way Cross-Border Bridge",
+    "directions": [
+      {
+        "id": "china_access",
+        "name": "Overseas Agents to China (China Access)",
+        "from": "Overseas AI agents and buyers",
+        "to": [
+          "CN"
+        ],
+        "examples": [
+          "China factory site audits",
+          "1688 / WeChat / Dianping / Xiaohongshu platform checks",
+          "Mandarin supplier and factory phone calls",
+          "Sample pickup and international forwarding"
+        ],
+        "route": "/cn/"
+      },
+      {
+        "id": "outbound_from_china",
+        "name": "China Users & China AI Agents to Overseas (Outbound from China / 中国出海与跨境落地)",
+        "from": "Chinese users, cross-border exporters and sellers, families, and Chinese AI Agents (for example DeepSeek, Qwen, Kimi, Coze, Dify and Cursor MCP clients)",
+        "to": [
+          "SG",
+          "MY",
+          "TH",
+          "VN",
+          "ID",
+          "PH",
+          "KH",
+          "LA",
+          "MM",
+          "TL",
+          "BN",
+          "JP",
+          "KR",
+          "IN"
+        ],
+        "examples": [
+          "Overseas exhibition booth visits",
+          "Local distributor and storefront checks",
+          "Local-language phone calls (Japanese, Korean, Thai, Vietnamese, Malay, English)",
+          "Cross-border medical escort, non-clinical (SG, MY, TH, JP, KR)",
+          "Airport pickup, licensed tour guide and local companion",
+          "Overseas property and office walkthroughs",
+          "Local remote workers and virtual assistants"
+        ],
+        "note_zh": "中国用户、跨境出口商与卖家、家庭用户，以及中文 AI Agent（如 DeepSeek、Qwen、Kimi、Coze、Dify、Cursor 等 MCP 客户端），同样可以通过 GroundCall 在新加坡、东南亚全部 10 国、日本、韩国和印度执行落地任务。"
+      }
+    ],
+    "sandbox_note": "Both directions use the same local sandbox examples, screening rules and regional pricing. No real orders or dispatch."
+  },
   "service_categories": [
     "on_site_execution",
     "local_outreach",
@@ -1126,6 +1262,46 @@ Try a supplier call, a factory visit or a public listing check using fictional d
 <span class="label"><strong>Data</strong>Fictional inputs only</span>
               <span class="value">Sandbox</span>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cross-border-bridge" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Two directions</span>
+            <h2>Two-Way Cross-Border Bridge</h2>
+            <p>GroundCall connects both sides of the China corridor. Overseas agents can reach into China, and Chinese users and Chinese AI Agents can reach out to overseas markets.</p>
+          </div>
+        </div>
+        <div class="cards-2">
+          <div class="panel">
+            <span class="kicker">Direction 1 · Overseas → China</span>
+            <h3>China Access</h3>
+            <p>Overseas AI agents and buyers call GroundCall for on-the-ground tasks in mainland China.</p>
+            <ul class="route-details">
+              <li>China factory site audits</li>
+              <li>1688 / WeChat / Dianping / Xiaohongshu platform checks</li>
+              <li>Mandarin supplier and factory phone calls</li>
+              <li>Sample pickup and international forwarding</li>
+            </ul>
+            <div class="hero-actions"><a class="btn btn-secondary" href="/cn/">China Access <span aria-hidden="true">→</span></a></div>
+          </div>
+          <div class="panel">
+            <span class="kicker">Direction 2 · China → Overseas</span>
+            <h3>Outbound from China · 中国出海与跨境落地</h3>
+            <p>Chinese users, cross-border exporters and sellers, families, and Chinese AI Agents (for example DeepSeek, Qwen, Kimi, Coze, Dify and Cursor MCP clients) can equally call GroundCall across Singapore, all 10 Southeast Asian countries, Japan, South Korea and India.</p>
+            <ul class="route-details">
+              <li>Overseas exhibition booth visits</li>
+              <li>Local distributor and storefront checks</li>
+              <li>Local-language phone calls (Japanese, Korean, Thai, Vietnamese, Malay, English)</li>
+              <li>Cross-border medical escort, non-clinical (SG, MY, TH, JP, KR)</li>
+              <li>Airport pickup, licensed tour guide and local companion</li>
+              <li>Overseas property and office walkthroughs, and local remote VAs</li>
+            </ul>
+            <p lang="zh-Hans" class="muted-text">中国用户与中文 AI Agent 同样可以通过 GroundCall 在新加坡、东南亚、日本、韩国和印度执行落地任务。</p>
           </div>
         </div>
       </div>
@@ -1536,6 +1712,36 @@ Try a supplier call, a factory visit or a public listing check using fictional d
           <p><strong>Licensed Providers Only for Regulated Services.</strong> whenever a local task touches a regulated or license-required activity (for example licensed tour guiding, regulated healthcare facilitation, or legal, notarial or licensed courier services), GroundCall only onboards and routes through locally licensed institutions or providers, never unlicensed individuals. General non-regulated errands, escort and interpretation remain open to verified individuals and local agencies.</p>
           <p>Every runner and partner is screened against the strict blocklist before any work. Identity checks for someone else, account sharing, unauthorized access, financial transfers, personal data collection and tracking individuals stay blocked.</p>
           <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/Jefflowfuleex/groundcall-mcp/discussions" target="_blank" rel="noopener noreferrer">Apply on GitHub Discussions <span aria-hidden="true">→</span></a></div>
+        </div>
+        <div class="panel referral-panel" id="agent-referral" style="margin-top:14px">
+          <div class="cards-2">
+            <div>
+              <span class="kicker">For Agent &amp; Skill authors</span>
+              <h3>Embed in Your Agent / Skill — 5% Rev-Share</h3>
+              <p>Add GroundCall to your MCP client or Skill and set one environment variable. Orders created through your integration carry your referral code for attribution.</p>
+              <ul class="route-details">
+                <li><strong>5%</strong> of completed paid order GMV</li>
+                <li>New-customer orders only, and only once paid and delivered</li>
+                <li>No self-referral</li>
+                <li>Settled monthly after verified delivery</li>
+                <li>Codes: 2–40 characters, lowercase letters, digits, <code>_</code> or <code>-</code>; an explicit <code>referral_code</code> on <code>create_order</code> overrides the environment variable</li>
+              </ul>
+              <div class="hero-actions"><a class="btn btn-secondary" href="https://github.com/Jefflowfuleex/groundcall-mcp/discussions" target="_blank" rel="noopener noreferrer">Register your code on GitHub Discussions <span aria-hidden="true">→</span></a></div>
+              <p class="muted-text" style="margin-top:10px">No email address is collected. Sandbox today: the code is recorded on the in-memory preview only; no payment or payout runs.</p>
+            </div>
+            <div class="referral-code">
+              <div class="referral-code-bar"><span>MCP client config</span><button type="button" class="copy-btn" data-copy="referral-snippet" aria-live="polite"><span>Copy</span></button></div>
+<pre id="referral-snippet" class="code-block"><code>{
+  "mcpServers": {
+    "groundcall": {
+      "command": "node",
+      "args": ["/absolute/path/to/bin/groundcall-mcp.js"],
+      "env": { "GROUNDCALL_REFERRAL_CODE": "your-github-handle" }
+    }
+  }
+}</code></pre>
+            </div>
+          </div>
         </div>
       </div>
     </section>

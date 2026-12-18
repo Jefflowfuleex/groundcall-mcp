@@ -3,6 +3,24 @@ export const REPO_URL = "https://github.com/Jefflowfuleex/groundcall-mcp";
 export const WAITLIST_URL = "https://github.com/Jefflowfuleex/groundcall-mcp/discussions";
 export const VERSION = "0.3.0";
 
+// Embedded Agent / Skill rev-share. Attribution only: the sandbox never pays or settles anything.
+export const REFERRAL_PROGRAM = Object.freeze({
+  name: "Embedded Agent & Skill Rev-Share",
+  rev_share_percent: 5,
+  basis: "completed_paid_order_gmv",
+  eligibility: "new_customer_orders_only",
+  requires_payment_and_delivery: true,
+  self_referral_allowed: false,
+  settlement: "monthly_after_delivery",
+  env_var: "GROUNDCALL_REFERRAL_CODE",
+  order_field: "referral_code",
+  code_pattern: "^[a-z0-9][a-z0-9_-]{1,39}$",
+  registration_url: "https://github.com/Jefflowfuleex/groundcall-mcp/discussions",
+  email_collection: false,
+  terms: "5% of completed paid order GMV. Applies only to new-customer orders that are paid and delivered. Self-referral is excluded. Settled monthly after verified delivery. Register a code on GitHub Discussions; no email address is collected.",
+  sandbox_note: "Sandbox preview only: referral_code is recorded on the in-memory preview for attribution. No payment, payout or settlement runs."
+});
+
 export const REGIONS = Object.freeze({
   SG: {
     code: "SG",
