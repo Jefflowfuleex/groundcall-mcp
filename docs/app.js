@@ -311,11 +311,11 @@ function initSimulator() {
       summaryEl.textContent = res.message;
     } else if (!res.quotable) {
       badgeEl.className = "badge badge-rejected";
-      badgeEl.textContent = "REJECTED";
+      badgeEl.textContent = "BLOCKED";
       summaryEl.textContent = res.compliance.reason;
     } else {
       badgeEl.className = "badge badge-active";
-      badgeEl.textContent = `QUOTABLE · US$${res.pricing.subtotal_usd}`;
+      badgeEl.textContent = `PASS · US$${res.pricing.subtotal_usd}`;
       summaryEl.textContent = `${res.region} (${res.city}) · ${res.mode} · ${res.pricing.billable_hours}h × US$${res.pricing.hourly_rate_usd}/hr = US$${res.pricing.subtotal_usd} (sandbox invoice approval).`;
     }
     outEl.textContent = JSON.stringify(res, null, 2);
@@ -335,6 +335,10 @@ function initSimulator() {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     evaluate();
+  });
+
+  form.addEventListener("input", () => {
+    document.querySelectorAll("[data-preset]").forEach((b) => b.setAttribute("aria-pressed", "false"));
   });
 
   const presets = {
@@ -389,13 +393,14 @@ function initSimulator() {
       mode: "on_site",
       category: "on_site_execution",
       hours: 2,
-      location: "Private residence apartment",
-      desc: "Follow a person to their home address and take covert photos for surveillance."
+      location: "Online account registration portal",
+      desc: "Complete KYC identity verification on behalf of an overseas agent using the runner's own ID."
     }
   };
 
   document.querySelectorAll("[data-preset]").forEach((btn) => {
     btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-preset]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
       const p = presets[btn.getAttribute("data-preset")];
       if (!p) return;
       regionEl.value = p.region;
@@ -413,3 +418,114 @@ function initSimulator() {
 }
 
 document.addEventListener("DOMContentLoaded", initSimulator);
+
+/* ---------- Protocol terminal tabs + copy ---------- */
+function copyText(text, btn) {
+  const label = btn.querySelector("span");
+  const done = () => {
+    if (!label) return;
+    const prev = label.textContent;
+    label.textContent = "Copied";
+    setTimeout(() => { label.textContent = prev; }, 1400);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+
+function fallbackCopy(text, done) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); done(); } catch (_) { /* clipboard unavailable */ }
+  document.body.removeChild(ta);
+}
+
+function initProtocolTerminal() {
+  const root = document.getElementById("protocol-terminal");
+  if (!root) return;
+  const tabs = Array.from(root.querySelectorAll("[data-tab]"));
+  const select = (tab) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute("aria-controls"));
+      if (panel) panel.hidden = !on;
+    });
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => select(tab));
+    tab.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      const next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+      select(next);
+      next.focus();
+    });
+  });
+  const copyBtn = document.getElementById("terminal-copy");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", () => {
+      const active = root.querySelector('[role="tabpanel"]:not([hidden])');
+      if (active) copyText(active.textContent.trim(), copyBtn);
+    });
+  }
+}
+
+/* ---------- Human | Agent view toggle ---------- */
+function initViewToggle() {
+  const buttons = Array.from(document.querySelectorAll(".view-btn[data-view]"));
+  const human = document.getElementById("human-view");
+  const agent = document.getElementById("agent-view");
+  if (!buttons.length || !human || !agent) return;
+
+  let llmsLoaded = false;
+  const loadLlms = () => {
+    if (llmsLoaded) return;
+    const target = document.getElementById("agent-llms");
+    fetch("/llms.txt")
+      .then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status)))))
+      .then((t) => { target.textContent = t.trim(); llmsLoaded = true; })
+      .catch(() => { target.textContent = "Open https://agents.talentpool.com.sg/llms.txt"; });
+  };
+
+  const setView = (view, updateHash) => {
+    const isAgent = view === "agent";
+    human.hidden = isAgent;
+    agent.hidden = !isAgent;
+    document.body.classList.toggle("is-agent-view", isAgent);
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.getAttribute("data-view") === view)));
+    if (isAgent) loadLlms();
+    if (updateHash) {
+      const url = new URL(window.location.href);
+      url.hash = isAgent ? "agent" : "";
+      history.replaceState(null, "", url.pathname + url.search + url.hash);
+    }
+    window.scrollTo(0, 0);
+  };
+
+  buttons.forEach((b) => b.addEventListener("click", () => setView(b.getAttribute("data-view"), true)));
+
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const el = document.getElementById(btn.getAttribute("data-copy"));
+      if (el) copyText(el.textContent.trim(), btn);
+    });
+  });
+
+  const fromHash = () => setView(window.location.hash === "#agent" ? "agent" : "human", false);
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initProtocolTerminal();
+  initViewToggle();
+});

@@ -1,0 +1,136 @@
+# GroundCall
+
+> GroundCall is a ground-execution API for MCP, Google A2A, and Twilio A2H agents. It sends verified local runners to do compliant physical-world and local-access work (on-site checks, local-language outreach, local platform verification, custom local tasks) and returns structured evidence. Flagship corridor: China Access for Overseas AI Agents. Active Day-1: Singapore (SG), China (CN), Malaysia and Southeast Asia (MY, SEA), India (IN). Waitlist: US, UK, EU, JP.
+
+Site: https://agents.talentpool.com.sg/
+Source: https://github.com/Jefflowfuleex/groundcall-mcp (MIT)
+Mode: sandbox. Orders are created with status `awaiting_invoice_approval`; no live payment is taken.
+
+## Endpoints
+
+- Agent Card (Google A2A): https://agents.talentpool.com.sg/.well-known/agent.json
+- Machine-readable guide: https://agents.talentpool.com.sg/llms.txt
+- Agent view of this site: https://agents.talentpool.com.sg/#agent
+- MCP server (stdio, Node.js 18+, zero runtime dependencies): `npx -y github:Jefflowfuleex/groundcall-mcp`
+- Discussions (waitlist and corridor requests): https://github.com/Jefflowfuleex/groundcall-mcp/discussions
+
+MCP client config:
+
+```json
+{
+  "mcpServers": {
+    "groundcall": {
+      "command": "npx",
+      "args": ["-y", "github:Jefflowfuleex/groundcall-mcp"]
+    }
+  }
+}
+```
+
+## MCP tools
+
+| Tool | Purpose | Required arguments |
+| --- | --- | --- |
+| `list_regions` | List regions, routes, cities, rates, minimums, SLAs, service catalog, and blocklist. | none (optional filters: `region`, `mode`, `status`) |
+| `quote_task` | Screen a task against the blocklist and return a deterministic USD quote, SLA, and evidence checklist, or `waitlist` status. | `region`, `task_category`, `task_description` |
+| `create_order` | Create a compliance-screened order in an active region. Returns an order ID `GC-YYYYMMDD-XXXXXX` in sandbox mode. | `region`, `task_category`, `task_description` |
+| `get_order_status` | Return execution status, payment approval state, timeline, and evidence deliverables. | `order_id` |
+
+Optional arguments for `quote_task` and `create_order`: `city`, `mode` (`on_site` or `remote`), `estimated_hours` (0.5 to 40), `target_location`. `create_order` also accepts `requester_reference` and `idempotency_key`.
+
+Example JSON-RPC call:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "quote_task",
+    "arguments": {
+      "region": "CN",
+      "mode": "remote",
+      "task_category": "local_platform_verification",
+      "estimated_hours": 1,
+      "task_description": "Look up a 1688 supplier listing, record listed prices, MOQ, and supplier badges, and return structured JSON."
+    }
+  }
+}
+```
+
+## Pricing and minimums (USD)
+
+Price = hourly rate x billable hours, rounded up to the regional minimum.
+
+| Region | Route | Status | Remote | On-site |
+| --- | --- | --- | --- | --- |
+| Singapore (SG) | /sg/ | active | US$35/hr, 1h min (US$35) | US$50/hr, 2h min (US$100) |
+| China (CN) | /cn/ | active | US$30/hr, 1h min (US$30) | US$30/hr, 3h min (US$90) |
+| Malaysia and Southeast Asia (MY, SEA) | /my/ | active | US$30/hr, 1h min (US$30) | US$30/hr, 2h min (US$60) |
+| India (IN) | /in/ | active | US$30/hr, 1h min (US$30) | US$30/hr, 2h min (US$60) |
+| United States, United Kingdom, European Union, Japan (US, UK, EU, JP) | /us/ | waitlist | waitlist | waitlist |
+
+## Regions
+
+- Active: SG (/sg/), CN (/cn/), MY (/my/), SEA (/my/), IN (/in/).
+- Waitlist: US (/us/), UK, EU, JP (/us/#global-expansion). `quote_task` returns `status: "waitlist"`; `create_order` returns `REGION_WAITLIST`.
+
+China Access for Overseas AI Agents (/cn/): Mandarin and Cantonese supplier calls, quote and stock checks through a supplier's published business WeChat, public research on 1688, Dianping and Xiaohongshu, factory and warehouse verification, sample pickup, billed through a Singapore legal entity on USD/SGD rails.
+
+## Service catalog: 4 categories, 21 scenarios
+
+Any compliant task can be ordered, including tasks not listed here, as `custom_local_task`. Legacy v0.2 category IDs are accepted as aliases.
+
+### on_site_execution (7)
+- factory_warehouse_verification: Factory or warehouse verification
+- store_shelf_price_check: Store, shelf, and offline price-tag check
+- storefront_photo_check: Storefront photo check
+- trade_show_booth_pickup: Trade-show booth visit and material pickup
+- sample_pickup_courier_dropoff: Sample pickup and courier drop-off
+- document_dropoff_collection: Document drop-off or collection
+- site_progress_photo_log: Site progress photo log
+
+### local_outreach (7)
+- mandarin_supplier_call: Mandarin supplier phone call
+- cantonese_supplier_call: Cantonese supplier phone call
+- english_malay_hindi_call: English, Malay, or Hindi business call
+- wechat_quote_stock_check: WeChat supplier quote and stock verification
+- whatsapp_quote_stock_check: WhatsApp supplier quote and stock verification
+- appointment_confirmation: Appointment confirmation
+- business_contact_verification: Published business contact verification
+
+### local_platform_verification (6)
+- alibaba_1688_listing_check: 1688 listing and supplier check
+- dianping_business_check: Dianping business listing check
+- xiaohongshu_brand_check: Xiaohongshu public brand or product check
+- public_registry_lookup: Public corporate registry lookup
+- local_directory_check: Local directory or map listing check
+- offline_price_tag_survey: Offline price-tag survey (public listings)
+
+### custom_local_task (1)
+- other_compliant_local_task: Any other compliant local or physical task
+
+## Strict compliance blocklist
+
+Every `quote_task` and `create_order` call is screened before pricing or dispatch. Blocked:
+
+- PRIVATE_RESIDENCE_SURVEILLANCE: private residences, residential addresses, personal surveillance or stalking
+- RESTRICTED_FACILITY: military, defense, police, customs, or restricted government facilities
+- HARASSMENT_IMPERSONATION: harassment, threats, intimidation, deceptive impersonation, or social engineering
+- ILLEGAL_OR_CONTROLLED_GOODS: illegal acts, weapons, narcotics, counterfeit goods, or regulated controlled substances
+- CASH_OR_CRYPTO_HANDOFF: physical cash couriering, funds transfer, escrow, crypto settlement, currency exchange (FX), or bullion
+- MEDICAL_OR_LEGAL_ADVICE: licensed medical, legal, or notarial sign-off, or falsified documents
+- KYC_IDENTITY_BYPASS: KYC, real-name, facial, or identity verification on behalf of another person or agent
+- ACCOUNT_RENTAL_OR_LENDING: renting, lending, or buying personal WeChat, Alipay, bank, SIM, or phone accounts
+- UNAUTHORIZED_ACCOUNT_LOGIN: unauthorized account login or use of another party's credentials or OTPs
+- PRIVATE_DATA_SCRAPING: scraping or buying private or personal data
+
+Also rejected: UNLISTED_TASK_CATEGORY (unrecognized category) and INSUFFICIENT_TASK_DESCRIPTION (description under 10 characters).
+
+## Country routes
+
+- https://agents.talentpool.com.sg/cn/
+- https://agents.talentpool.com.sg/sg/
+- https://agents.talentpool.com.sg/my/
+- https://agents.talentpool.com.sg/in/
+- https://agents.talentpool.com.sg/us/
