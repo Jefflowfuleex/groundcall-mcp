@@ -747,7 +747,7 @@ code {
   align-self: center;
 }
 
-.rate-row {
+.example-row {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -756,23 +756,23 @@ code {
   border-bottom: 1px solid var(--dark-line);
 }
 
-.rate-row:last-child {
+.example-row:last-child {
   border-bottom: 0;
 }
 
-.rate-row .label {
+.example-row .label {
   font-size: 13.5px;
   color: var(--dark-muted);
 }
 
-.rate-row .label strong {
+.example-row .label strong {
   display: block;
   color: #fff;
   font-weight: 500;
   font-size: 14.5px;
 }
 
-.rate-row .value {
+.example-row .value {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 14px;
@@ -781,7 +781,7 @@ code {
   white-space: nowrap;
 }
 
-.rate-row .value small {
+.example-row .value small {
   display: block;
   color: var(--dark-muted);
   font-size: 12px;
@@ -1152,14 +1152,14 @@ code {
   margin-bottom: 12px;
 }
 
-.route-rates {
+.route-details {
   margin: 0;
   padding: 0;
   list-style: none;
   border-top: 1px solid var(--line);
 }
 
-.route-rates li {
+.route-details li {
   display: flex;
   justify-content: space-between;
   gap: 8px;
@@ -1169,12 +1169,12 @@ code {
   color: var(--ink-2);
 }
 
-.route-rates li:last-child {
+.route-details li:last-child {
   border-bottom: 0;
   padding-bottom: 0;
 }
 
-.route-rates .v {
+.route-details .v {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   color: var(--ink);
@@ -1593,11 +1593,11 @@ code {
   .hero-actions .btn {
     width: 100%;
   }
-  .rate-row {
+  .example-row {
     flex-direction: column;
     gap: 4px;
   }
-  .rate-row .value {
+  .example-row .value {
     text-align: left;
   }
   .cat-card,

@@ -5,7 +5,7 @@ import { GroundCallEngine } from "../src/engine.js";
 
 const fixedClock = () => new Date("2026-12-18T06:00:00.000Z");
 
-test("MCP initialize and tools/list expose all 4 GroundCall tools with LLM-friendly descriptions", async () => {
+test("MCP initialize and tools/list expose all 4 GroundCall tools with sandbox descriptions", async () => {
   const handle = createMcpHandler(new GroundCallEngine({ now: fixedClock }));
 
   const initRes = await handle({ jsonrpc: "2.0", id: 1, method: "initialize", params: {} });
@@ -18,9 +18,8 @@ test("MCP initialize and tools/list expose all 4 GroundCall tools with LLM-frien
     ["list_regions", "quote_task", "create_order", "get_order_status"]
   );
   const allDesc = TOOLS.map((t) => t.description).join(" ").toLowerCase();
-  for (const kw of ["physical-world", "real-world", "on-site", "ground execution", "a2a", "a2h"]) {
-    assert.ok(allDesc.includes(kw), `Missing LLM keyword: ${kw}`);
-  }
+  assert.match(allDesc, /sandbox/);
+  assert.doesNotMatch(allDesc, /live dispatch|billing enabled/i);
 });
 
 test("MCP tools/call executes quote_task, create_order, get_order_status, and waitlist errors cleanly", async () => {

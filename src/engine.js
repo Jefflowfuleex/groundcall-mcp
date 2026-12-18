@@ -1,13 +1,11 @@
+import { descriptionExamples } from "../docs/examples.js";
 import crypto from "node:crypto";
 import {
   BASE_URL,
   WAITLIST_URL,
   REGIONS,
-  SERVICE_CATEGORIES,
-  SERVICE_CATEGORY_IDS,
-  LEGACY_CATEGORY_ALIASES,
-  LEGACY_CATEGORY_IDS,
-  resolveServiceCategory,
+  ALLOWED_TASK_CATEGORIES, SERVICE_CATEGORY_IDS, SERVICE_CATEGORIES,
+  LEGACY_CATEGORY_ALIASES, resolveServiceCategory,
   REGION_CODES,
   ACTIVE_REGION_CODES,
   WAITLIST_REGION_CODES,
@@ -26,13 +24,14 @@ export class GroundCallError extends Error {
 
 function normalizeRegionCode(region) {
   if (typeof region !== "string") return "";
-  return region.trim().toUpperCase();
+  return region.toUpperCase();
 }
 
 export class GroundCallEngine {
   constructor({ now = () => new Date() } = {}) {
     this._now = now;
     this._orders = new Map();
+    this._requests = new Map();
   }
 
   listRegions({ region, mode, status } = {}) {
@@ -92,8 +91,8 @@ export class GroundCallEngine {
 
     return {
       service: "GroundCall",
-      tagline: "Software has Tool Call. The physical world has GroundCall.",
-      protocols: ["MCP", "A2A", "A2H"],
+      sandbox: true,
+      notice: "Active means an example is configured. No real orders or dispatch.",
       payment_mode: "sandbox_invoice_approval",
       active_regions: ACTIVE_REGION_CODES,
       waitlist_regions: WAITLIST_REGION_CODES,
@@ -106,146 +105,108 @@ export class GroundCallEngine {
           label: c.label,
           default_mode: c.default_mode,
           description: c.description,
+          example_descriptions: descriptionExamples(id),
           scenarios: c.scenarios.map((s) => ({ ...s })),
           required_evidence: [...c.required_evidence]
         };
       }),
       legacy_category_aliases: { ...LEGACY_CATEGORY_ALIASES },
-      compliance_blocklist: BLOCKLIST_RULES.map((r) => ({ id: r.id, label: r.label, reason: r.reason })),
+      compliance_blocklist: BLOCKLIST_RULES.map(({ id, label, reason }) => ({ id, label, reason })),
       flagship: {
         id: "china_access",
         name: "China Access for Overseas AI Agents",
         route: "/cn/",
-        route_url: `${BASE_URL}/cn/`,
-        summary: "Compliant local execution and public commercial verification in mainland China for overseas AI agents: local-language outreach, public research on Chinese platforms, and on-site factory, sample, and document tasks."
-      }
+        route_url: BASE_URL + "/cn/",
+        summary: "Sandbox examples of commercial checks in mainland China."
+      },
+      whitelisted_categories: Object.values(ALLOWED_TASK_CATEGORIES).map((c) => ({
+        id: c.id,
+        label: c.label,
+        default_mode: c.default_mode,
+        description: c.description,
+        example_descriptions: descriptionExamples(c.id)
+      }))
     };
   }
 
   quoteTask(input = {}) {
-    const {
-      region,
-      city,
-      mode,
-      task_category,
-      task_description,
-      estimated_hours = 1,
-      target_location = ""
-    } = input;
+    if (typeof input?.region === "string" && /^[a-zA-Z]{2,3}$/.test(input.region) &&
+        Object.getPrototypeOf(input) === Object.prototype) {
+      input = { ...input, region: normalizeRegionCode(input.region) };
+    }
+    const compliance = screenTaskCompliance(input);
+    const { region, city, mode, task_category, estimated_hours = 1 } = input ?? {};
+    if (!compliance.allowed) {
+      return {
+        quotable: false,
+        region: REGION_CODES.includes(region) ? region : null,
+        task_category: typeof task_category === "string" && Object.hasOwn(ALLOWED_TASK_CATEGORIES, task_category)
+          ? task_category : null,
+        compliance,
+        pricing: null,
+        estimated_window_hours: null,
+        required_evidence: [],
+        payment_mode: "sandbox_invoice_approval"
+      };
+    }
 
-    const normalizedRegion = normalizeRegionCode(region);
-    if (!normalizedRegion || !REGION_CODES.includes(normalizedRegion)) {
+    if (!region || !REGION_CODES.includes(region)) {
       throw new GroundCallError(
         "INVALID_REGION",
-        `Unsupported or missing region "${String(region ?? "")}". Active regions: ${ACTIVE_REGION_CODES.join(", ")}. Waitlist regions: ${WAITLIST_REGION_CODES.join(", ")}.`,
-        {
-          active_regions: ACTIVE_REGION_CODES,
-          waitlist_regions: WAITLIST_REGION_CODES
-        }
+        "Select one of the configured regions.",
+        { supported_regions: REGION_CODES }
       );
     }
 
-    const regionConfig = REGIONS[normalizedRegion];
-    const resolvedCategory = resolveServiceCategory(task_category);
-    const resolvedMode = mode ?? resolvedCategory?.category.default_mode ?? "on_site";
+    const regionConfig = REGIONS[region];
+    if (regionConfig.status === "waitlist") {
+      return { quotable: false, region, status: "waitlist", compliance, pricing: null,
+        waitlist_url: WAITLIST_URL, required_evidence: [], route: regionConfig.route };
+    }
+    const resolvedMode = mode === undefined ? ALLOWED_TASK_CATEGORIES[task_category].default_mode : mode;
 
     if (!EXECUTION_MODES.includes(resolvedMode)) {
       throw new GroundCallError(
         "INVALID_MODE",
-        `Unsupported mode "${String(resolvedMode)}". Supported modes: ${EXECUTION_MODES.join(", ")}.`,
+        "Select a configured execution mode.",
         { supported_modes: EXECUTION_MODES }
       );
     }
 
-    const numericHours = Number(estimated_hours);
-    if (!Number.isFinite(numericHours) || numericHours <= 0 || numericHours > 40) {
+    const numericHours = estimated_hours;
+    if (!Number.isFinite(numericHours) || numericHours < 0.5 || numericHours > 40) {
       throw new GroundCallError(
         "INVALID_HOURS",
-        "estimated_hours must be a finite number greater than 0 and at most 40."
+        "estimated_hours must be a finite number between 0.5 and 40 inclusive."
       );
-    }
-
-    const compliance = screenTaskCompliance({
-      task_category,
-      task_description,
-      target_location
-    });
-
-    if (regionConfig.status === "waitlist") {
-      return {
-        quotable: false,
-        status: "waitlist",
-        region: regionConfig.code,
-        region_name: regionConfig.name,
-        route: regionConfig.route,
-        route_url: `${BASE_URL}${regionConfig.route}`,
-        city: typeof city === "string" && city.trim().length > 0 ? city.trim() : null,
-        mode: resolvedMode,
-        task_category: task_category ?? null,
-        compliance,
-        pricing: null,
-        estimated_sla_hours: null,
-        required_evidence: [],
-        payment_mode: "sandbox_invoice_approval",
-        waitlist_url: WAITLIST_URL,
-        message: `Region ${regionConfig.code} (${regionConfig.name}) is currently on the GroundCall global expansion waitlist. Active Day-1 fulfillment is live in ${ACTIVE_REGION_CODES.join(", ")}.`
-      };
     }
 
     const resolvedCity = typeof city === "string" && city.trim().length > 0
       ? city.trim()
       : regionConfig.cities[0];
 
-    const isCoreHub = regionConfig.cities.some(
-      (hub) => hub.toLowerCase() === resolvedCity.toLowerCase()
-    );
-
     const modeConfig = regionConfig.modes[resolvedMode];
     const billableHours = Math.max(Math.ceil(numericHours), modeConfig.min_hours);
     const subtotalUsd = billableHours * modeConfig.hourly_rate_usd;
 
-    if (!compliance.allowed) {
-      return {
-        quotable: false,
-        status: "rejected",
-        region: regionConfig.code,
-        region_name: regionConfig.name,
-        route: regionConfig.route,
-        route_url: `${BASE_URL}${regionConfig.route}`,
-        city: resolvedCity,
-        mode: resolvedMode,
-        task_category: task_category ?? null,
-        compliance,
-        pricing: null,
-        estimated_sla_hours: null,
-        required_evidence: [],
-        payment_mode: "sandbox_invoice_approval"
-      };
-    }
-
-    const serviceCategory = resolvedCategory.category;
-    let requiredEvidence;
-    if (serviceCategory.id === "local_platform_verification") {
-      requiredEvidence = [...serviceCategory.required_evidence];
-    } else if (resolvedMode === "remote") {
-      requiredEvidence = ["verification_checklist", "english_summary"];
-    } else {
-      requiredEvidence = ["geotagged_photos", "verification_checklist", "english_summary"];
-    }
+    const { category, legacy_alias } = resolveServiceCategory(task_category);
+    const requiredEvidence = category.id === "local_platform_verification"
+      ? [...category.required_evidence]
+      : resolvedMode === "remote"
+        ? ["verification_checklist", "english_summary"]
+        : ["geotagged_photos", "verification_checklist", "english_summary"];
 
     return {
       quotable: true,
-      status: "active",
-      region: regionConfig.code,
+      region,
       region_name: regionConfig.name,
       route: regionConfig.route,
-      route_url: `${BASE_URL}${regionConfig.route}`,
       city: resolvedCity,
-      city_coverage: isCoreHub ? "core_hub" : "extended_region",
+      city_coverage: "example_city",
       mode: resolvedMode,
       task_category,
-      service_category: serviceCategory.id,
-      legacy_alias: resolvedCategory.legacy_alias,
+      service_category: category.id,
+      legacy_alias,
       compliance,
       pricing: {
         currency: regionConfig.currency,
@@ -254,50 +215,24 @@ export class GroundCallEngine {
         minimum_hours: modeConfig.min_hours,
         billable_hours: billableHours,
         subtotal_usd: subtotalUsd,
-        travel_expenses_policy: "Actual local transit receipts billed at cost only with prior approval."
+        travel_expenses_policy: "Travel is excluded from this simulated quote."
       },
-      estimated_sla_hours: { ...modeConfig.sla_hours },
+      estimated_window_hours: { ...modeConfig.window_hours },
       required_evidence: requiredEvidence,
       payment_mode: "sandbox_invoice_approval"
     };
   }
 
   createOrder(input = {}) {
-    const {
-      region,
-      city,
-      mode,
-      task_category,
-      task_description,
-      estimated_hours = 1,
-      target_location = "",
-      requester_reference = "",
-      idempotency_key = ""
-    } = input;
-
-    const quote = this.quoteTask({
-      region,
-      city,
-      mode,
-      task_category,
-      task_description,
-      estimated_hours,
-      target_location
-    });
-
+    // Screen the original payload before dropping any fields or looking up a key.
+    const quote = this.quoteTask(input);
     if (quote.status === "waitlist") {
-      throw new GroundCallError(
-        "REGION_WAITLIST",
-        `Cannot dispatch live order in waitlist region "${quote.region}" (${quote.region_name}). Request priority coverage at ${WAITLIST_URL}.`,
-        {
-          region: quote.region,
-          status: "waitlist",
-          waitlist_url: WAITLIST_URL,
-          active_regions: ACTIVE_REGION_CODES
-        }
-      );
+      throw new GroundCallError("REGION_WAITLIST", "No sandbox orders in this region.");
     }
-
+    if (quote.compliance.decision === "NEEDS_HUMAN_REVIEW") {
+      throw new GroundCallError("NEEDS_HUMAN_REVIEW", quote.compliance.reason,
+        { compliance: quote.compliance });
+    }
     if (!quote.quotable || !quote.compliance.allowed) {
       throw new GroundCallError(
         "COMPLIANCE_REJECTED",
@@ -306,17 +241,27 @@ export class GroundCallEngine {
       );
     }
 
+    const { task_description, target_location = "", requester_reference = "", idempotency_key = "" } = input;
+    const fingerprint = crypto.createHash("sha256")
+      .update(JSON.stringify(Object.entries(input).sort(([a], [b]) => a.localeCompare(b))))
+      .digest("hex");
+    const prior = idempotency_key && this._requests.get(idempotency_key);
+    if (prior) {
+      if (prior.fingerprint !== fingerprint) {
+        throw new GroundCallError("IDEMPOTENCY_CONFLICT", "This key already identifies a different sandbox request.");
+      }
+      return structuredClone(this._orders.get(prior.orderId));
+    }
+
     const nowDate = this._now();
     const yyyymmdd = nowDate.toISOString().slice(0, 10).replace(/-/g, "");
-    const hashSeed = idempotency_key
-      ? `idem:${idempotency_key}`
-      : `${yyyymmdd}|${quote.region}|${quote.city}|${quote.mode}|${quote.task_category}|${task_description.trim()}|${requester_reference}|${this._orders.size}`;
-    const suffix = crypto.createHash("sha256").update(hashSeed).digest("hex").slice(0, 6).toUpperCase();
-    const orderId = `GC-${yyyymmdd}-${suffix}`;
-
-    if (idempotency_key && this._orders.has(orderId)) {
-      return structuredClone(this._orders.get(orderId));
-    }
+    let sequence = this._orders.size;
+    let orderId;
+    do {
+      const suffix = crypto.createHash("sha256").update(fingerprint + ":" + sequence++)
+        .digest("hex").slice(0, 6).toUpperCase();
+      orderId = `GC-${yyyymmdd}-${suffix}`;
+    } while (this._orders.has(orderId));
 
     const timestamp = nowDate.toISOString();
     const order = {
@@ -325,7 +270,7 @@ export class GroundCallEngine {
       payment_status: "awaiting_invoice_approval",
       payment_mode: "sandbox_preview",
       payment_link: null,
-      payment_note: "Sandbox preview mode: orders route through operator invoice approval. Live Stripe billing is disabled until approved per partner.",
+      payment_note: "Local simulation only. No invoice, payment or dispatch is initiated.",
       requester_reference: requester_reference || null,
       task: {
         region: quote.region,
@@ -338,11 +283,14 @@ export class GroundCallEngine {
         service_category: quote.service_category,
         legacy_alias: quote.legacy_alias,
         task_description: task_description.trim(),
-        target_location: typeof target_location === "string" ? target_location.trim() : ""
+        target_location: target_location.trim(),
+        purpose: input.purpose?.trim() ?? "",
+        address: input.address?.trim() ?? "",
+        notes: input.notes?.trim() ?? ""
       },
       compliance: quote.compliance,
       pricing: quote.pricing,
-      estimated_sla_hours: quote.estimated_sla_hours,
+      estimated_window_hours: quote.estimated_window_hours,
       evidence: {
         required_deliverables: quote.required_evidence,
         geotagged_photos: [],
@@ -354,7 +302,7 @@ export class GroundCallEngine {
         {
           at: timestamp,
           event: "order_created",
-          detail: "Compliance approved; queued for operator invoice approval."
+          detail: "Sandbox screening passed. No request was sent."
         }
       ],
       created_at: timestamp,
@@ -362,6 +310,7 @@ export class GroundCallEngine {
     };
 
     this._orders.set(orderId, order);
+    if (idempotency_key) this._requests.set(idempotency_key, { fingerprint, orderId });
     return structuredClone(order);
   }
 

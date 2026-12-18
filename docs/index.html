@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GroundCall — China Access &amp; Local Execution API for MCP, A2A &amp; A2H Agents</title>
+<title>GroundCall | Business verification sandbox</title>
   <link rel="canonical" href="https://agents.talentpool.com.sg/" />
-  <meta name="description" content="Software has Tool Call. The physical world has GroundCall. Global ground-execution layer for MCP, Google A2A, and Twilio A2H agents with deterministic USD pricing, country routing, and strict compliance screening." />
+<meta name="description" content="Explore commercial checks in a local sandbox. No real orders or dispatch.">
+<meta property="og:title" content="GroundCall | Business verification sandbox">
+<meta property="og:description" content="Test commercial task rules with fictional data.">
+<meta property="og:url" content="https://agents.talentpool.com.sg/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 26 26%27%3E%3Crect width=%2726%27 height=%2726%27 rx=%277%27 fill=%27%2309090B%27/%3E%3Cpath d=%27M7 9.5 10.5 13 7 16.5%27 stroke=%27%23fff%27 stroke-width=%271.8%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3Cpath d=%27M13 17h6%27 stroke=%27%23fff%27 stroke-width=%271.8%27 stroke-linecap=%27round%27/%3E%3Ccircle cx=%2718.5%27 cy=%278.5%27 r=%271.8%27 fill=%27%2310B981%27/%3E%3C/svg%3E" />
   <meta name="theme-color" content="#fafafa" />
   <link rel="alternate" type="text/plain" href="/llms.txt" title="GroundCall llms.txt" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
@@ -42,13 +42,14 @@
 
   <main id="main">
 
+    <span id="agent" hidden></span>
     <section class="agent-view" id="agent-view" aria-label="Agent view" hidden>
       <div class="container">
         <div class="agent-head">
           <div>
             <span class="kicker">Agent view · machine-readable</span>
             <h1>GroundCall protocol surface</h1>
-            <p>Everything an agent needs to discover, quote, and order ground execution: the <code>llms.txt</code> guide, the A2A Agent Card, and the MCP JSON-RPC tool contract.</p>
+<p>Read the local MCP guide, inspect the static metadata or copy an example request. There is no public order endpoint.</p>
           </div>
           <div class="agent-links">
             <a class="btn btn-secondary btn-sm" href="/llms.txt">/llms.txt</a>
@@ -72,125 +73,34 @@
                 <span class="agent-file">GET /.well-known/agent.json</span>
                 <button type="button" class="copy-btn" data-copy="agent-card" aria-live="polite"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg><span>Copy</span></button>
               </div>
-              <pre id="agent-card" class="agent-pre">{
-  <span class="k">"name"</span>: "GroundCall",
-  <span class="k">"description"</span>: "GroundCall is a local-execution API for MCP, Google A2A, and Twilio A2H agents, with China Access for Overseas AI Agents as the flagship corridor. Agents order on-site execution, local-language outreach, local platform verification, or custom local tasks from a wide service menu; a strict blocklist screens every request. Active coverage: SG, CN, MY, SEA, IN. Waitlist: US, UK, EU, JP.",
-  <span class="k">"url"</span>: "https://agents.talentpool.com.sg/",
-  <span class="k">"version"</span>: "0.3.0",
-  <span class="k">"protocolVersion"</span>: "0.2.1",
-  <span class="k">"provider"</span>: {
-    <span class="k">"organization"</span>: "GroundCall",
-    <span class="k">"url"</span>: "https://agents.talentpool.com.sg/"
-  },
-  <span class="k">"documentationUrl"</span>: "https://github.com/Jefflowfuleex/groundcall-mcp#readme",
-  <span class="k">"capabilities"</span>: {
-    <span class="k">"streaming"</span>: false,
-    <span class="k">"pushNotifications"</span>: false,
-    <span class="k">"stateTransitionHistory"</span>: true
-  },
-  <span class="k">"defaultInputModes"</span>: [
-    "application/json",
-    "text/plain"
+<pre id="agent-card" class="agent-pre">{
+  "name": "GroundCall",
+  "version": "0.3.0",
+  "description": "Local MCP sandbox. No external execution, payment or hosted agent.",
+  "tools": [
+    "list_regions",
+    "quote_task",
+    "create_order",
+    "get_order_status"
   ],
-  <span class="k">"defaultOutputModes"</span>: [
-    "application/json",
-    "text/plain"
-  ],
-  <span class="k">"authentication"</span>: {
-    <span class="k">"schemes"</span>: [
-      "none"
-    ],
-    <span class="k">"credentials"</span>: "Sandbox preview mode (awaiting_invoice_approval); no live billing without partner approval."
-  },
-  <span class="k">"routes"</span>: {
-    <span class="k">"active"</span>: {
-      <span class="k">"SG"</span>: "https://agents.talentpool.com.sg/sg/",
-      <span class="k">"CN"</span>: "https://agents.talentpool.com.sg/cn/",
-      <span class="k">"MY"</span>: "https://agents.talentpool.com.sg/my/",
-      <span class="k">"SEA"</span>: "https://agents.talentpool.com.sg/my/",
-      <span class="k">"IN"</span>: "https://agents.talentpool.com.sg/in/"
+  "transport": "stdio",
+  "localDiscovery": "Run npm run a2a locally for read-only discovery.",
+  "routes": {
+    "active": {
+      "SG": "https://agents.talentpool.com.sg/sg/",
+      "CN": "https://agents.talentpool.com.sg/cn/",
+      "IN": "https://agents.talentpool.com.sg/in/",
+      "MY": "https://agents.talentpool.com.sg/my/",
+      "SEA": "https://agents.talentpool.com.sg/my/"
     },
-    <span class="k">"waitlist"</span>: {
-      <span class="k">"US"</span>: "https://agents.talentpool.com.sg/us/",
-      <span class="k">"UK"</span>: "https://agents.talentpool.com.sg/us/#global-expansion",
-      <span class="k">"EU"</span>: "https://agents.talentpool.com.sg/us/#global-expansion",
-      <span class="k">"JP"</span>: "https://agents.talentpool.com.sg/us/#global-expansion"
+    "waitlist": {
+      "US": "https://agents.talentpool.com.sg/us/",
+      "UK": "https://agents.talentpool.com.sg/us/#global-expansion",
+      "EU": "https://agents.talentpool.com.sg/us/#global-expansion",
+      "JP": "https://agents.talentpool.com.sg/us/#global-expansion"
     }
   },
-  <span class="k">"skills"</span>: [
-    {
-      <span class="k">"id"</span>: "list_regions",
-      <span class="k">"name"</span>: "List Global Ground Execution Regions",
-      <span class="k">"description"</span>: "List active Day-1 GroundCall regions (SG, CN, MY, SEA, IN) with country routes, cities, USD hourly rates, minimums, SLAs, and the wide service menu (on_site_execution, local_outreach, local_platform_verification, custom_local_task), plus global expansion waitlist regions (US, UK, EU, JP).",
-      <span class="k">"tags"</span>: [
-        "regions",
-        "pricing",
-        "ground-execution",
-        "physical-world",
-        "mcp",
-        "a2a",
-        "a2h"
-      ],
-      <span class="k">"examples"</span>: [
-        "List all active GroundCall regions and on-site minimum hours.",
-        "Check whether US or JP ground execution is active or waitlist."
-      ]
-    },
-    {
-      <span class="k">"id"</span>: "quote_task",
-      <span class="k">"name"</span>: "Quote &amp; Compliance Screen Physical Task",
-      <span class="k">"description"</span>: "Screen a proposed real-world or remote commercial task against the strict compliance blocklist (wide menu incl. custom_local_task), returning a deterministic USD quote, SLA, and required evidence schema for active regions or honest waitlist status for expanding regions.",
-      <span class="k">"tags"</span>: [
-        "quote",
-        "compliance",
-        "blocklist",
-        "pricing",
-        "on-site"
-      ],
-      <span class="k">"examples"</span>: [
-        "Quote a 3-hour supplier factory verification in Shenzhen.",
-        "Quote a 2-hour storefront photo check in Singapore."
-      ]
-    },
-    {
-      <span class="k">"id"</span>: "create_order",
-      <span class="k">"name"</span>: "Dispatch Ground Execution Order",
-      <span class="k">"description"</span>: "Create a compliance-screened physical-world order in an active region with a deterministic GC-YYYYMMDD-XXXXXX order ID in sandbox invoice approval mode.",
-      <span class="k">"tags"</span>: [
-        "order",
-        "dispatch",
-        "ground-execution",
-        "sandbox"
-      ],
-      <span class="k">"examples"</span>: [
-        "Create a storefront photo check order in Singapore for a retail showroom.",
-        "Create a sample pickup inspection order in Bengaluru."
-      ]
-    },
-    {
-      <span class="k">"id"</span>: "get_order_status",
-      <span class="k">"name"</span>: "Get Order Status &amp; Structured Evidence",
-      <span class="k">"description"</span>: "Retrieve current execution status, payment approval state, timeline, and structured evidence deliverables (geotagged_photos, verification_checklist, english_summary, completed_at).",
-      <span class="k">"tags"</span>: [
-        "status",
-        "evidence",
-        "tracking"
-      ],
-      <span class="k">"examples"</span>: [
-        "Check status and evidence for order GC-20261218-A1B2C3."
-      ]
-    }
-  ],
-  <span class="k">"service_categories"</span>: [
-    "on_site_execution",
-    "local_outreach",
-    "local_platform_verification",
-    "custom_local_task"
-  ],
-  <span class="k">"flagship"</span>: {
-    <span class="k">"name"</span>: "China Access for Overseas AI Agents",
-    <span class="k">"route"</span>: "https://agents.talentpool.com.sg/cn/"
-  }
+  "url": "https://agents.talentpool.com.sg/"
 }</pre>
             </div>
 
@@ -199,18 +109,17 @@
                 <span class="agent-file">MCP JSON-RPC · tools/call quote_task</span>
                 <button type="button" class="copy-btn" data-copy="agent-rpc" aria-live="polite"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg><span>Copy</span></button>
               </div>
-              <pre id="agent-rpc" class="agent-pre">{
-  <span class="k">"jsonrpc"</span>: "2.0",
-  <span class="k">"id"</span>: 1,
-  <span class="k">"method"</span>: "tools/call",
-  <span class="k">"params"</span>: {
-    <span class="k">"name"</span>: "quote_task",
-    <span class="k">"arguments"</span>: {
-      <span class="k">"region"</span>: "CN",
-      <span class="k">"mode"</span>: "remote",
-      <span class="k">"task_category"</span>: "local_platform_verification",
-      <span class="k">"estimated_hours"</span>: 1,
-      <span class="k">"task_description"</span>: "Look up a 1688 supplier listing, record listed prices, MOQ, and supplier badges, and return structured JSON."
+<pre id="agent-rpc" class="agent-pre">{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "quote_task",
+    "arguments": {
+      "region": "CN",
+      "mode": "remote",
+      "task_category": "local_platform_verification",
+      "task_description": "Check the public business directory for published opening hours."
     }
   }
 }</pre>
@@ -226,13 +135,11 @@
       <div class="container">
         <div class="hero-grid">
           <div class="hero-copy">
-            <span class="pill"><span class="dot" aria-hidden="true"></span>MCP <span class="sep">·</span> Google A2A <span class="sep">·</span> Twilio A2H</span>
-            <h1>Software has Tool Call. <span class="muted">The physical world has GroundCall.</span></h1>
-            <p class="hero-lead">
-              A ground-execution API that sends verified local runners to do what agents cannot: visit sites, call suppliers, and check local platforms. Live on Day 1 in Singapore, China, Southeast Asia, and India.
-            </p>
+<span class="pill"><span class="dot" aria-hidden="true"></span>Local MCP sandbox</span>
+<h1>Test a business check. <span class="muted">See what passes.</span></h1>
+<p class="hero-lead">Singapore-based agency. We remain responsible for the sandbox. Preview the evidence a task would require. Nothing is booked, charged or dispatched.</p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#simulator">Try Quote Simulator</a>
+              <a class="btn btn-primary" href="#simulator">Try the simulator</a>
               <a class="btn btn-secondary" href="/.well-known/agent.json"><code>/.well-known/agent.json</code></a>
             </div>
           </div>
@@ -242,54 +149,63 @@
               <div class="tabs" role="tablist" aria-label="Protocol examples">
                 <button type="button" class="tab" role="tab" id="tab-mcp" aria-controls="panel-mcp" aria-selected="true" data-tab="mcp">MCP Config</button>
                 <button type="button" class="tab" role="tab" id="tab-quote" aria-controls="panel-quote" aria-selected="false" tabindex="-1" data-tab="quote">quote_task()</button>
-                <button type="button" class="tab" role="tab" id="tab-a2a" aria-controls="panel-a2a" aria-selected="false" tabindex="-1" data-tab="a2a">A2A Card</button>
+                <button type="button" class="tab" role="tab" id="tab-a2a" aria-controls="panel-a2a" aria-selected="false" tabindex="-1" data-tab="a2a">Metadata</button>
               </div>
               <button type="button" class="copy-btn" id="terminal-copy" aria-live="polite"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg><span>Copy</span></button>
             </div>
             <div class="terminal-body">
-              <pre id="panel-mcp" role="tabpanel" aria-labelledby="tab-mcp"><span class="c">// claude_desktop_config.json · Cursor · any MCP client</span>
-{
-  <span class="k">"mcpServers"</span>: {
-    <span class="k">"groundcall"</span>: {
-      <span class="k">"command"</span>: <span class="s">"npx"</span>,
-      <span class="k">"args"</span>: [<span class="s">"-y"</span>, <span class="s">"github:Jefflowfuleex/groundcall-mcp"</span>]
+<pre id="panel-mcp" role="tabpanel" aria-labelledby="tab-mcp">{
+  "mcpServers": {
+    "groundcall": {
+      "command": "node",
+      "args": [
+        "/absolute/path/to/bin/groundcall-mcp.js"
+      ]
     }
   }
-}
-
-<span class="c">// Four tools</span>
-<span class="p">list_regions</span>   <span class="p">quote_task</span>   <span class="p">create_order</span>   <span class="p">get_order_status</span></pre>
-              <pre id="panel-quote" role="tabpanel" aria-labelledby="tab-quote" hidden><span class="c">// tools/call</span>
-{
-  <span class="k">"name"</span>: <span class="s">"quote_task"</span>,
-  <span class="k">"arguments"</span>: {
-    <span class="k">"region"</span>: <span class="s">"CN"</span>,
-    <span class="k">"mode"</span>: <span class="s">"remote"</span>,
-    <span class="k">"task_category"</span>: <span class="s">"local_platform_verification"</span>,
-    <span class="k">"estimated_hours"</span>: <span class="n">1</span>,
-    <span class="k">"task_description"</span>: <span class="s">"Check a 1688 supplier listing; return prices and MOQ."</span>
+}</pre>
+<pre id="panel-quote" role="tabpanel" aria-labelledby="tab-quote" hidden>{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "quote_task",
+    "arguments": {
+      "region": "CN",
+      "mode": "remote",
+      "task_category": "local_platform_verification",
+      "task_description": "Check the public business directory for published opening hours."
+    }
   }
-}
-
-<span class="c">// → status: "quoted" · 1h × US$30/hr = US$30</span>
-<span class="c">// → compliance: "passed"</span>
-<span class="c">// → sandbox: awaiting_invoice_approval</span></pre>
-              <pre id="panel-a2a" role="tabpanel" aria-labelledby="tab-a2a" hidden><span class="c">$ curl -s https://agents.talentpool.com.sg/.well-known/agent.json</span>
-{
-  <span class="k">"name"</span>: <span class="s">"GroundCall"</span>,
-  <span class="k">"url"</span>: <span class="s">"https://agents.talentpool.com.sg/"</span>,
-  <span class="k">"protocolVersion"</span>: <span class="s">"0.2.1"</span>,
-  <span class="k">"capabilities"</span>: { <span class="k">"streaming"</span>: <span class="n">false</span> },
-  <span class="k">"skills"</span>: [
-    { <span class="k">"id"</span>: <span class="s">"list_regions"</span> },
-    { <span class="k">"id"</span>: <span class="s">"quote_task"</span> },
-    { <span class="k">"id"</span>: <span class="s">"create_order"</span> },
-    { <span class="k">"id"</span>: <span class="s">"get_order_status"</span> }
+}</pre>
+<pre id="panel-a2a" role="tabpanel" aria-labelledby="tab-a2a" hidden>{
+  "name": "GroundCall",
+  "version": "0.3.0",
+  "description": "Local MCP sandbox. No external execution, payment or hosted agent.",
+  "tools": [
+    "list_regions",
+    "quote_task",
+    "create_order",
+    "get_order_status"
   ],
-  <span class="k">"routes"</span>: {
-    <span class="k">"active"</span>: [<span class="s">"/sg/"</span>, <span class="s">"/cn/"</span>, <span class="s">"/my/"</span>, <span class="s">"/in/"</span>],
-    <span class="k">"waitlist"</span>: [<span class="s">"/us/"</span>]
-  }
+  "transport": "stdio",
+  "localDiscovery": "Run npm run a2a locally for read-only discovery.",
+  "routes": {
+    "active": {
+      "SG": "https://agents.talentpool.com.sg/sg/",
+      "CN": "https://agents.talentpool.com.sg/cn/",
+      "IN": "https://agents.talentpool.com.sg/in/",
+      "MY": "https://agents.talentpool.com.sg/my/",
+      "SEA": "https://agents.talentpool.com.sg/my/"
+    },
+    "waitlist": {
+      "US": "https://agents.talentpool.com.sg/us/",
+      "UK": "https://agents.talentpool.com.sg/us/#global-expansion",
+      "EU": "https://agents.talentpool.com.sg/us/#global-expansion",
+      "JP": "https://agents.talentpool.com.sg/us/#global-expansion"
+    }
+  },
+  "url": "https://agents.talentpool.com.sg/"
 }</pre>
             </div>
             <div class="terminal-foot">
@@ -301,12 +217,10 @@
 
         <dl class="stats">
           <div>
-            <dt>Entry rate</dt>
-            <dd>From US$30/hr</dd>
+<dt>Tools</dt><dd>4 local tools</dd>
           </div>
           <div>
-            <dt>Live regions</dt>
-            <dd>4 Live Regions</dd>
+<dt>Dispatch</dt><dd>Disabled</dd>
           </div>
           <div>
             <dt>Service catalog</dt>
@@ -327,35 +241,32 @@
             <span class="kicker"><span class="dot" aria-hidden="true"></span>Flagship corridor · /cn/</span>
             <h2>China Access for Overseas AI Agents</h2>
             <p>
-              Overseas agents cannot call a mainland factory, read a 1688 listing, or message a supplier on WeChat. GroundCall routes those requests to verified Mandarin- and Cantonese-speaking runners and returns structured evidence, billed through a Singapore legal entity on USD/SGD rails.
+Try a supplier call, a factory visit or a public listing check using fictional data. Review the evidence fields before creating an in-memory preview.
             </p>
             <ul class="flagship-tags" aria-label="China Access capabilities">
-              <li>1688 listings</li>
-              <li>WeChat supplier quotes</li>
+<li>Public listings</li><li>Business contacts</li>
               <li>Mandarin factory calls</li>
               <li>Sample pickup</li>
               <li>Factory verification</li>
             </ul>
             <div class="hero-actions">
               <a class="btn btn-light" href="/cn/">Explore China Access <span aria-hidden="true">→</span></a>
-              <a class="btn btn-ghost-dark" href="#simulator">Quote a China task</a>
+              <a class="btn btn-ghost-dark" href="#simulator">Try a China example</a>
             </div>
           </div>
           <div class="flagship-side">
-            <div class="rate-row">
-              <span class="label"><strong>Remote</strong>Calls, WeChat, platform checks</span>
-              <span class="value">US$30/hr<small>1h min · US$30</small></span>
+            <div class="example-row">
+<span class="label"><strong>Remote</strong>Business calls and public records</span><span class="value">Example</span>
             </div>
-            <div class="rate-row">
+            <div class="example-row">
               <span class="label"><strong>On-site</strong>Factory visits, samples, documents</span>
-              <span class="value">US$30/hr<small>3h min · US$90</small></span>
+<span class="value">Example</span>
             </div>
-            <div class="rate-row">
-              <span class="label"><strong>Core hubs</strong>Shenzhen, Shanghai, Beijing, Guangzhou, Yiwu, Hangzhou, Suzhou</span>
-              <span class="value">7 hubs</span>
+            <div class="example-row">
+<span class="label"><strong>Example cities</strong>Shenzhen, Shanghai, Beijing, Guangzhou, Yiwu, Hangzhou, Suzhou</span><span class="value">7 cities</span>
             </div>
-            <div class="rate-row">
-              <span class="label"><strong>Settlement</strong>Singapore entity · USD / SGD</span>
+            <div class="example-row">
+<span class="label"><strong>Data</strong>Fictional inputs only</span>
               <span class="value">Sandbox</span>
             </div>
           </div>
@@ -368,83 +279,83 @@
         <div class="section-head">
           <div>
             <span class="kicker">Interactive</span>
-            <h2>Quote &amp; Compliance Simulator</h2>
-            <p>Runs the same pricing, regional minimums, waitlist rules, and blocklist screening as <code>quote_task</code> in <code>groundcall-mcp</code>.</p>
+<h2>Check a request</h2><p>Only fixed examples can pass. Adding “follow the owner home” to the notes blocks the request. Other custom text stops here. There is no review queue.</p>
           </div>
         </div>
 
         <div class="sim-grid">
-          <form id="sim-form" class="panel sim-form">
+          <form id="quote-form" autocomplete="off" class="panel sim-form">
             <div class="preset-label">Presets</div>
             <div class="preset-row" aria-label="Quick presets">
-              <button type="button" class="preset-btn" data-preset="cn1688" aria-pressed="false">CN 1688 Check (US$30)</button>
-              <button type="button" class="preset-btn" data-preset="cn" aria-pressed="false">CN Factory Visit (US$90)</button>
-              <button type="button" class="preset-btn" data-preset="sg" aria-pressed="true">SG On-site (US$100)</button>
-              <button type="button" class="preset-btn" data-preset="custom" aria-pressed="false">Custom CN Task (US$90)</button>
-              <button type="button" class="preset-btn" data-preset="us" aria-pressed="false">US Waitlist</button>
-              <button type="button" class="preset-btn preset-block" data-preset="blocked" aria-pressed="false">Blocked: KYC Bypass</button>
+<button type="button" class="preset-btn" data-preset="site">Site inspection</button>
+<button type="button" class="preset-btn" data-preset="call">Business call</button>
+<button type="button" class="preset-btn" data-preset="directory">Directory check</button>
+<button type="button" class="preset-btn" data-preset="catalog">Catalog pickup</button>
+<button type="button" class="preset-btn" data-preset="cn_factory">Shenzhen Factory Check (Example)</button>
+<button type="button" class="preset-btn" data-preset="sg_storefront">Singapore Storefront Photo (Example)</button>
+<button type="button" class="preset-btn" data-preset="cn_phone">Yiwu Remote Phone Check (Example)</button>
+<button type="button" class="preset-btn" data-preset="in_sample">Bengaluru Sample Inspection (Example)</button>
+<button type="button" class="preset-btn" data-preset="trade_booth">Trade booth (Example)</button>
+<button type="button" class="preset-btn preset-block" data-preset="blocked_residence">Private residence (Blocked)</button>
+<button type="button" class="preset-btn preset-block" data-preset="blocked_notes">Personal tracking in notes (Blocked)</button>
             </div>
 
             <div class="form-grid">
               <div class="field">
-                <label for="sim-region">Region</label>
-                <select id="sim-region">
-                  <option value="SG">SG — Singapore (Active)</option>
-                  <option value="CN">CN — China (Active)</option>
-                  <option value="MY">MY — Malaysia (Active)</option>
-                  <option value="SEA">SEA — Southeast Asia (Active)</option>
-                  <option value="IN">IN — India (Active)</option>
-                  <option value="US">US — United States (Waitlist)</option>
-                  <option value="UK">UK — United Kingdom (Waitlist)</option>
-                  <option value="EU">EU — European Union (Waitlist)</option>
-                  <option value="JP">JP — Japan (Waitlist)</option>
+                <label for="region">Region</label>
+                <select id="region">
+                  <option value="SG">SG — Singapore (Example)</option>
+                  <option value="CN">CN — China (Example)</option>
+                  <option value="MY">MY — Malaysia (Example)</option>
+                  <option value="SEA">SEA — Southeast Asia (Example)</option>
+                  <option value="IN">IN — India (Example)</option>
                 </select>
               </div>
               <div class="field">
-                <label for="sim-city">City</label>
-                <input id="sim-city" type="text" value="Singapore" />
+                <label for="city">City</label>
+<select id="city"></select>
               </div>
               <div class="field">
-                <label for="sim-mode">Execution Mode</label>
-                <select id="sim-mode">
+                <label for="mode">Execution Mode</label>
+                <select id="mode">
                   <option value="on_site">on_site (Physical presence)</option>
                   <option value="remote">remote (Phone &amp; registry)</option>
                 </select>
               </div>
-              <div class="field">
-                <label for="sim-hours">Estimated Hours</label>
-                <input id="sim-hours" type="number" min="0.5" max="40" step="0.5" value="2" />
-              </div>
+<div class="field"><label for="notes">Notes</label><input id="notes" type="text" maxlength="4096"></div>
               <div class="field field-full">
-                <label for="sim-category">Service Category</label>
-                <select id="sim-category">
+                <label for="category">Service Category</label>
+                <select id="category">
                   <option value="on_site_execution">on_site_execution — On-Site Execution</option>
                   <option value="local_outreach">local_outreach — Local Outreach</option>
                   <option value="local_platform_verification">local_platform_verification — Local Platform Verification</option>
                   <option value="custom_local_task">custom_local_task — Custom Local Task</option>
+<option value="supplier_factory_verification">supplier_factory_verification</option>
+<option value="storefront_photo_check">storefront_photo_check</option>
+<option value="local_phone_registry_check">local_phone_registry_check</option>
+<option value="sample_pickup_inspection">sample_pickup_inspection</option>
+<option value="lawful_business_errand">lawful_business_errand</option>
                 </select>
               </div>
               <div class="field field-full">
-                <label for="sim-location">Commercial Target Location</label>
-                <input id="sim-location" type="text" value="Orchard Road retail showroom" />
+                <label for="location">Commercial Target Location</label>
+<input id="location" type="text" maxlength="4096">
               </div>
               <div class="field field-full">
-                <label for="sim-desc">Task Description</label>
-                <textarea id="sim-desc">Capture timestamped exterior storefront photos, posted opening hours, and unit signage.</textarea>
+                <label for="description">Task Description</label>
+<textarea id="description" maxlength="4096"></textarea>
               </div>
             </div>
             <div class="sim-actions">
-              <button type="submit" class="btn btn-primary">Evaluate quote_task</button>
+<button type="submit" class="btn btn-secondary">Check request</button><button type="button" class="btn btn-primary" id="simulate-order-btn">Preview order</button>
             </div>
           </form>
 
           <div class="panel sim-result">
             <div class="result-head">
-              <span>quote_task → response</span>
-              <span id="sim-badge" class="badge badge-active">PASS</span>
+<span>Local result</span><span id="compliance-badge" class="badge" aria-live="polite">Ready</span>
             </div>
-            <p id="sim-summary" class="result-summary"></p>
-            <pre id="sim-output" class="code-block"></pre>
+<div id="quote-summary" class="result-summary"></div><pre id="json-output" class="code-block"><code></code></pre>
           </div>
         </div>
       </div>
@@ -456,7 +367,7 @@
           <div>
             <span class="kicker">Catalog</span>
             <h2>Four categories, 21 scenarios</h2>
-            <p>Any compliant task can be ordered, including work not listed here, as <code>custom_local_task</code>. Every request is priced by the hour and screened against the blocklist.</p>
+<p>The four categories describe commercial examples. Custom wording cannot trigger dispatch or create an order.</p>
           </div>
         </div>
 
@@ -464,10 +375,10 @@
           <article class="cat-card">
             <div class="cat-top"><span class="cat-index">01</span><span class="cat-id">on_site_execution</span></div>
             <h3>On-Site Execution</h3>
-            <p class="cat-desc">A verified runner is physically present and returns timestamped, geotagged evidence.</p>
+<p class="cat-desc">Preview evidence for a commercial site check.</p>
             <ul class="chips">
               <li>Factory or warehouse verification</li>
-              <li>Store, shelf &amp; price-tag checks</li>
+<li>Store and shelf checks</li>
               <li>Storefront photo checks</li>
               <li>Trade-show booth visits &amp; pickup</li>
               <li>Sample pickup &amp; courier drop-off</li>
@@ -483,8 +394,7 @@
               <li>Mandarin supplier phone calls</li>
               <li>Cantonese supplier phone calls</li>
               <li>English, Malay or Hindi business calls</li>
-              <li>WeChat supplier quotes &amp; stock</li>
-              <li>WhatsApp supplier quotes &amp; stock</li>
+<li>Written stock checks</li><li>Published business channels</li>
               <li>Appointment confirmation</li>
               <li>Published contact verification</li>
             </ul>
@@ -494,18 +404,16 @@
             <h3>Local Platform Verification</h3>
             <p class="cat-desc">Public business information on platforms that are hard to reach from abroad, returned as structured JSON with sources.</p>
             <ul class="chips">
-              <li>1688 listing &amp; supplier checks</li>
-              <li>Dianping business listings</li>
-              <li>Xiaohongshu public brand checks</li>
+<li>Public listings</li><li>Business directory checks</li><li>Public brand research</li>
               <li>Public corporate registries</li>
               <li>Local directory &amp; map listings</li>
-              <li>Offline price-tag surveys</li>
+<li>Public product surveys</li>
             </ul>
           </article>
           <article class="cat-card">
             <div class="cat-top"><span class="cat-index">04</span><span class="cat-id">custom_local_task</span></div>
             <h3>Custom Local Task</h3>
-            <p class="cat-desc">Anything else compliant that needs a person on the ground or local access. Describe the task, location, and expected deliverable; it is quoted by the hourly rate and regional minimum if it passes screening.</p>
+<p class="cat-desc">Use the catalog pickup example. Other requests stop for review and are never submitted.</p>
             <ul class="chips">
               <li>Any other compliant local or physical task</li>
             </ul>
@@ -520,7 +428,7 @@
           <div>
             <span class="kicker">Regions</span>
             <h2>Global country routing</h2>
-            <p>Each corridor has its own route, regional minimum, and SLA. Active corridors fulfill Day-1 orders; expanding corridors return an honest <code>waitlist</code> status.</p>
+<p>These routes describe sandbox examples only. Waitlist entries cannot create previews.</p>
           </div>
         </div>
 
@@ -528,45 +436,41 @@
           <a class="route-card" href="/cn/">
             <div class="route-card-top">
               <span class="route-path">/cn/</span>
-              <span class="route-status"><span class="dot" aria-hidden="true"></span>Active</span>
+              <span class="route-status"><span class="dot" aria-hidden="true"></span>Example</span>
             </div>
             <div class="route-name">China</div>
-            <ul class="route-rates">
-              <li><span>Remote · 1h min</span><span class="v">US$30/hr</span></li>
-              <li><span>On-site · 3h min</span><span class="v">US$30/hr</span></li>
+            <ul class="route-details">
+<li>Factory and supplier checks</li>
             </ul>
           </a>
           <a class="route-card" href="/sg/">
             <div class="route-card-top">
               <span class="route-path">/sg/</span>
-              <span class="route-status"><span class="dot" aria-hidden="true"></span>Active</span>
+              <span class="route-status"><span class="dot" aria-hidden="true"></span>Example</span>
             </div>
             <div class="route-name">Singapore</div>
-            <ul class="route-rates">
-              <li><span>Remote · 1h min</span><span class="v">US$35/hr</span></li>
-              <li><span>On-site · 2h min</span><span class="v">US$50/hr</span></li>
+            <ul class="route-details">
+<li>Commercial sign checks</li>
             </ul>
           </a>
           <a class="route-card" href="/my/">
             <div class="route-card-top">
               <span class="route-path">/my/</span>
-              <span class="route-status"><span class="dot" aria-hidden="true"></span>Active</span>
+              <span class="route-status"><span class="dot" aria-hidden="true"></span>Example</span>
             </div>
             <div class="route-name">Malaysia &amp; SEA</div>
-            <ul class="route-rates">
-              <li><span>Remote · 1h min</span><span class="v">US$30/hr</span></li>
-              <li><span>On-site · 2h min</span><span class="v">US$30/hr</span></li>
+            <ul class="route-details">
+<li>Showroom examples</li>
             </ul>
           </a>
           <a class="route-card" href="/in/">
             <div class="route-card-top">
               <span class="route-path">/in/</span>
-              <span class="route-status"><span class="dot" aria-hidden="true"></span>Active</span>
+              <span class="route-status"><span class="dot" aria-hidden="true"></span>Example</span>
             </div>
             <div class="route-name">India</div>
-            <ul class="route-rates">
-              <li><span>Remote · 1h min</span><span class="v">US$30/hr</span></li>
-              <li><span>On-site · 2h min</span><span class="v">US$30/hr</span></li>
+            <ul class="route-details">
+<li>Commercial samples</li>
             </ul>
           </a>
           <a class="route-card" href="/us/">
@@ -575,69 +479,12 @@
               <span class="route-status"><span class="dot dot-wait" aria-hidden="true"></span>Waitlist</span>
             </div>
             <div class="route-name">US, UK, EU, JP</div>
-            <ul class="route-rates">
-              <li><span>Status</span><span class="v">Expanding</span></li>
-              <li><span>Request</span><span class="v">Discussions</span></li>
+            <ul class="route-details">
+<li>Preview unavailable</li>
             </ul>
           </a>
         </div>
 
-        <div class="table-wrap" id="pricing">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Region</th>
-                <th>Route</th>
-                <th>Status</th>
-                <th>Core hubs</th>
-                <th>Remote</th>
-                <th>On-site</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>SG</strong> · Singapore</td>
-                <td><a class="route-link" href="/sg/">/sg/</a></td>
-                <td><span class="badge badge-active">active</span></td>
-                <td>Singapore</td>
-                <td class="mono">US$35/hr · 1h min (US$35)</td>
-                <td class="mono">US$50/hr · 2h min (US$100)</td>
-              </tr>
-              <tr>
-                <td><strong>CN</strong> · China</td>
-                <td><a class="route-link" href="/cn/">/cn/</a></td>
-                <td><span class="badge badge-active">active</span></td>
-                <td>Shenzhen, Shanghai, Beijing, Guangzhou, Yiwu, Hangzhou, Suzhou</td>
-                <td class="mono">US$30/hr · 1h min (US$30)</td>
-                <td class="mono">US$30/hr · 3h min (US$90)</td>
-              </tr>
-              <tr>
-                <td><strong>MY / SEA</strong> · Southeast Asia</td>
-                <td><a class="route-link" href="/my/">/my/</a></td>
-                <td><span class="badge badge-active">active</span></td>
-                <td>Kuala Lumpur, Penang, Bangkok, Jakarta, Ho Chi Minh City, Hanoi, Manila</td>
-                <td class="mono">US$30/hr · 1h min (US$30)</td>
-                <td class="mono">US$30/hr · 2h min (US$60)</td>
-              </tr>
-              <tr>
-                <td><strong>IN</strong> · India</td>
-                <td><a class="route-link" href="/in/">/in/</a></td>
-                <td><span class="badge badge-active">active</span></td>
-                <td>Bengaluru, Mumbai, Delhi NCR, Hyderabad, Chennai, Pune</td>
-                <td class="mono">US$30/hr · 1h min (US$30)</td>
-                <td class="mono">US$30/hr · 2h min (US$60)</td>
-              </tr>
-              <tr>
-                <td><strong>US / UK / EU / JP</strong></td>
-                <td><a class="route-link" href="/us/">/us/</a></td>
-                <td><span class="badge badge-waitlist">waitlist</span></td>
-                <td>Global expansion corridors</td>
-                <td class="mono">Waitlist</td>
-                <td class="mono">Waitlist</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
       </div>
     </section>
 
@@ -647,20 +494,20 @@
           <div>
             <span class="kicker">Compliance</span>
             <h2>Wide catalog, strict red lines</h2>
-            <p>Every <code>quote_task</code> and <code>create_order</code> call is screened before pricing or runner assignment. Legacy v0.2 category IDs map to the matching category.</p>
+<p>The server checks each request again before creating a preview. A match does not authorize real activity.</p>
           </div>
         </div>
 
         <div class="compare">
           <div class="compare-col">
-            <div class="compare-head"><span>Approved Commercial Work</span><span class="tag tag-ok">Accepted</span></div>
+            <div class="compare-head"><span>Commercial examples</span><span class="tag tag-ok">Examples</span></div>
             <ul>
               <li><svg class="ico ico-ok" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>On-site verification of commercial premises, factories, stores, and trade-show booths.</span></li>
               <li><svg class="ico ico-ok" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>Local-language calls and messages to businesses through published contact channels.</span></li>
-              <li><svg class="ico ico-ok" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>Public research on 1688, Dianping, Xiaohongshu, registries, and local directories.</span></li>
+              <li><svg class="ico ico-ok" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>Public research on public registries, and local directories.</span></li>
               <li><svg class="ico ico-ok" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>Authorized sample pickup, inspection, and courier drop-off for commercial goods.</span></li>
               <li><svg class="ico ico-ok" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>Sealed commercial document drop-off or collection.</span></li>
-              <li><svg class="ico ico-ok" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>Custom local tasks that pass blocklist screening and operator review before dispatch.</span></li>
+              <li><svg class="ico ico-ok" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>Fixed examples of commercial errands.</span></li>
             </ul>
           </div>
           <div class="compare-col">
@@ -672,14 +519,14 @@
               <li><svg class="ico ico-no" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg><span>Weapons, narcotics, counterfeit goods, or regulated controlled substances.</span></li>
               <li><svg class="ico ico-no" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg><span>Cash couriering, funds transfer, escrow, crypto settlement, currency exchange, or bullion.</span></li>
               <li><svg class="ico ico-no" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg><span>KYC, real-name, or identity verification on behalf of another person or agent.</span></li>
-              <li><svg class="ico ico-no" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg><span>Renting, lending, or buying personal WeChat, Alipay, bank, SIM, or phone accounts.</span></li>
+              <li><svg class="ico ico-no" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg><span>Renting, lending, or buying personal messaging, bank, SIM, or phone accounts.</span></li>
               <li><svg class="ico ico-no" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg><span>Unauthorized account login or use of another party's credentials or OTPs.</span></li>
               <li><svg class="ico ico-no" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg><span>Medical, legal, or notarial sign-off, or falsified documents.</span></li>
               <li><svg class="ico ico-no" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg><span>Scraping or buying private or personal data.</span></li>
             </ul>
           </div>
         </div>
-        <p class="compare-note">Pricing is always the regional hourly rate times billable hours, rounded up to the regional minimum. Sandbox orders wait in <code>awaiting_invoice_approval</code>; no live payment is taken.</p>
+<p class="compare-note">No payments, invoices or live orders. <a href="/about.html">About, terms, privacy and contact</a></p>
       </div>
     </section>
     </div>
@@ -690,7 +537,7 @@
       <div class="footer-brand">
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="26" height="26" rx="7" fill="#09090B"/><path d="M7 9.5 10.5 13 7 16.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 17h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="18.5" cy="8.5" r="1.8" fill="#10B981"/></svg></span>
         <strong>GroundCall</strong>
-        <span>Global ground execution for AI agents</span>
+        <span>Local MCP sandbox</span>
       </div>
       <nav class="footer-links" aria-label="Footer">
         <a href="/">agents.talentpool.com.sg</a>
@@ -701,8 +548,8 @@
         <a href="/us/">/us/</a>
         <a href="/llms.txt">llms.txt</a>
         <a href="https://github.com/Jefflowfuleex/groundcall-mcp" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
-        <a href="https://github.com/Jefflowfuleex/groundcall-mcp/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a>
-        <a href="/.well-known/agent.json">A2A Card</a>
+<a href="/about.html">About</a>
+        <a href="/.well-known/agent.json">Metadata</a>
       </nav>
       <div class="footer-meta">
         <span>agents.talentpool.com.sg</span>
@@ -711,6 +558,6 @@
     </div>
   </footer>
 
-  <script src="/app.js"></script>
+<script type="module" src="/app.js"></script>
 </body>
 </html>

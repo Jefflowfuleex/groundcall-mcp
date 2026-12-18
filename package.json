@@ -1,7 +1,7 @@
 {
   "name": "groundcall-mcp",
   "version": "0.3.0",
-  "description": "Global physical-world ground-execution API for MCP, Google A2A, and Twilio A2H AI agents.",
+  "description": "Local commercial verification sandbox with MCP tools and read-only A2A examples.",
   "type": "module",
   "main": "src/index.js",
   "bin": {
@@ -9,7 +9,8 @@
   },
   "scripts": {
     "start": "node bin/groundcall-mcp.js",
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "a2a": "node bin/local-a2a.js"
   },
   "engines": {
     "node": ">=18.0.0"
@@ -17,17 +18,8 @@
   "keywords": [
     "mcp",
     "a2a",
-    "a2h",
     "groundcall",
-    "ai-agents",
-    "physical-world",
-    "real-world",
-    "ground-execution",
-    "on-site-verification",
-    "singapore",
-    "china",
-    "southeast-asia",
-    "india"
+    "sandbox"
   ],
   "license": "MIT",
   "repository": {

@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-test("docs/llms.txt is a machine-readable guide with endpoints, tools, rates, catalog, regions, and blocklist", () => {
+test("docs/llms.txt is a machine-readable guide with endpoints, tools, sandbox boundaries, catalog, regions, and blocklist", () => {
   const p = path.join(root, "docs", "llms.txt");
   assert.ok(fs.existsSync(p), "docs/llms.txt missing");
   const txt = fs.readFileSync(p, "utf8");
@@ -18,14 +18,11 @@ test("docs/llms.txt is a machine-readable guide with endpoints, tools, rates, ca
     "quote_task",
     "create_order",
     "get_order_status",
-    "US$35/hr",
-    "US$50/hr, 2h min (US$100)",
-    "US$30/hr, 3h min (US$90)",
-    "US$30/hr, 2h min (US$60)",
     "awaiting_invoice_approval"
   ]) {
     assert.ok(txt.includes(needle), `llms.txt missing: ${needle}`);
   }
+  assert.doesNotMatch(txt, /US\$|\bUSD\b|\bSLA\b|Day-1|verified commercial runners|live fulfillment/i);
   for (const c of ["on_site_execution", "local_outreach", "local_platform_verification", "custom_local_task"]) {
     assert.ok(txt.includes(c), `llms.txt missing category ${c}`);
   }

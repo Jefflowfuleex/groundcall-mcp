@@ -3,104 +3,62 @@ import {
   EXECUTION_MODES,
   TASK_CATEGORY_IDS
 } from "./catalog.js";
+import { createInterface } from "node:readline";
 import { GroundCallEngine, GroundCallError } from "./engine.js";
-
-export const PROTOCOL_VERSION = "2024-11-05";
 
 export const SERVER_INFO = Object.freeze({
   name: "groundcall-mcp",
   version: "0.3.0"
 });
 
+export const PROTOCOL_VERSION = "2024-11-05";
+
+const textFields = {
+  purpose: { type: "string", maxLength: 4096, description: "Additional commercial purpose." },
+  address: { type: "string", maxLength: 4096, description: "Additional business address." },
+  notes: { type: "string", maxLength: 4096, description: "Optional instructions, screened before processing." }
+};
+
 export const TOOLS = Object.freeze([
   {
     name: "list_regions",
-    description:
-      "List GroundCall global physical-world ground execution coverage for MCP, Google A2A, and Twilio A2H agents. Returns active Day-1 regions (SG, CN, MY, SEA, IN; flagship: China Access for Overseas AI Agents) with country routes, cities, on-site and remote USD hourly rates, minimums and SLAs, the wide service menu (on_site_execution, local_outreach, local_platform_verification, custom_local_task) with 20+ scenarios, the strict compliance blocklist, and global expansion waitlist regions (US, UK, EU, JP).",
+    description: "List sandbox regions, four service categories, compatible aliases and screened examples.",
     inputSchema: {
       type: "object",
+      additionalProperties: false,
       properties: {
+        status: { type: "string", enum: ["active", "waitlist"] },
         region: {
           type: "string",
           enum: REGION_CODES,
-          description: "Optional region or country code filter (active: SG, CN, MY, SEA, IN; waitlist: US, UK, EU, JP)."
+          description: "Optional region filter (SG, CN, MY, SEA, IN)."
         },
         mode: {
           type: "string",
           enum: EXECUTION_MODES,
-          description: "Optional execution mode filter: on_site (physical presence) or remote (local phone/registry)."
-        },
-        status: {
-          type: "string",
-          enum: ["active", "waitlist"],
-          description: "Optional coverage status filter: active (Day-1 fulfillment) or waitlist (expanding)."
+          description: "Optional execution mode filter (on_site or remote)."
         }
-      },
-      additionalProperties: false
+      }
     }
   },
   {
     name: "quote_task",
-    description:
-      "Compliance-screen and price a real-world physical-world or remote ground execution task for an AI agent (MCP / A2A / A2H). Screens the task against the strict compliance blocklist (any compliant physical or local-access task in the wide menu, including custom_local_task, is quotable), returns a deterministic itemized USD quote and evidence checklist for active regions, or honest waitlist status for expanding regions (US, UK, EU, JP).",
+    description: "Screen an example and return a local simulation with required evidence.",
     inputSchema: {
       type: "object",
+      additionalProperties: false,
       required: ["region", "task_category", "task_description"],
       properties: {
+        ...textFields,
         region: {
           type: "string",
           enum: REGION_CODES,
-          description: "Target region code (active: SG, CN, MY, SEA, IN; waitlist: US, UK, EU, JP)."
+          description: "Target region code: SG, CN, MY, SEA, or IN."
         },
         city: {
+          maxLength: 4096,
           type: "string",
-          description: "Target city name (e.g., Singapore, Shenzhen, Kuala Lumpur, Bengaluru)."
-        },
-        mode: {
-          type: "string",
-          enum: EXECUTION_MODES,
-          description: "Execution mode: on_site for physical ground execution or remote for local phone/registry verification."
-        },
-        task_category: {
-          type: "string",
-          enum: TASK_CATEGORY_IDS,
-          description: "Service category from the wide menu: on_site_execution, local_outreach, local_platform_verification, or custom_local_task (any other compliant local task). Legacy v0.2 IDs are accepted as aliases."
-        },
-        task_description: {
-          type: "string",
-          minLength: 10,
-          description: "Clear description of the lawful commercial physical-world or remote task to perform."
-        },
-        estimated_hours: {
-          type: "number",
-          minimum: 0.5,
-          maximum: 40,
-          description: "Estimated runner hours required (rounded up and subject to regional minimum hours)."
-        },
-        target_location: {
-          type: "string",
-          description: "Commercial address, business park, industrial zone, or storefront name."
-        }
-      },
-      additionalProperties: false
-    }
-  },
-  {
-    name: "create_order",
-    description:
-      "Dispatch a compliance-screened physical-world ground execution order in an active GroundCall region (SG, CN, MY, SEA, IN) via MCP, A2A, or A2H. Returns a deterministic GC-YYYYMMDD-XXXXXX order ID in sandbox invoice approval mode (awaiting_invoice_approval) with no live billing.",
-    inputSchema: {
-      type: "object",
-      required: ["region", "task_category", "task_description"],
-      properties: {
-        region: {
-          type: "string",
-          enum: REGION_CODES,
-          description: "Target active region code (SG, CN, MY, SEA, IN). Waitlist regions return REGION_WAITLIST."
-        },
-        city: {
-          type: "string",
-          description: "Target city for on-site or remote ground execution."
+          description: "Target city within the region (defaults to primary hub if omitted)."
         },
         mode: {
           type: "string",
@@ -110,61 +68,100 @@ export const TOOLS = Object.freeze([
         task_category: {
           type: "string",
           enum: TASK_CATEGORY_IDS,
-          description: "Service category from the wide menu: on_site_execution, local_outreach, local_platform_verification, or custom_local_task (any other compliant local task). Legacy v0.2 IDs are accepted as aliases."
+          description: "Service category or legacy alias."
         },
         task_description: {
           type: "string",
+          maxLength: 4096,
           minLength: 10,
-          description: "Specific commercial task instructions for the verified ground runner."
+          description: "Use an exact example_descriptions value from list_regions. Custom instructions cannot generate orders."
         },
         estimated_hours: {
           type: "number",
           minimum: 0.5,
           maximum: 40,
-          description: "Estimated hours required."
+          description: "Estimated task duration in hours (minimum region hours still apply)."
         },
         target_location: {
+          maxLength: 4096,
           type: "string",
-          description: "Commercial storefront, warehouse, factory, or business address."
+          description: "Omit this field for a standard example. Custom locations stop the preview. No review queue."
+        }
+      }
+    }
+  },
+  {
+    name: "create_order",
+    description: "Create a local, in-memory simulation in sandbox preview mode (payment_status: awaiting_invoice_approval) with an GC-YYYYMMDD-XXXXXX preview ID.",
+    inputSchema: {
+      type: "object",
+      additionalProperties: false,
+      required: ["region", "task_category", "task_description"],
+      properties: {
+        ...textFields,
+        region: {
+          type: "string",
+          enum: REGION_CODES
+        },
+        city: {
+          maxLength: 4096,
+          type: "string"
+        },
+        mode: {
+          type: "string",
+          enum: EXECUTION_MODES
+        },
+        task_category: {
+          type: "string",
+          enum: TASK_CATEGORY_IDS
+        },
+        task_description: {
+          type: "string",
+          maxLength: 4096,
+          minLength: 10
+        },
+        estimated_hours: {
+          type: "number",
+          minimum: 0.5,
+          maximum: 40
+        },
+        target_location: {
+          maxLength: 4096,
+          type: "string"
         },
         requester_reference: {
+          maxLength: 4096,
           type: "string",
-          description: "Optional caller agent ID or correlation reference."
+          description: "Optional external agent/job reference ID."
         },
         idempotency_key: {
+          maxLength: 4096,
           type: "string",
-          description: "Optional idempotency key to avoid duplicate orders on agent retries."
+          description: "Reuse only with identical fields during the same process."
         }
-      },
-      additionalProperties: false
+      }
     }
   },
   {
     name: "get_order_status",
-    description:
-      "Check real-world execution status, sandbox payment approval state, timeline, and structured evidence deliverables (geotagged_photos, verification_checklist, english_summary, completed_at) for a GroundCall order ID.",
+    description: "Retrieve current status, payment approval state, timeline, and structured evidence schema for an GroundCall order.",
     inputSchema: {
       type: "object",
+      additionalProperties: false,
       required: ["order_id"],
       properties: {
         order_id: {
           type: "string",
           description: "GroundCall order ID (e.g., GC-20261218-A1B2C3)."
         }
-      },
-      additionalProperties: false
+      }
     }
   }
 ]);
 
 function formatToolResult(data, isError = false) {
   return {
-    content: [
-      {
-        type: "text",
-        text: JSON.stringify(data, null, 2)
-      }
-    ],
+    content: [{ type: "text", text: JSON.stringify(data, null, 2) }],
     structuredContent: data,
     isError
   };
@@ -172,13 +169,13 @@ function formatToolResult(data, isError = false) {
 
 export function createMcpHandler(engine = new GroundCallEngine()) {
   return async function handleMessage(message) {
-    if (!message || typeof message !== "object" || message.jsonrpc !== "2.0") {
+    if (!message || typeof message !== "object" || message.jsonrpc !== "2.0" || typeof message.method !== "string") {
       return {
         jsonrpc: "2.0",
         id: message?.id ?? null,
         error: {
           code: -32600,
-          message: "Invalid Request: expected JSON-RPC 2.0 object."
+          message: "Invalid Request: expected JSON-RPC 2.0 object with method."
         }
       };
     }
@@ -223,31 +220,41 @@ export function createMcpHandler(engine = new GroundCallEngine()) {
     }
 
     if (method === "tools/call") {
-      const toolName = params?.name;
-      const args = params?.arguments ?? {};
+      if (!params || typeof params !== "object" || typeof params.name !== "string") {
+        return {
+          jsonrpc: "2.0",
+          id,
+          error: {
+            code: -32602,
+            message: "Invalid params: tools/call requires params.name."
+          }
+        };
+      }
+
+      const args = params.arguments && typeof params.arguments === "object" ? params.arguments : {};
 
       try {
-        let output;
-        switch (toolName) {
+        let data;
+        switch (params.name) {
           case "list_regions":
-            output = engine.listRegions(args);
+            data = engine.listRegions(args);
             break;
           case "quote_task":
-            output = engine.quoteTask(args);
+            data = engine.quoteTask(args);
             break;
           case "create_order":
-            output = engine.createOrder(args);
+            data = engine.createOrder(args);
             break;
           case "get_order_status":
-            output = engine.getOrderStatus(args);
+            data = engine.getOrderStatus(args);
             break;
           default:
             return {
               jsonrpc: "2.0",
               id,
               error: {
-                code: -32601,
-                message: `Unknown tool "${String(toolName ?? "")}".`
+                code: -32602,
+                message: `Unknown tool: ${params.name}`
               }
             };
         }
@@ -255,24 +262,12 @@ export function createMcpHandler(engine = new GroundCallEngine()) {
         return {
           jsonrpc: "2.0",
           id,
-          result: formatToolResult(output, false)
+          result: formatToolResult(data)
         };
       } catch (err) {
         if (err instanceof GroundCallError) {
-          return {
-            jsonrpc: "2.0",
-            id,
-            result: formatToolResult(
-              {
-                error: {
-                  code: err.code,
-                  message: err.message,
-                  details: err.details ?? null
-                }
-              },
-              true
-            )
-          };
+          const error = { code: err.code, message: err.message, details: err.details ?? null };
+          return { jsonrpc: "2.0", id, result: formatToolResult({ error }, true) };
         }
 
         return {
@@ -303,7 +298,6 @@ export function createMcpHandler(engine = new GroundCallEngine()) {
 
 export function startStdioServer({ input = process.stdin, output = process.stdout, engine = new GroundCallEngine() } = {}) {
   const handleMessage = createMcpHandler(engine);
-  let buffer = "";
 
   const send = (payload) => {
     if (payload !== null && payload !== undefined) {
@@ -311,15 +305,11 @@ export function startStdioServer({ input = process.stdin, output = process.stdou
     }
   };
 
-  input.setEncoding("utf8");
-  input.on("data", async (chunk) => {
-    buffer += chunk;
-    let newlineIdx;
-    while ((newlineIdx = buffer.indexOf("\n")) !== -1) {
-      const line = buffer.slice(0, newlineIdx).trim();
-      buffer = buffer.slice(newlineIdx + 1);
-      if (!line) continue;
-
+  // Consume complete lines in arrival order even when a request spans chunks.
+  async function consume() {
+    const lines = createInterface({ input, crlfDelay: Infinity });
+    for await (const line of lines) {
+      if (!line.trim()) continue;
       let parsed;
       try {
         parsed = JSON.parse(line);
@@ -338,7 +328,7 @@ export function startStdioServer({ input = process.stdin, output = process.stdou
       const response = await handleMessage(parsed);
       send(response);
     }
-  });
+  }
 
-  return { handleMessage };
+  return { handleMessage, done: consume() };
 }

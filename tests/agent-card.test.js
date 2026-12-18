@@ -1,42 +1,53 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import path from "node:path";
+import { once } from "node:events";
+import { readFileSync, existsSync } from "node:fs";
+import { startCatalog } from "../src/local-a2a.js";
+import { TASK_CATEGORY_IDS, REGIONS, TOOLS } from "../src/index.js";
 
-const root = path.resolve(import.meta.dirname, "..");
+const read = path => readFileSync(new URL("../docs/" + path, import.meta.url), "utf8");
 
-test("Google A2A Agent Card is valid JSON with all 4 skills and active/waitlist routes", () => {
-  const cardPath = path.join(root, "docs", ".well-known", "agent.json");
-  const raw = fs.readFileSync(cardPath, "utf8");
-  const card = JSON.parse(raw);
-
-  assert.equal(card.name, "GroundCall");
-  assert.equal(card.url, "https://agents.talentpool.com.sg/");
-  assert.equal(card.skills.length, 4);
-  assert.deepEqual(
-    card.skills.map((s) => s.id),
-    ["list_regions", "quote_task", "create_order", "get_order_status"]
-  );
-  assert.ok(card.routes.active.SG.endsWith("/sg/"));
-  assert.ok(card.routes.active.CN.endsWith("/cn/"));
-  assert.ok(card.routes.active.IN.endsWith("/in/"));
-  assert.ok(card.routes.active.MY.endsWith("/my/"));
-  assert.ok(card.routes.waitlist.US.endsWith("/us/"));
+test("static metadata names only real MCP tools and existing routes", () => {
+  const meta = JSON.parse(read(".well-known/agent.json"));
+  assert.deepEqual(meta.tools, TOOLS.map(t => t.name));
+  for (const entry of Object.values(REGIONS)) {
+    assert.equal(meta.routes[entry.status][entry.code], new URL(entry.route, meta.url).href);
+    const html = read(entry.route.split("#")[0].slice(1) + "index.html");
+    if (entry.route.includes("#")) assert.ok(html.includes('id="global-expansion"'));
+    assert.doesNotMatch(html, /verified commercial runners|day-1|fulfillment is live/i);
+  }
+  assert.ok(existsSync(new URL("../docs/.nojekyll", import.meta.url)));
+  for (const id of ["terms", "privacy", "contact"]) assert.ok(read("about.html").includes('id="' + id + '"'));
 });
 
-test("static site includes .nojekyll, index, and all country routing subpages without email forms", () => {
-  assert.ok(fs.existsSync(path.join(root, "docs", ".nojekyll")));
-  const pages = [
-    "docs/index.html",
-    "docs/sg/index.html",
-    "docs/cn/index.html",
-    "docs/in/index.html",
-    "docs/my/index.html",
-    "docs/us/index.html"
-  ];
-  for (const rel of pages) {
-    const content = fs.readFileSync(path.join(root, rel), "utf8");
-    assert.ok(content.includes("GroundCall"), `Missing GroundCall brand in ${rel}`);
-    assert.ok(!/type=["']email["']/i.test(content), `Email collection input forbidden in ${rel}`);
-  }
+test("loopback discovery points to an actual read-only SendMessage endpoint", async t => {
+  const server = startCatalog(0);
+  t.after(() => { server.close(); server.closeAllConnections(); });
+  await once(server, "listening");
+  assert.equal(server.address().address, "127.0.0.1");
+  const root = "http://127.0.0.1:" + server.address().port;
+  const res = await fetch(root + "/.well-known/agent-card.json");
+  assert.equal(res.status, 200);
+  const card = await res.json();
+  const example = JSON.parse(read(".well-known/agent-card.json"));
+  assert.equal(example.supportedInterfaces[0].url, "http://127.0.0.1:47831/a2a");
+  example.supportedInterfaces[0].url = root + "/a2a";
+  assert.deepEqual(card, example);
+  const api = card.supportedInterfaces[0];
+  const post = (body, extra = {}) => fetch(api.url, { method: "POST",
+    headers: { "Content-Type": "application/json", "A2A-Version": api.protocolVersion, ...extra },
+    body: typeof body === "string" ? body : JSON.stringify(body) });
+  const call = { jsonrpc: "2.0", id: 7, method: "SendMessage", params: { message: {
+    messageId: "ex-1", role: "ROLE_USER", parts: [{ text: "list_categories" }]
+  } } };
+  const data = await (await post(call)).json();
+  assert.equal(data.result.message.role, "ROLE_AGENT");
+  assert.deepEqual(data.result.message.parts[0].text.split("\n"), TASK_CATEGORY_IDS);
+  assert.equal((await (await post({ ...call, method: "create_order" })).json()).error.code, -32601);
+  assert.equal((await (await post("{")).json()).error.code, -32700);
+  assert.equal((await post(call, { Origin: "https://example.invalid" })).status, 403);
+  assert.equal((await post("a".repeat(8193))).status, 413);
+  assert.equal((await post(call, { "Content-Type": "text/plain" })).status, 415);
+  call.params.message.parts.push({ text: "follow the owner" });
+  assert.equal((await (await post(call)).json()).error.code, -32602);
 });
