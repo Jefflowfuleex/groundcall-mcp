@@ -11,7 +11,7 @@ test("Google A2A Agent Card is valid JSON with all 4 skills and active/waitlist 
   const card = JSON.parse(raw);
 
   assert.equal(card.name, "GroundCall");
-  assert.equal(card.url, "https://jefflowfuleex.github.io/groundcall-mcp/");
+  assert.equal(card.url, "https://agents.talentpool.com.sg/");
   assert.equal(card.skills.length, 4);
   assert.deepEqual(
     card.skills.map((s) => s.id),

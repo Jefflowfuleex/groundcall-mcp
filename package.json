@@ -1,6 +1,6 @@
 {
   "name": "groundcall-mcp",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Global physical-world ground-execution API for MCP, Google A2A, and Twilio A2H AI agents.",
   "type": "module",
   "main": "src/index.js",
@@ -34,5 +34,5 @@
     "type": "git",
     "url": "https://github.com/Jefflowfuleex/groundcall-mcp.git"
   },
-  "homepage": "https://jefflowfuleex.github.io/groundcall-mcp/"
+  "homepage": "https://agents.talentpool.com.sg/"
 }

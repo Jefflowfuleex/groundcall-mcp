@@ -3,13 +3,17 @@ import {
   BASE_URL,
   WAITLIST_URL,
   REGIONS,
-  ALLOWED_TASK_CATEGORIES,
+  SERVICE_CATEGORIES,
+  SERVICE_CATEGORY_IDS,
+  LEGACY_CATEGORY_ALIASES,
+  LEGACY_CATEGORY_IDS,
+  resolveServiceCategory,
   REGION_CODES,
   ACTIVE_REGION_CODES,
   WAITLIST_REGION_CODES,
   EXECUTION_MODES
 } from "./catalog.js";
-import { screenTaskCompliance } from "./compliance.js";
+import { screenTaskCompliance, BLOCKLIST_RULES } from "./compliance.js";
 
 export class GroundCallError extends Error {
   constructor(code, message, details = undefined) {
@@ -94,12 +98,27 @@ export class GroundCallEngine {
       active_regions: ACTIVE_REGION_CODES,
       waitlist_regions: WAITLIST_REGION_CODES,
       regions,
-      whitelisted_categories: Object.values(ALLOWED_TASK_CATEGORIES).map((c) => ({
-        id: c.id,
-        label: c.label,
-        default_mode: c.default_mode,
-        description: c.description
-      }))
+      catalog_policy: "wide_menu_strict_blocklist",
+      service_categories: SERVICE_CATEGORY_IDS.map((id) => {
+        const c = SERVICE_CATEGORIES[id];
+        return {
+          id: c.id,
+          label: c.label,
+          default_mode: c.default_mode,
+          description: c.description,
+          scenarios: c.scenarios.map((s) => ({ ...s })),
+          required_evidence: [...c.required_evidence]
+        };
+      }),
+      legacy_category_aliases: { ...LEGACY_CATEGORY_ALIASES },
+      compliance_blocklist: BLOCKLIST_RULES.map((r) => ({ id: r.id, label: r.label, reason: r.reason })),
+      flagship: {
+        id: "china_access",
+        name: "China Access for Overseas AI Agents",
+        route: "/cn/",
+        route_url: `${BASE_URL}/cn/`,
+        summary: "Compliant local execution and public commercial verification in mainland China for overseas AI agents: local-language outreach, public research on Chinese platforms, and on-site factory, sample, and document tasks."
+      }
     };
   }
 
@@ -127,7 +146,8 @@ export class GroundCallEngine {
     }
 
     const regionConfig = REGIONS[normalizedRegion];
-    const resolvedMode = mode ?? ALLOWED_TASK_CATEGORIES[task_category]?.default_mode ?? "on_site";
+    const resolvedCategory = resolveServiceCategory(task_category);
+    const resolvedMode = mode ?? resolvedCategory?.category.default_mode ?? "on_site";
 
     if (!EXECUTION_MODES.includes(resolvedMode)) {
       throw new GroundCallError(
@@ -203,10 +223,15 @@ export class GroundCallEngine {
       };
     }
 
-    const categoryMeta = ALLOWED_TASK_CATEGORIES[task_category];
-    const requiredEvidence = resolvedMode === "remote"
-      ? ["verification_checklist", "english_summary"]
-      : [...categoryMeta.required_evidence];
+    const serviceCategory = resolvedCategory.category;
+    let requiredEvidence;
+    if (serviceCategory.id === "local_platform_verification") {
+      requiredEvidence = [...serviceCategory.required_evidence];
+    } else if (resolvedMode === "remote") {
+      requiredEvidence = ["verification_checklist", "english_summary"];
+    } else {
+      requiredEvidence = ["geotagged_photos", "verification_checklist", "english_summary"];
+    }
 
     return {
       quotable: true,
@@ -219,6 +244,8 @@ export class GroundCallEngine {
       city_coverage: isCoreHub ? "core_hub" : "extended_region",
       mode: resolvedMode,
       task_category,
+      service_category: serviceCategory.id,
+      legacy_alias: resolvedCategory.legacy_alias,
       compliance,
       pricing: {
         currency: regionConfig.currency,
@@ -308,6 +335,8 @@ export class GroundCallEngine {
         city_coverage: quote.city_coverage,
         mode: quote.mode,
         task_category: quote.task_category,
+        service_category: quote.service_category,
+        legacy_alias: quote.legacy_alias,
         task_description: task_description.trim(),
         target_location: typeof target_location === "string" ? target_location.trim() : ""
       },

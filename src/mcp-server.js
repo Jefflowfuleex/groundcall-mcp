@@ -9,14 +9,14 @@ export const PROTOCOL_VERSION = "2024-11-05";
 
 export const SERVER_INFO = Object.freeze({
   name: "groundcall-mcp",
-  version: "0.2.0"
+  version: "0.3.0"
 });
 
 export const TOOLS = Object.freeze([
   {
     name: "list_regions",
     description:
-      "List GroundCall global physical-world ground execution coverage for MCP, Google A2A, and Twilio A2H agents. Returns active Day-1 regions (SG, CN, MY, SEA, IN) with country routes, cities, on-site and remote USD hourly rates, minimums, SLAs, and whitelisted task categories, plus global expansion waitlist regions (US, UK, EU, JP).",
+      "List GroundCall global physical-world ground execution coverage for MCP, Google A2A, and Twilio A2H agents. Returns active Day-1 regions (SG, CN, MY, SEA, IN; flagship: China Access for Overseas AI Agents) with country routes, cities, on-site and remote USD hourly rates, minimums and SLAs, the wide service menu (on_site_execution, local_outreach, local_platform_verification, custom_local_task) with 20+ scenarios, the strict compliance blocklist, and global expansion waitlist regions (US, UK, EU, JP).",
     inputSchema: {
       type: "object",
       properties: {
@@ -42,7 +42,7 @@ export const TOOLS = Object.freeze([
   {
     name: "quote_task",
     description:
-      "Compliance-screen and price a real-world physical-world or remote ground execution task for an AI agent (MCP / A2A / A2H). Enforces the strict 5-category commercial whitelist and blocklist, returns a deterministic itemized USD quote and evidence checklist for active regions, or honest waitlist status for expanding regions (US, UK, EU, JP).",
+      "Compliance-screen and price a real-world physical-world or remote ground execution task for an AI agent (MCP / A2A / A2H). Screens the task against the strict compliance blocklist (any compliant physical or local-access task in the wide menu, including custom_local_task, is quotable), returns a deterministic itemized USD quote and evidence checklist for active regions, or honest waitlist status for expanding regions (US, UK, EU, JP).",
     inputSchema: {
       type: "object",
       required: ["region", "task_category", "task_description"],
@@ -64,7 +64,7 @@ export const TOOLS = Object.freeze([
         task_category: {
           type: "string",
           enum: TASK_CATEGORY_IDS,
-          description: "Whitelisted commercial B2B task category."
+          description: "Service category from the wide menu: on_site_execution, local_outreach, local_platform_verification, or custom_local_task (any other compliant local task). Legacy v0.2 IDs are accepted as aliases."
         },
         task_description: {
           type: "string",
@@ -110,7 +110,7 @@ export const TOOLS = Object.freeze([
         task_category: {
           type: "string",
           enum: TASK_CATEGORY_IDS,
-          description: "Whitelisted commercial B2B task category."
+          description: "Service category from the wide menu: on_site_execution, local_outreach, local_platform_verification, or custom_local_task (any other compliant local task). Legacy v0.2 IDs are accepted as aliases."
         },
         task_description: {
           type: "string",
