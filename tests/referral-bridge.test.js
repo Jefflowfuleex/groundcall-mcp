@@ -180,24 +180,29 @@ test("MCP initialize advertises referral_program in server info", async () => {
   assert.equal(init.result.referral_program.env_var, "GROUNDCALL_REFERRAL_CODE");
 });
 
-test("referral attribution window is 90 days from referred customer sign-up and not perpetual", async () => {
+test("referral uses a 90-day sign-up attribution window with lifetime rev-share after sign-up", async () => {
+  const phrase = "90-day sign-up attribution window; lifetime 5% rev-share once the referred customer signs up";
   const engine = new GroundCallEngine({ now: fixedClock });
   const rp = engine.listRegions().referral_program;
-  assert.equal(rp.attribution_window_days, 90);
-  assert.equal(rp.window_basis, "referred_customer_signup");
-  assert.equal(rp.perpetual, false);
-  assert.match(rp.terms, /90 days from referred customer sign-up/);
+  assert.equal(rp.signup_attribution_window_days, 90);
+  assert.equal(rp.payout_duration, "lifetime_after_signup");
+  assert.equal(rp.attribution_window_days, undefined);
+  assert.equal(rp.perpetual, undefined);
+  assert.ok(rp.terms.includes(phrase));
 
   const handle = createMcpHandler(new GroundCallEngine({ now: fixedClock }));
   const init = await handle({ jsonrpc: "2.0", id: 1, method: "initialize", params: {} });
-  assert.equal(init.result.referral_program.attribution_window_days, 90);
-  assert.equal(init.result.referral_program.window_basis, "referred_customer_signup");
+  assert.equal(init.result.referral_program.signup_attribution_window_days, 90);
+  assert.equal(init.result.referral_program.payout_duration, "lifetime_after_signup");
 
   const meta = JSON.parse(read("docs/.well-known/agent.json")).agent_referral_program;
-  assert.equal(meta.attribution_window_days, 90);
-  assert.equal(meta.window_basis, "referred_customer_signup");
+  assert.equal(meta.signup_attribution_window_days, 90);
+  assert.equal(meta.payout_duration, "lifetime_after_signup");
+  assert.ok(meta.terms.includes(phrase));
 
-  for (const f of ["docs/index.html", "docs/llms.txt", "README.md"]) {
-    assert.ok(read(f).includes("90-day window from customer sign-up (expires after 90 days, not perpetual)"), f + " missing 90-day window wording");
+  for (const f of ["docs/index.html", "docs/llms.txt", "docs/.well-known/agent.json", "README.md"]) {
+    const text = read(f);
+    assert.ok(text.includes(phrase), f + " missing sign-up window / lifetime wording");
+    assert.doesNotMatch(text, /expires after 90 days|not perpetual|"perpetual": false/i, f + " still says the rev-share expires");
   }
 });
