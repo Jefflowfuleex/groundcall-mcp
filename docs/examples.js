@@ -34,6 +34,23 @@ const descriptions = {
     "Check a local business directory or map listing for address, phone, and operating status.",
     "Compile publicly posted prices from local platform listings for a product category."
   ],
+  medical_escort: [
+    "Accompany a visiting client to a hospital appointment in Guangzhou, help with registration logistics, and interpret between Mandarin and English.",
+    "陪同客户到广州医院就诊，协助挂号流程并提供普通话翻译。",
+    "Pick up an authorized over-the-counter item from a pharmacy for a visiting client."
+  ],
+  travel_companion: [
+    "Meet and greet a visiting business traveller at Changi Airport and coordinate the hotel transfer.",
+    "Check a restaurant reservation and confirm the venue booking for a visiting business delegation in Bangkok.",
+    "Guide a visiting business delegation between scheduled meetings and confirm each venue address in Shanghai.",
+    "在樟宜机场迎接来访的商务旅客，并协助安排酒店接送。"
+  ],
+  remote_va: [
+    "Follow up with the Shenzhen supplier by email on the pending written quote and update the order schedule.",
+    "远程协助整理供应商报价表并跟进订单进度。",
+    "Update the public product listing details in the supplier back office using the approved product sheet.",
+    "Prepare a bilingual product specification sheet from the supplier public catalog."
+  ],
   custom_local_task: [
     "Visit a Guangzhou wholesale market stall and collect the supplier printed price list.",
     "Collect a printed catalog from a trade association office in Mumbai.",
@@ -88,7 +105,18 @@ const cities = {
   SG: ["Singapore"],
   CN: ["Shenzhen", "Shanghai", "Beijing", "Guangzhou", "Yiwu", "Hangzhou", "Suzhou"],
   MY: ["Kuala Lumpur", "Penang", "Johor Bahru"],
-  SEA: ["Kuala Lumpur", "Bangkok", "Jakarta", "Ho Chi Minh City", "Hanoi", "Manila"],
+  SEA: ["Kuala Lumpur", "Bangkok", "Ho Chi Minh City", "Hanoi", "Jakarta", "Manila", "Phnom Penh", "Vientiane", "Yangon", "Dili", "Bandar Seri Begawan"],
+  TH: ["Bangkok", "Chiang Mai"],
+  VN: ["Ho Chi Minh City", "Hanoi", "Da Nang"],
+  ID: ["Jakarta", "Surabaya", "Bali"],
+  PH: ["Manila", "Cebu"],
+  KH: ["Phnom Penh", "Siem Reap"],
+  LA: ["Vientiane"],
+  MM: ["Yangon", "Mandalay"],
+  TL: ["Dili"],
+  BN: ["Bandar Seri Begawan"],
+  JP: ["Tokyo", "Osaka", "Nagoya", "Kyoto", "Fukuoka"],
+  KR: ["Seoul", "Busan", "Incheon"],
   IN: ["Bengaluru", "Mumbai", "Delhi NCR", "Hyderabad", "Chennai", "Pune"]
 };
 

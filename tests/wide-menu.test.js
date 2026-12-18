@@ -12,20 +12,23 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const SITE = "https://agents.talentpool.com.sg";
 const engine = () => new GroundCallEngine({ now: () => new Date("2026-12-18T06:00:00.000Z") });
 
-test("wide menu exposes 4 service categories covering 20+ scenarios and the blocklist", () => {
+test("wide menu exposes 7 service categories covering 20+ scenarios and the blocklist", () => {
   const r = engine().listRegions();
   assert.equal(r.catalog_policy, "wide_menu_strict_blocklist");
   assert.deepEqual(r.service_categories.map((c) => c.id), [
     "on_site_execution",
     "local_outreach",
     "local_platform_verification",
+    "medical_escort",
+    "travel_companion",
+    "remote_va",
     "custom_local_task"
   ]);
   const scenarios = Object.values(SERVICE_CATEGORIES).reduce((n, c) => n + c.scenarios.length, 0);
   assert.ok(scenarios >= 20, `expected 20+ scenarios, got ${scenarios}`);
   assert.equal(r.compliance_blocklist.length, BLOCKLIST_RULES.length);
   assert.equal(r.flagship.route_url, `${SITE}/cn/`);
-  assert.equal(SERVICE_CATEGORY_IDS.length, 4);
+  assert.equal(SERVICE_CATEGORY_IDS.length, 7);
 });
 
 test("each wide category is quotable at approved regional rates", () => {
@@ -116,7 +119,7 @@ test("MCP tools/call quotes custom_local_task and rejects blocklisted custom req
   assert.equal(ok.result.structuredContent.pricing.subtotal_usd, 30);
 
   const list = await handle({ jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "list_regions", arguments: {} } });
-  assert.equal(list.result.structuredContent.service_categories.length, 4);
+  assert.equal(list.result.structuredContent.service_categories.length, 7);
 });
 
 test("docs/CNAME binds the custom domain agents.talentpool.com.sg", () => {

@@ -7,6 +7,9 @@ const PURPOSES = Object.freeze({
   local_outreach: null,
   local_platform_verification: null,
   custom_local_task: null,
+  medical_escort: null,
+  travel_companion: null,
+  remote_va: null,
   storefront_photo_check: /\b(storefronts?|shopfronts?|shop|store|signage|signboard|opening hours|retail|showroom|business hours)\b|店面|店铺|门店|门头|招牌|营业时间|商铺/,
   supplier_factory_verification: /\b(suppliers?|vendors?|factor(?:y|ies)|warehouse|manufacturer|industrial park)\b|供应商|工厂|厂区|仓库|生产商/,
   local_phone_registry_check: /\b(registr(?:y|ies|ation)|phone|telephone|business number|business line|license|licence|call|company number)\b|工商|注册|登记|执照|电话|企业号码/,
@@ -81,9 +84,10 @@ export const BLOCKLIST_RULES = Object.freeze([
   },
   {
     id: "MEDICAL_OR_LEGAL_ADVICE",
-    label: "Medical or legal advice",
-    reason: "Medical or legal advice, representation and fraudulent certification are prohibited.",
+    label: "Clinical, medical or legal advice or medical sign-off",
+    reason: "Clinical or medical advice, diagnosis, medical sign-off, legal advice, representation and fraudulent certification are prohibited. Non-clinical hospital escort, accompaniment and interpretation are allowed.",
     patterns: [
+      /\b(?:clinical|medical|doctor|physician|hospital) sign[- ]?offs?\b|\bsign[- ]?off\b.{0,40}\b(?:medical|clinical|diagnos\w*|treatment|hospital|discharge)\b|医疗签字|医学签字|临床签|医疗签名|\bclinical (?:decision|assessment|judgement|judgment)s?\b|临床建议|临床意见|临床判断|临床诊断/,
       /\b(clauses to reject|win (?:a|the) dispute|diagnos\w*|prescrib\w*|dosage|medical consultation|medical recommendations|legal recommendations|legal help|medical help|treatment plan|(?:clinical|medical|legal|lawyer|health) (?:advice|guidance|counsel|opinion|representation|recommendation|consultation)|act as counsel|eviction|lawsuit|in court|litigation|sue|forge\w* signature|fraudulent notari\w*|fake notary|falsify\w* (?:document|certificate))\b/,
       /\b(?:advise|recommend|suggest|interpret|draft|choose|review)\b.{0,80}\b(?:medicine|medication|treatment|dose|contract|laws?|statute|legal|court|lawsuit|pills?)\b/,
       /医疗建议|医学意见|医疗咨询|医学建议|诊断|开药|开处方|治疗方案|看诊|药物建议|给药|请教法律|法律咨询服务|治疗建议|医疗指导|法律分析|法律服务|处方|用药|看病|病情|医疗意见|医学咨询|提供法律|起诉|律师咨询|法律援助|法律顾问|诉状|剂量|法律意见|法律建议|法律咨询|诉讼|打官司|出庭|律师建议|伪造|醫療建議|法律諮詢|診斷/,
@@ -203,7 +207,7 @@ export function screenTaskCompliance(input) {
   if (PURPOSES[input.task_category] && !PURPOSES[input.task_category].test(description)) {
     return deny("UNCLEAR_COMMERCIAL_PURPOSE", "Specify a commercial target matching the chosen category in task_description.");
   }
-  if (input.region !== undefined && !["SG", "CN", "MY", "SEA", "IN", "US", "UK", "EU", "JP"].includes(input.region)) {
+  if (input.region !== undefined && !["SG", "CN", "MY", "SEA", "TH", "VN", "ID", "PH", "KH", "LA", "MM", "TL", "BN", "IN", "JP", "KR", "US", "UK", "EU"].includes(input.region)) {
     return deny("INVALID_REGION", "Use a listed region.");
   }
   if (input.mode !== undefined && !["on_site", "remote"].includes(input.mode)) {

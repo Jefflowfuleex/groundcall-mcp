@@ -5,7 +5,7 @@ import { GroundCallEngine, createMcpHandler, screenTaskCompliance } from "../src
 test("every published example is usable, but additions never inherit permission", () => {
   const engine = new GroundCallEngine();
   const entries = engine.listRegions().whitelisted_categories;
-  assert.equal(entries.length, 9);
+  assert.equal(entries.length, 12);
   for (const { id: task_category, example_descriptions } of entries) {
     assert.ok(example_descriptions.length > 0);
     for (const task_description of example_descriptions) {

@@ -19,9 +19,53 @@ import { screenTaskCompliance } from "./policy.js";
       name: "Southeast Asia",
       cities: exampleCities("SEA")
     },
+    TH: {
+      name: "Thailand",
+      cities: exampleCities("TH")
+    },
+    VN: {
+      name: "Vietnam",
+      cities: exampleCities("VN")
+    },
+    ID: {
+      name: "Indonesia",
+      cities: exampleCities("ID")
+    },
+    PH: {
+      name: "Philippines",
+      cities: exampleCities("PH")
+    },
+    KH: {
+      name: "Cambodia",
+      cities: exampleCities("KH")
+    },
+    LA: {
+      name: "Laos",
+      cities: exampleCities("LA")
+    },
+    MM: {
+      name: "Myanmar",
+      cities: exampleCities("MM")
+    },
+    TL: {
+      name: "Timor-Leste",
+      cities: exampleCities("TL")
+    },
+    BN: {
+      name: "Brunei",
+      cities: exampleCities("BN")
+    },
     IN: {
       name: "India",
       cities: exampleCities("IN")
+    },
+    JP: {
+      name: "Japan",
+      cities: exampleCities("JP")
+    },
+    KR: {
+      name: "South Korea",
+      cities: exampleCities("KR")
     }
   };
 
@@ -361,3 +405,31 @@ document.addEventListener("DOMContentLoaded", () => {
   initProtocolTerminal();
   initViewToggle();
 });
+
+/* ---------- Top 10 market tabs ---------- */
+function initMarketTabs() {
+  const tabs = Array.from(document.querySelectorAll('.market-tab[role="tab"]'));
+  if (!tabs.length) return;
+  const select = (tab, focus) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute("aria-controls"));
+      if (panel) panel.hidden = !on;
+    });
+    if (focus) tab.focus();
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => select(tab, false));
+    tab.addEventListener("keydown", (e) => {
+      const keys = { ArrowRight: 1, ArrowLeft: -1 };
+      if (e.key in keys) {
+        e.preventDefault();
+        select(tabs[(i + keys[e.key] + tabs.length) % tabs.length], true);
+      } else if (e.key === "Home") { e.preventDefault(); select(tabs[0], true); }
+      else if (e.key === "End") { e.preventDefault(); select(tabs[tabs.length - 1], true); }
+    });
+  });
+}
+document.addEventListener("DOMContentLoaded", initMarketTabs);

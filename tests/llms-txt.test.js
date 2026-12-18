@@ -22,12 +22,12 @@ test("docs/llms.txt is a machine-readable guide with endpoints, tools, sandbox b
   ]) {
     assert.ok(txt.includes(needle), `llms.txt missing: ${needle}`);
   }
-  assert.doesNotMatch(txt, /US\$|\bUSD\b|\bSLA\b|Day-1|verified commercial runners|live fulfillment/i);
+  assert.doesNotMatch(txt, /\bSLA\b|Day-1|verified commercial runners|live fulfillment/i);
   for (const c of ["on_site_execution", "local_outreach", "local_platform_verification", "custom_local_task"]) {
     assert.ok(txt.includes(c), `llms.txt missing category ${c}`);
   }
   const scenarioLines = txt.split("\n").filter((l) => /^- [a-z0-9_]+: /.test(l));
-  assert.equal(scenarioLines.length, 21, "llms.txt must list exactly 21 scenarios");
+  assert.equal(scenarioLines.length, 38, "llms.txt must list exactly 38 scenarios");
   assert.ok(/Active: SG/.test(txt) && /Waitlist: US/.test(txt), "llms.txt must state active vs waitlist regions");
   for (const rule of ["KYC_IDENTITY_BYPASS", "ACCOUNT_RENTAL_OR_LENDING", "UNAUTHORIZED_ACCOUNT_LOGIN", "PRIVATE_DATA_SCRAPING", "CASH_OR_CRYPTO_HANDOFF"]) {
     assert.ok(txt.includes(rule), `llms.txt missing blocklist rule ${rule}`);
