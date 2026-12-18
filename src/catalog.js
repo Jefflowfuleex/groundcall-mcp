@@ -12,12 +12,16 @@ export const REFERRAL_PROGRAM = Object.freeze({
   requires_payment_and_delivery: true,
   self_referral_allowed: false,
   settlement: "monthly_after_delivery",
+  attribution_window_days: 90,
+  window_basis: "referred_customer_signup",
+  attribution_window: "90 days from referred customer sign-up",
+  perpetual: false,
   env_var: "GROUNDCALL_REFERRAL_CODE",
   order_field: "referral_code",
   code_pattern: "^[a-z0-9][a-z0-9_-]{1,39}$",
   registration_url: "https://github.com/Jefflowfuleex/groundcall-mcp/discussions",
   email_collection: false,
-  terms: "5% of completed paid order GMV. Applies only to new-customer orders that are paid and delivered. Self-referral is excluded. Settled monthly after verified delivery. Register a code on GitHub Discussions; no email address is collected.",
+  terms: "5% of completed paid order GMV. Applies only to new-customer orders that are paid and delivered. Self-referral is excluded. Attribution lasts 90 days from referred customer sign-up: 90-day window from customer sign-up (expires after 90 days, not perpetual). Settled monthly after verified delivery. Register a code on GitHub Discussions; no email address is collected.",
   sandbox_note: "Sandbox preview only: referral_code is recorded on the in-memory preview for attribution. No payment, payout or settlement runs."
 });
 
