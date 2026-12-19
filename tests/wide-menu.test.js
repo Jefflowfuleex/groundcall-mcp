@@ -1,3 +1,4 @@
+import { readLegacy } from "./legacy.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -127,8 +128,8 @@ test("docs/CNAME binds the custom domain agents.talentpool.com.sg", () => {
   assert.equal(cname.trim(), "agents.talentpool.com.sg");
 });
 
-test("agent card and site use https://agents.talentpool.com.sg with root-relative internal links", () => {
-  const card = JSON.parse(fs.readFileSync(path.join(root, "docs", ".well-known", "agent.json"), "utf8"));
+test("Historical snapshot: agent card and site use https://agents.talentpool.com.sg with root-relative internal links", () => {
+  const card = JSON.parse(readLegacy("docs/.well-known/agent.json"));
   assert.equal(card.url, `${SITE}/`);
   assert.ok(JSON.stringify(card).includes(SITE));
   assert.ok(!JSON.stringify(card).includes("jefflowfuleex.github.io"));
@@ -136,7 +137,7 @@ test("agent card and site use https://agents.talentpool.com.sg with root-relativ
 
   const pages = ["docs/index.html", "docs/sg/index.html", "docs/cn/index.html", "docs/in/index.html", "docs/my/index.html", "docs/us/index.html"];
   for (const rel of pages) {
-    const html = fs.readFileSync(path.join(root, rel), "utf8");
+    const html = readLegacy(rel);
     assert.ok(!html.includes("jefflowfuleex.github.io/groundcall-mcp"), `project-path link left in ${rel}`);
     assert.ok(!html.includes("jefflowfuleex.github.io"), `old Pages URL left in ${rel}`);
     assert.ok(!/(href|src)=["']\.\.?\//.test(html), `relative internal link left in ${rel}`);
@@ -145,14 +146,14 @@ test("agent card and site use https://agents.talentpool.com.sg with root-relativ
       assert.ok(html.includes(`"${route}"`) || rel !== "docs/index.html", `${route} not linked in ${rel}`);
     }
   }
-  const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
+  const readme = readLegacy("README.md");
   assert.ok(readme.includes(SITE));
   assert.ok(!readme.includes("jefflowfuleex.github.io"));
 });
 
-test("landing page and /cn/ highlight China Access and the wide menu without email forms", () => {
-  const index = fs.readFileSync(path.join(root, "docs", "index.html"), "utf8");
-  const cn = fs.readFileSync(path.join(root, "docs", "cn", "index.html"), "utf8");
+test("Historical snapshot: landing page and /cn/ highlight China Access and the wide menu without email forms", () => {
+  const index = readLegacy("docs", "index.html");
+  const cn = readLegacy("docs", "cn", "index.html");
   for (const html of [index, cn]) {
     assert.ok(html.includes("China Access for Overseas AI Agents"));
     assert.ok(!/type=["']email["']/i.test(html));

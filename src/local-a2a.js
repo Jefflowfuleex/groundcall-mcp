@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { TASK_CATEGORY_IDS } from "./catalog.js";
 
-const card = JSON.parse(readFileSync(new URL("../docs/.well-known/agent-card.json", import.meta.url), "utf8"));
+const card = JSON.parse(readFileSync(new URL("./local-agent-card.json", import.meta.url), "utf8"));
 const limit = 8192;
 
 function dispatch(call) {

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { GroundCallEngine, createMcpHandler, ACTIVE_REGION_CODES, REGIONS } from "../src/index.js";
-import { exampleCities } from "../docs/examples.js";
+import { exampleCities } from "../src/examples.js";
 
 test("personal tracking paraphrases in description and extra fields cannot create previews", async () => {
   const engine = new GroundCallEngine();

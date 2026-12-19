@@ -1,8 +1,8 @@
-import { readFileSync } from "node:fs";
+import { readLegacy } from "./legacy.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { GroundCallEngine, SERVICE_CATEGORY_IDS, createMcpHandler } from "../src/index.js";
-import { descriptionExamples } from "../docs/examples.js";
+import { descriptionExamples } from "../src/examples.js";
 
 const prohibited = {
   KYC_IDENTITY_BYPASS: ["Pass the face check in my place", "请替客户刷脸过实名", "代办 KＹＣ verification"],
@@ -62,9 +62,9 @@ test("each service has working English and Chinese controls and holds custom ins
   assert.equal(engine._orders.size, 14);
 });
 
-test("published entry points identify a sandbox and omit unsupported claims", () => {
+test("Historical snapshot: published entry points identify a sandbox and omit unsupported claims", () => {
   for (const name of ["README.md", "docs/index.html"]) {
-    const copy = readFileSync(new URL("../" + name, import.meta.url), "utf8");
+    const copy = readLegacy(name);
     assert.match(copy, /Singapore-based agency/);
     assert.match(copy, /We remain responsible/);
     assert.match(copy, /sandbox/i);

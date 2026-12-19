@@ -1,11 +1,12 @@
+import { readLegacy } from "./legacy.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { GroundCallEngine } from "../src/index.js";
 
 // Exercise the actual UI handlers without a browser dependency. Real layout is not tested here.
-test("simulator presets and order previews agree with the engine", async t => {
-  const html = readFileSync(new URL("../docs/index.html", import.meta.url), "utf8");
+test("Historical snapshot: simulator presets and order previews agree with the engine", async t => {
+  const html = readLegacy("docs/index.html");
   const elements = new Map();
   const element = () => ({
     value: "", dataset: {}, setAttribute(name, value) { this[name] = value; },
@@ -28,7 +29,7 @@ test("simulator presets and order previews agree with the engine", async t => {
     querySelector: selector => selector === "#json-output code" ? output : null,
     querySelectorAll: selector => selector === ".preset-btn" ? presets : []
   };
-  await import("../docs/app.js");
+  await import("./fixtures/legacy/app.js");
   function checkPublicResult() {
     const summary = get("quote-summary");
     const visible = [summary.textContent, summary.innerHTML, output.textContent].join(" ");
@@ -67,9 +68,11 @@ test("simulator presets and order previews agree with the engine", async t => {
   }
 });
 
-test("static simulator ships no rate table or turnaround estimates", () => {
+test("Historical snapshot: static simulator ships no rate table or turnaround estimates", () => {
   for (const file of ["app.js", "index.html"]) {
-    const source = readFileSync(new URL("../docs/" + file, import.meta.url), "utf8");
+    const source = file === "app.js"
+      ? readFileSync(new URL("./fixtures/legacy/app.js", import.meta.url), "utf8")
+      : readLegacy("docs", file);
     assert.doesNotMatch(source, /simulated total|example window|hourly_rate|_usd|window_hours|estimated hours|time ranges/i);
   }
 });

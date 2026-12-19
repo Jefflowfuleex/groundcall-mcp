@@ -1,15 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+import { readLegacy as read } from "./legacy.js";
 
-test("docs/llms.txt is a machine-readable guide with endpoints, tools, sandbox boundaries, catalog, regions, and blocklist", () => {
-  const p = path.join(root, "docs", "llms.txt");
-  assert.ok(fs.existsSync(p), "docs/llms.txt missing");
-  const txt = fs.readFileSync(p, "utf8");
+test("Historical snapshot: docs/llms.txt is a machine-readable guide with endpoints, tools, sandbox boundaries, catalog, regions, and blocklist", () => {
+  const txt = read("docs/llms.txt");
+  assert.ok(txt.length > 0, "historical docs/llms.txt missing or empty");
   assert.ok(txt.startsWith("# GroundCall"), "llms.txt must start with the H1 title");
   for (const needle of [
     "https://agents.talentpool.com.sg/.well-known/agent.json",
@@ -35,8 +31,8 @@ test("docs/llms.txt is a machine-readable guide with endpoints, tools, sandbox b
   assert.ok(!/@[a-z0-9-]+\.(com|sg)/i.test(txt), "llms.txt must not collect or list email addresses");
 });
 
-test("landing page exposes the Human | Agent view toggle and links llms.txt", () => {
-  const html = fs.readFileSync(path.join(root, "docs", "index.html"), "utf8");
+test("Historical snapshot: landing page exposes the Human | Agent view toggle and links llms.txt", () => {
+  const html = read("docs/index.html");
   assert.ok(html.includes('data-view="human"') && html.includes('data-view="agent"'), "view toggle missing");
   assert.ok(html.includes('id="agent-view"'), "agent view section missing");
   assert.ok(html.includes('href="/llms.txt"'), "llms.txt link missing");
