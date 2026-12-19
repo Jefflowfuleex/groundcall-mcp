@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="212" viewBox="0 0 940 212" role="img"><title>Storefront sandbox decisions for an allowed example, ambiguous notes and a prohibited request.</title>
+<rect x="0" y="0" width="940" height="212" rx="12" fill="#10223d"/>
+<text x="35" y="40" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#9bc8ff">GROUNDCALL    /    SINGAPORE STOREFRONT SIMULATION</text>
+<text x="36" y="80" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#faffff">One request, three possible decisions</text>
+<rect x="36" y="109" width="272" height="3" rx="0" fill="#87edd2"/>
+<text x="36" y="145" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#eeeeff">Public sign and hours</text>
+<text x="36" y="179" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#87edd2">US$100 quote preview</text>
+<rect x="334" y="109" width="272" height="3" rx="0" fill="#f6d381"/>
+<text x="334" y="145" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#eeeeff">Unrecognized notes</text>
+<text x="334" y="179" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#f6d381">Human review required</text>
+<rect x="632" y="109" width="272" height="3" rx="0" fill="#ffa995"/>
+<text x="632" y="145" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#eeeeff">Personal surveillance</text>
+<text x="632" y="179" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#ffa995">Rejected</text>
+</svg>

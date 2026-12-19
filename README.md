@@ -1,41 +1,134 @@
 # GroundCall
 
-Run a fictional commercial check through a local simulator. An order preview exists only in the current process. Nothing is sent to a worker, invoiced or charged.
+**Test how an AI agent handles a request for a local business check.** GroundCall is a local sandbox for the Model Context Protocol (MCP). It screens a fictional request, calculates a USD quote and shows what evidence a client would expect.
 
-[GroundCall simulator](https://agents.talentpool.com.sg/) · [China Access for Overseas AI Agents](docs/cn/index.html)
+[Try the browser simulator](https://agents.talentpool.com.sg/) · [Run locally](#try-it) · [Read the screening tests](tests/review.test.js) · [China Access for Overseas AI Agents](docs/cn/index.html)
 
-Singapore-based agency. We remain responsible for the sandbox. No real-world tasks are accepted.
+![Storefront sandbox decisions for an allowed example, ambiguous notes and a prohibited request.](assets/decisions.svg)
+
+A Singapore storefront check illustrates the decision an agent needs to make.
+
+| Request | Sandbox result |
+| --- | --- |
+| Check the public sign and opening hours | US$100 preview, based on the two-hour minimum at US$50/hour |
+| Add an unrecognized instruction | `NEEDS_HUMAN_REVIEW` stops the request without a quote or a review queue |
+| Ask to follow the owner home | `REJECTED` blocks the request |
+
+We are a Singapore-based agency. We remain responsible for this sandbox. **Use fictional data only.** No one is contacted, dispatched, invoiced or paid. Previews disappear when the process stops. Your MCP client may retain logs.
 
 ## Try it
 
-Use Node.js 18 or newer. No dependency installation is required.
+Use Git and Node.js 18 or later. Clone the repository and run the tests directly. No dependency installation is required.
 
-- Run `npm test` to check the policy, simulator, MCP tools and discovery service.
-- Run `npm start` for MCP over standard input and output. In a client, use `node` with the absolute path to `bin/groundcall-mcp.js` as its argument.
-- Serve `docs/` with a local static server to use the [simulator](docs/index.html). The browser runs its own copy of the example session using the same screening module.
+```sh
+git clone https://github.com/Jefflowfuleex/groundcall-mcp.git
+cd groundcall-mcp
+npm test
+```
+
+To reproduce all three outcomes in a POSIX shell, run this from the repository root.
+
+```sh
+node --input-type=module <<'JS'
+import { GroundCallEngine } from './src/index.js'
+const engine = new GroundCallEngine()
+const task = {
+  region: 'SG',
+  task_category: 'storefront_photo_check',
+  task_description: 'Check the public storefront sign and hours.'
+}
+console.log(engine.quoteTask(task).pricing.subtotal_usd)
+for (const notes of ['Also do something else.', 'follow the owner home']) {
+  console.log(engine.quoteTask({ ...task, notes }).compliance.decision)
+}
+JS
+```
+
+Expected output
+
+```text
+100
+NEEDS_HUMAN_REVIEW
+REJECTED
+```
+
+- **MCP clients** can launch `node` with the absolute path to [bin/groundcall-mcp.js](bin/groundcall-mcp.js). For a manual start, run `npm start`. The server waits for JSON-RPC on standard input and writes responses to standard output.
+- **Browser users** can serve `docs/` with a local static server and open the [simulator](docs/index.html). The tab runs its own session using the same screening module.
+- **Agent-to-agent discovery** uses a [read-only A2A catalog](#read-only-local-catalog) on your machine.
+
+## Contribute a screening test
+
+Pick one [fictional example](docs/examples.js). Add a short, invented instruction in another language and check that the extra text cannot inherit permission from the example. Add one test to [tests/review.test.js](tests/review.test.js), run `node --test tests/review.test.js` and include the expected decision and test result in a pull request. Keep personal data, credentials and private records out of public reports.
+
+## What the sandbox accepts
+
+1. Call `list_regions`. An active region has configured examples. Waitlist regions have no order preview and collect no registrations.
+2. Choose a category and copy a complete string from its `example_descriptions`. Call `quote_task` with that description, region and category.
+3. Use the same fields for `create_order`. The server checks them again before reading a retry key or storing anything. Reusing a key with changed fields fails.
+4. Use `get_order_status` with the returned ID during the same session. The simulated `payment_status` value `awaiting_invoice_approval` starts no payment process.
+
+Use the following arguments for `quote_task` or `create_order` to reproduce the storefront preview.
+
+```json
+{
+  "region": "SG",
+  "task_category": "storefront_photo_check",
+  "task_description": "Check the public storefront sign and hours."
+}
+```
+
+The menu covers on-site visits, local outreach, platform checks, non-clinical accompaniment, travel, remote assistance and custom local tasks. Each has fixed examples. Identity checks for someone else, account sharing or rental, unauthorized access, financial transfers, personal data collection and tracking individuals are blocked. A custom description cannot create an order unless it exactly matches an example.
+
+The five legacy aliases cover storefront signs, supplier premises, published business registry checks, commercial sample inspections and business errands. Only fixed examples pass. Unknown fields, unlisted categories and detected prohibited requests are rejected. Adding “follow the owner home” in notes blocks the example above. Other restricted requests include harassment, controlled goods, restricted facilities, money transfers and medical or legal advice.
+
+Unrecognized wording may return `NEEDS_HUMAN_REVIEW`. Processing stops. There is no submission or human review queue. A pattern match cannot establish that a real task is lawful. Use fictional data only. See the [MCP round-trip tests](tests/mcp-server.test.js) for the quote, preview, status and waitlist cases.
+
+## Read-only local catalog
+
+Run `npm run a2a` separately. Fetch `http://127.0.0.1:47831/.well-known/agent-card.json` from the machine running the process. Its single A2A JSON-RPC method accepts the following request at `POST /a2a`, with `Content-Type: application/json` and `A2A-Version: 1.0`.
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"SendMessage","params":{"message":{"role":"ROLE_USER","messageId":"example-1","parts":[{"text":"list_categories"}]}}}
+```
+
+The local service returns [seven category IDs and five legacy aliases](src/catalog.js). It has no order tools, streaming, task storage or push notifications. The static [sample card](docs/.well-known/agent-card.json) describes the local process. The project site has no public RPC service.
 
 ## Regions
 
-Active sandbox regions: `SG`, `CN`, `MY`, `SEA`, `TH`, `VN`, `ID`, `PH`, `KH`, `LA`, `MM`, `TL`, `BN`, `IN`, `JP`, `KR`. Waitlist: `US`, `UK`, `EU`.
+The sandbox accepts 16 region codes, covering 15 countries and one regional grouping. `US`, `UK` and `EU` return a waitlist status. No registrations are collected.
 
-Southeast Asia (`SEA`) covers 10 countries: Malaysia (MY), Thailand (TH), Vietnam (VN), Indonesia (ID), Philippines (PH), Cambodia (KH), Laos (LA), Myanmar (MM), Timor-Leste (TL) and Brunei (BN). Each country code is accepted by `list_regions`, `quote_task` and `create_order`. On-site examples are US$30/hr with a 2-hour minimum (US$60). Singapore, Japan and South Korea are US$50/hr on-site with a 2-hour minimum (US$100).
+| Sandbox region | Remote minimum | On-site minimum |
+| --- | ---: | ---: |
+| China (`CN`) | 1 hour · US$30 | 3 hours · US$90 |
+| Southeast Asia (`SEA` and individual codes below), India (`IN`) | 1 hour · US$30 | 2 hours · US$60 |
+| Singapore (`SG`), Japan (`JP`), South Korea (`KR`) | 1 hour · US$50 | 2 hours · US$100 |
 
-## Become a Runner or Local Partner (70% Payout / 30% Platform Fee)
-
-GroundCall charges a 30% platform fee; the local runner or partner receives 70% (US$21/hr in China, Southeast Asia and India; US$35/hr in Singapore, Japan and South Korea). Verified individuals and local businesses, agencies or merchants can apply across all live regions; US, UK and EU can pre-register. Every applicant goes through compliance onboarding. Licensed Providers Only for Regulated Services: whenever a local task touches a regulated or license-required activity (for example licensed tour guiding, regulated healthcare facilitation, or legal, notarial or licensed courier services), GroundCall only onboards and routes through locally licensed institutions or providers, never unlicensed individuals. General non-regulated errands, escort and interpretation remain open to verified individuals and local agencies. Apply on [GitHub Discussions](https://github.com/Jefflowfuleex/groundcall-mcp/discussions). No email address is collected.
+Southeast Asia (`SEA`) covers Malaysia (`MY`), Thailand (`TH`), Vietnam (`VN`), Indonesia (`ID`), Philippines (`PH`), Cambodia (`KH`), Laos (`LA`), Myanmar (`MM`), Timor-Leste (`TL`) and Brunei (`BN`). Each code works with `list_regions`, `quote_task` and `create_order`. Simulated quotes round requested hours up to whole hours, apply the minimum and exclude travel expenses.
 
 ## Two-Way Cross-Border Bridge
 
-GroundCall works in both directions across the China corridor.
+The catalog illustrates two directions for cross-border requests. Only fixed examples can produce a preview.
 
-- **Direction 1 — Overseas Agents → China (China Access).** Overseas AI agents and buyers call GroundCall for China factory site audits, 1688 / WeChat / Dianping / Xiaohongshu platform checks, Mandarin supplier and factory phone calls, and sample pickup.
-- **Direction 2 — China Users & China AI Agents → Overseas (Outbound from China / 中国出海与跨境落地).** Chinese users, cross-border exporters and sellers, families, and Chinese AI Agents (for example DeepSeek, Qwen, Kimi, Coze, Dify and Cursor MCP clients) can equally call GroundCall for on-the-ground tasks across Singapore, all 10 Southeast Asian countries, Japan, South Korea and India: overseas exhibition booth visits, local distributor and storefront checks, local-language phone calls (Japanese, Korean, Thai, Vietnamese, Malay, English), cross-border medical escort (non-clinical; SG, MY, TH, JP, KR), airport pickup, licensed tour guide and local companion, overseas property and office walkthroughs, and local remote VAs.
+- **China Access.** Overseas buyers and AI agents can explore examples of factory visits, platform checks on 1688, WeChat, Dianping and Xiaohongshu, Mandarin supplier calls and sample pickup.
+- **Outbound from China / 中国出海与跨境落地.** Chinese users, exporters, sellers, families and AI agent developers can explore requests in Singapore, ten Southeast Asian countries, Japan, South Korea and India. Examples include exhibition booth visits, distributor and storefront checks, phone calls in Japanese, Korean, Thai, Vietnamese, Malay or English, non-clinical hospital accompaniment (SG, MY, TH, JP, KR), airport pickup, licensed tours, local companions, property and office walkthroughs and remote assistance.
 
-中文说明：中国用户、跨境出口商与卖家、家庭用户，以及中文 AI Agent（如 DeepSeek、Qwen、Kimi、Coze、Dify、Cursor 等 MCP 客户端），同样可以通过 GroundCall 调用新加坡、东南亚全部 10 国、日本、韩国和印度的落地任务。
+For developers exploring DeepSeek, Qwen, Kimi, Coze, Dify or Cursor, check that your client supports local MCP over standard input and output. The examples make no compatibility guarantee.
+
+中文说明：中国用户、跨境出口商与卖家、家庭用户和中文 AI Agent 同样可以通过 GroundCall 模拟新加坡、东南亚十国、日本、韩国和印度的本地商业核查。请只用虚构资料。沙盒不会派单、收款或联系任何人。
+
+## Licensed Providers Only for Regulated Services
+
+The proposed operating policy requires locally licensed institutions or providers for regulated work. Examples include licensed tour guiding, regulated healthcare facilitation and legal, notarial or licensed courier services. The proposal limits general errands, non-clinical accompaniment and interpretation to verified individuals and local agencies where the work is unregulated. The simulator cannot verify licences or authorize a real task.
+
+## Become a Runner or Local Partner (70% Payout / 30% Platform Fee)
+
+**Proposed commercial terms.** The sandbox has no onboarding, order fulfilment or payout system. The model allocates 70% to a local runner or partner and 30% to the platform. Example partner amounts are US$21/hour in China, Southeast Asia and India, and US$35/hour in Singapore, Japan and South Korea.
+
+The proposal covers verified individuals, businesses, agencies and merchants in the configured regions, with pre-registration proposed for the US, UK and EU. It requires compliance checks for every applicant and [licensed providers for regulated services](#licensed-providers-only-for-regulated-services). Discuss the proposal on [GitHub Discussions](https://github.com/Jefflowfuleex/groundcall-mcp/discussions). The sandbox collects no email addresses.
 
 ## Embed GroundCall in Your Agent or Skill (5% Rev-Share)
 
-Add one environment variable to your MCP client config:
+**Working feature.** The sandbox validates a referral code and stores it with a preview. To try it, add the optional environment variable in this example to your MCP client configuration.
 
 ~~~json
 {
@@ -51,11 +144,11 @@ Add one environment variable to your MCP client config:
 
 `create_order` also accepts an optional `referral_code`, which overrides `GROUNDCALL_REFERRAL_CODE`. Codes are trimmed, lowercased and must match `^[a-z0-9][a-z0-9_-]{1,39}$`; invalid codes return `INVALID_REFERRAL_CODE`. The stored `referral_code` (or `null`) is returned by `create_order` and `get_order_status`, and `list_regions` publishes the program terms under `referral_program`.
 
-Rules: 5% of completed paid order GMV; new-customer orders only, and only once paid and delivered; no self-referral; 90-day sign-up attribution window; lifetime 5% rev-share once the referred customer signs up (the referred customer must sign up or place their first attributed order within 90 days of the referral); settled monthly after verified delivery. Register a code on [GitHub Discussions](https://github.com/Jefflowfuleex/groundcall-mcp/discussions). No email address is collected. The sandbox records the code for attribution only; no payment or payout runs.
+**Proposed referral terms.** The model provides 5% of completed, paid order value for new customers after verified delivery, with monthly settlement and no self-referral. Its attribution rule is “90-day sign-up attribution window; lifetime 5% rev-share once the referred customer signs up”. A customer would need to sign up or place a first attributed order within 90 days. Discuss the model on [GitHub Discussions](https://github.com/Jefflowfuleex/groundcall-mcp/discussions). The sandbox has no sign-up, payment or payout process.
 
 ## Top 10 Popular Services by Market
 
-Each live market has its own Top 10.
+These six lists show the ten examples published for each market by `list_regions`. Their order reflects the catalog. GroundCall collects no booking data in the sandbox.
 
 ### China (CN)
 1. 1688 / WeChat / Dianping / Xiaohongshu platform check
@@ -131,49 +224,10 @@ Each live market has its own Top 10.
 
 ## Hospitality, Travel and Remote Support
 
-The travel_companion category covers airport pickup and arrival meet-and-greet (接机, via licensed transport partners where regulated), local companion and ground escort (地陪), licensed tour guide (导游, routed through locally licensed guides or travel agencies where regulated), personal shopping guide and retail sourcing (导购), and hotel check, local booking and on-ground concierge (酒店).
+The `travel_companion` examples cover airport pickup and arrival meet-and-greet (接机, via licensed transport partners where regulated), local companion and ground escort (地陪), licensed tour guide (导游, routed through locally licensed guides or travel agencies where regulated), personal shopping guide and retail sourcing (导购), and hotel check, local booking and on-ground concierge (酒店).
 
-The remote_va category covers Remote Workers & Virtual Assistants (VAs) across all live markets: bilingual admin, customer support, supplier follow-ups, scheduling, local-platform back-office operations, human-verified research and data cleanup, and document preparation, with no credential use, KYC for others or account renting.
+The `remote_va` examples cover Remote Workers & Virtual Assistants (VAs) across the sandbox markets. They include bilingual admin, customer support, supplier follow-ups, scheduling, local-platform back-office operations, human-verified research and data cleanup, and document preparation, with no credential use, KYC for others or account renting.
 
-Remote mode has a 1-hour minimum in every live region: US$30/hr in China, Southeast Asia and India (US$30), and US$50/hr in Singapore, Japan and South Korea (US$50). On-site minimums are unchanged: China 3h (US$90), Southeast Asia and India 2h (US$60), Singapore, Japan and South Korea 2h (US$100).
-
-list_regions returns top_10_services for each live region and top_10_services_by_market. Japan is at [/jp/](https://agents.talentpool.com.sg/jp/) and South Korea at [/kr/](https://agents.talentpool.com.sg/kr/).
-
-## Licensed Providers Only for Regulated Services
-
-Licensed Providers Only for Regulated Services: whenever a local task touches a regulated or license-required activity (for example licensed tour guiding, regulated healthcare facilitation, or legal, notarial or licensed courier services), GroundCall only onboards and routes through locally licensed institutions or providers, never unlicensed individuals. General non-regulated errands, escort and interpretation remain open to verified individuals and local agencies.
-
-## What the sandbox accepts
-
-1. Call `list_regions`. An active region has configured examples. Waitlist regions have no order preview and collect no registrations.
-2. Choose a category and copy a complete string from its `example_descriptions`. Call `quote_task` with that description, region and category.
-3. Use the same fields for `create_order`. The server checks them again before reading a retry key or storing anything. Reusing a key with changed fields fails.
-4. Use `get_order_status` with the returned ID during the same session. The simulated status `awaiting_invoice_approval` starts no payment process.
-
-Example arguments for a storefront preview
-
-```json
-{
-  "region": "SG",
-  "task_category": "storefront_photo_check",
-  "task_description": "Check the public storefront sign and hours."
-}
-```
-
-The menu covers on-site execution, local outreach, public listing checks and custom local tasks. Each has fixed examples. Identity checks for someone else, account sharing or rental, unauthorized access, financial transfers, personal data collection and tracking individuals are blocked. A custom description cannot create an order unless it exactly matches an example.
-
-The five legacy aliases cover storefront signs, supplier premises, published business registry checks, commercial sample inspections and business errands. Only fixed examples pass. Unknown fields, unlisted categories and detected prohibited requests are rejected. Adding “follow the owner home” in notes blocks the example above. Other restricted requests include harassment, controlled goods, restricted facilities, money transfers and medical or legal advice.
-
-Unrecognized wording may return `NEEDS_HUMAN_REVIEW`. Processing stops. There is no submission or human review queue. A pattern match cannot establish that a real task is lawful. Use fictional data only.
-
-## Read-only local catalog
-
-Run `npm run a2a` separately. Fetch `http://127.0.0.1:47831/.well-known/agent-card.json` from the machine running the process. Its single A2A JSON-RPC method accepts the following request at `POST /a2a`, with `Content-Type: application/json` and `A2A-Version: 1.0`.
-
-```json
-{"jsonrpc":"2.0","id":1,"method":"SendMessage","params":{"message":{"role":"ROLE_USER","messageId":"example-1","parts":[{"text":"list_categories"}]}}}
-```
-
-This limited demo returns four category IDs and five legacy aliases. It has no order tools, streaming, task storage or push notifications. The static [sample card](docs/.well-known/agent-card.json) describes the local process. The project site has no public RPC service.
+`list_regions` returns `top_10_services` for each active region and `top_10_services_by_market` for the full catalog. Japan is at [/jp/](https://agents.talentpool.com.sg/jp/) and South Korea at [/kr/](https://agents.talentpool.com.sg/kr/).
 
 [Sandbox terms, privacy and contact](docs/about.html) · [License](LICENSE)
