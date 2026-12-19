@@ -1,24 +1,6 @@
 {
-  "name": "GroundCall local catalog",
-  "description": "Local example only. Start npm run a2a on your own machine. The static site does not host an agent.",
-  "version": "0.3.0",
-  "supportedInterfaces": [
-    {
-      "url": "http://127.0.0.1:47831/a2a",
-      "protocolBinding": "JSONRPC",
-      "protocolVersion": "1.0"
-    }
-  ],
-  "capabilities": { "streaming": false, "pushNotifications": false },
-  "defaultInputModes": ["text/plain"],
-  "defaultOutputModes": ["text/plain"],
-  "skills": [
-    {
-      "id": "list_categories",
-      "name": "List sandbox categories",
-      "description": "Send exactly list_categories for the four categories and five legacy aliases. This endpoint cannot create orders.",
-      "tags": ["catalog", "sandbox"],
-      "examples": ["list_categories"]
-    }
-  ]
+  "name": "GroundCall",
+  "status": "retired",
+  "notice": "Remove GroundCall from agent discovery. No public endpoint is available. The successor website is for human visitors only.",
+  "successor_website": "https://mybx.io/"
 }

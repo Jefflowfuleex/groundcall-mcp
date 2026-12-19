@@ -1,7 +1,7 @@
 {
   "name": "groundcall-mcp",
   "version": "0.3.0",
-  "description": "Local commercial verification sandbox with MCP tools and read-only A2A examples.",
+  "description": "Retired GroundCall sandbox for offline reference. Continue to MyBX.io.",
   "type": "module",
   "main": "src/index.js",
   "bin": {
@@ -26,5 +26,5 @@
     "type": "git",
     "url": "https://github.com/Jefflowfuleex/groundcall-mcp.git"
   },
-  "homepage": "https://agents.talentpool.com.sg/"
+  "homepage": "https://mybx.io/"
 }

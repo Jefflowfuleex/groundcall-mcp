@@ -1,34 +1,40 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>GroundCall | Sandbox use, privacy and contact</title>
-  <link rel="stylesheet" href="/styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="GroundCall has retired and is now part of MyBX.">
+  <title>GroundCall has retired</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #fafafa; color: #09090b; font: 1.125rem/1.6 system-ui, sans-serif }
+    main { margin: auto; max-width: 40rem; padding: clamp(3rem, 15vh, 10rem) 1.5rem 3rem }
+    .brand { display: flex; align-items: center; gap: .6rem; font-weight: 700 }
+    svg { width: 2rem; height: 2rem }
+    h1 { font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.09; letter-spacing: -.04em; margin: 3rem 0 1.25rem }
+    p { color: #3f3f46; margin: 0 0 1rem }
+    a { display: inline-block; background: #065f46; color: white; padding: .75rem 1.35rem; margin-top: .75rem;
+        border-radius: .55rem; font-weight: 650; text-underline-offset: .22em }
+    a:hover { background: #064e3b }
+    a:focus-visible { outline: 3px solid #09090b; outline-offset: 5px }
+  </style>
 </head>
 <body>
-  <main class="container section">
-    <a class="brand" href="/">← GroundCall simulator</a>
-    <section id="terms" class="section">
-      <h1>Sandbox terms</h1>
-      <p>Use fictional examples only. There is no booking, dispatch, payment or service commitment.
-        Do not use the simulator to target individuals or request prohibited activities.
-        Text screening can make mistakes. Its results are not permission to act.</p>
-      <p>The <a href="https://github.com/Jefflowfuleex/groundcall-mcp/blob/main/LICENSE">software license</a>
-        covers use of the code.</p>
-    </section>
-    <section id="privacy" class="section">
-      <h2>Privacy</h2>
-      <p>The browser simulator processes entries in this tab. Its code does not upload or save them.
-        The hosting provider receives normal page requests. Do not enter personal information or secrets.</p>
-      <p>The local MCP server stores example orders in memory until the process stops.
-        Your MCP client may retain its own logs. Check its settings before use.</p>
-    </section>
-    <section id="contact" class="section">
-      <h2>Contact</h2>
-      <p>For general feedback, use the <a href="https://github.com/Jefflowfuleex/groundcall-mcp/issues">public issue tracker</a>.
-        Submit only a fictional example. Never post private records, credentials or security details.</p>
-    </section>
+  <main>
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 26 26" fill="none">
+        <rect width="26" height="26" rx="7" fill="#09090b"/>
+        <path d="M7 9.5 10.5 13 7 16.5M13 17h6" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="18.5" cy="8.5" r="1.8" fill="#10b981"/>
+      </svg>
+      GroundCall
+    </div>
+    <h1>GroundCall has retired</h1>
+    <p>GroundCall is now part of MyBX. The public simulator has closed. We no longer accept requests or registrations here.</p>
+    <p>You can visit MyBX using the link below. It does not forward this page’s query parameters or connect an agent.</p>
+    <a href="https://mybx.io/" rel="noreferrer">Visit MyBX</a>
   </main>
 </body>
 </html>

@@ -1,5 +1,5 @@
-import { exampleCities } from "./examples.js";
-import { screenTaskCompliance } from "./policy.js";
+import { exampleCities } from "../../../src/examples.js";
+import { screenTaskCompliance } from "../../../src/policy.js";
 
 (() => {
   const REGIONS = {

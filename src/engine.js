@@ -1,4 +1,4 @@
-import { descriptionExamples } from "../docs/examples.js";
+import { descriptionExamples } from "./examples.js";
 import crypto from "node:crypto";
 import {
   BASE_URL,

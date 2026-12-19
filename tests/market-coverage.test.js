@@ -1,13 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { GroundCallEngine, GroundCallError } from "../src/engine.js";
 import { TOP_SERVICES_BY_MARKET } from "../src/catalog.js";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
+import { readLegacy as read } from "./legacy.js";
 const SEA = { MY: "Malaysia", TH: "Thailand", VN: "Vietnam", ID: "Indonesia", PH: "Philippines", KH: "Cambodia", LA: "Laos", MM: "Myanmar", TL: "Timor-Leste", BN: "Brunei" };
 const MARKETS = ["CN", "SG", "SEA", "IN", "JP", "KR"];
 const storefront = { mode: "on_site", task_category: "storefront_photo_check", task_description: "Check commercial retail storefront exterior signage and hours.", estimated_hours: 1 };
@@ -94,7 +90,7 @@ test("non-clinical medical escort is allowed while clinical advice and medical s
   }
 });
 
-test("six markets each have 10 distinct tailored Top 10 services in src and agent.json", () => {
+test("Historical snapshot: six markets each have 10 distinct tailored Top 10 services in src and agent.json", () => {
   const meta = JSON.parse(read("docs/.well-known/agent.json"));
   const listed = new GroundCallEngine().listRegions();
   assert.deepEqual(Object.keys(TOP_SERVICES_BY_MARKET), MARKETS);
@@ -126,7 +122,7 @@ test("six markets each have 10 distinct tailored Top 10 services in src and agen
   }
 });
 
-test("/jp/ and /kr/ exist, render the market Top 10, and region pages show their own Top 10", () => {
+test("Historical snapshot: /jp/ and /kr/ exist, render the market Top 10, and region pages show their own Top 10", () => {
   for (const [k, dir] of [["JP", "jp"], ["KR", "kr"], ["CN", "cn"], ["SG", "sg"], ["SEA", "my"], ["IN", "in"]]) {
     const html = read(`docs/${dir}/index.html`);
     assert.ok(html.includes(`rel="canonical" href="https://agents.talentpool.com.sg/${dir}/"`), dir);
@@ -140,7 +136,7 @@ test("/jp/ and /kr/ exist, render the market Top 10, and region pages show their
   assert.equal(meta.routes.active.KR, "https://agents.talentpool.com.sg/kr/");
 });
 
-test("SEA list, partner program, licensed-provider rule, VA and hospitality services are published; no email collection", () => {
+test("Historical snapshot: SEA list, partner program, licensed-provider rule, VA and hospitality services are published; no email collection", () => {
   const files = ["docs/index.html", "docs/llms.txt", "docs/.well-known/agent.json", "README.md"];
   for (const f of files) {
     const t = read(f);

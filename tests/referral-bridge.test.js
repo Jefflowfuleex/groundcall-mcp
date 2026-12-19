@@ -1,13 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { GroundCallEngine } from "../src/engine.js";
 import { createMcpHandler } from "../src/mcp-server.js";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
+import { readLegacy as read } from "./legacy.js";
 const fixedClock = () => new Date("2026-12-18T06:00:00.000Z");
 const example = {
   region: "CN",
@@ -123,7 +119,7 @@ test("list_regions exposes machine-readable referral_program metadata", () => {
   assert.match(rp.eligibility, /new_customer/);
 });
 
-test("docs publish the embedded Agent / Skill 5% rev-share without email collection", () => {
+test("Historical snapshot: docs publish the embedded Agent / Skill 5% rev-share without email collection", () => {
   for (const f of ["docs/index.html", "docs/llms.txt", "docs/.well-known/agent.json", "README.md"]) {
     const t = read(f);
     assert.ok(t.includes("GROUNDCALL_REFERRAL_CODE"), f + " missing GROUNDCALL_REFERRAL_CODE");
@@ -154,7 +150,7 @@ test("docs publish the embedded Agent / Skill 5% rev-share without email collect
   );
 });
 
-test("two-way cross-border bridge (China Access and Outbound from China) is published", () => {
+test("Historical snapshot: two-way cross-border bridge (China Access and Outbound from China) is published", () => {
   for (const f of ["docs/index.html", "docs/cn/index.html", "docs/llms.txt", "docs/.well-known/agent.json"]) {
     const t = read(f);
     assert.ok(t.includes("Two-Way Cross-Border Bridge"), f + " missing Two-Way Cross-Border Bridge");
@@ -180,7 +176,7 @@ test("MCP initialize advertises referral_program in server info", async () => {
   assert.equal(init.result.referral_program.env_var, "GROUNDCALL_REFERRAL_CODE");
 });
 
-test("referral uses a 90-day sign-up attribution window with lifetime rev-share after sign-up", async () => {
+test("Historical snapshot: referral uses a 90-day sign-up attribution window with lifetime rev-share after sign-up", async () => {
   const phrase = "90-day sign-up attribution window; lifetime 5% rev-share once the referred customer signs up";
   const engine = new GroundCallEngine({ now: fixedClock });
   const rp = engine.listRegions().referral_program;

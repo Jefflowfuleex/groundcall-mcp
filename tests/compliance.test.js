@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { PassThrough } from "node:stream";
 import { GroundCallEngine, TASK_CATEGORY_IDS, createMcpHandler, startStdioServer,
   screenTaskCompliance, TOOLS } from "../src/index.js";
-import { screenTaskCompliance as browserScreen } from "../docs/policy.js";
+import { screenTaskCompliance as browserScreen } from "../src/policy.js";
 
 const examples = {
   on_site_execution: "核对深圳供应商工厂的公开招牌和装卸区。",

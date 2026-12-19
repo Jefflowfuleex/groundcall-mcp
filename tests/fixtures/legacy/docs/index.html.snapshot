@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GroundCall | Business verification sandbox</title>
+  <link rel="canonical" href="https://agents.talentpool.com.sg/" />
+<meta name="description" content="Explore commercial checks in a local sandbox. No real orders or dispatch.">
+<meta property="og:title" content="GroundCall | Business verification sandbox">
+<meta property="og:description" content="Test commercial task rules with fictional data.">
+<meta property="og:url" content="https://agents.talentpool.com.sg/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 26 26%27%3E%3Crect width=%2726%27 height=%2726%27 rx=%277%27 fill=%27%2309090B%27/%3E%3Cpath d=%27M7 9.5 10.5 13 7 16.5%27 stroke=%27%23fff%27 stroke-width=%271.8%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3Cpath d=%27M13 17h6%27 stroke=%27%23fff%27 stroke-width=%271.8%27 stroke-linecap=%27round%27/%3E%3Ccircle cx=%2718.5%27 cy=%278.5%27 r=%271.8%27 fill=%27%2310B981%27/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="GroundCall llms.txt" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="GroundCall home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="26" height="26" rx="7" fill="#09090B"/><path d="M7 9.5 10.5 13 7 16.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 17h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="18.5" cy="8.5" r="1.8" fill="#10B981"/></svg></span>
+        <span class="brand-name">GroundCall</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/cn/">China Access</a>
+        <a href="/#catalog">Catalog</a>
+        <a href="/#regions">Regions</a>
+        <a href="/#simulator">Simulator</a>
+        <a href="/#compliance">Compliance</a>
+        <a href="/#partners">Partners</a>
+      </nav>
+      <div class="nav-actions">
+              <div class="view-toggle" role="group" aria-label="View mode">
+        <button type="button" class="view-btn" data-view="human" aria-pressed="true">Human</button>
+        <button type="button" class="view-btn" data-view="agent" aria-pressed="false">Agent</button>
+      </div>
+        <a class="nav-btn nav-btn-agent" href="/llms.txt"><code>llms.txt</code></a>
+        <a class="nav-btn nav-btn-dark" href="https://github.com/Jefflowfuleex/groundcall-mcp" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>GitHub</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <span id="agent" hidden></span>
+    <section class="agent-view" id="agent-view" aria-label="Agent view" hidden>
+      <div class="container">
+        <div class="agent-head">
+          <div>
+            <span class="kicker">Agent view · machine-readable</span>
+            <h1>GroundCall protocol surface</h1>
+<p>Read the local MCP guide, inspect the static metadata or copy an example request. There is no public order endpoint.</p>
+          </div>
+          <div class="agent-links">
+            <a class="btn btn-secondary btn-sm" href="/llms.txt">/llms.txt</a>
+            <a class="btn btn-secondary btn-sm" href="/.well-known/agent.json">/.well-known/agent.json</a>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/Jefflowfuleex/groundcall-mcp" target="_blank" rel="noopener noreferrer">MCP server source</a>
+          </div>
+        </div>
+
+        <div class="agent-grid">
+          <div class="terminal agent-panel">
+            <div class="terminal-bar">
+              <span class="agent-file">GET /llms.txt</span>
+              <button type="button" class="copy-btn" data-copy="agent-llms" aria-live="polite"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg><span>Copy</span></button>
+            </div>
+            <pre id="agent-llms" class="agent-pre">Loading /llms.txt…</pre>
+          </div>
+
+          <div class="agent-col">
+            <div class="terminal agent-panel">
+              <div class="terminal-bar">
+                <span class="agent-file">GET /.well-known/agent.json</span>
+                <button type="button" class="copy-btn" data-copy="agent-card" aria-live="polite"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg><span>Copy</span></button>
+              </div>
+<pre id="agent-card" class="agent-pre">{
+  "name": "GroundCall",
+  "version": "0.3.0",
+  "description": "Local MCP sandbox. No external execution, payment or hosted agent.",
+  "tools": [
+    "list_regions",
+    "quote_task",
+    "create_order",
+    "get_order_status"
+  ],
+  "transport": "stdio",
+  "localDiscovery": "Run npm run a2a locally for read-only discovery.",
+  "routes": {
+    "active": {
+      "SG": "https://agents.talentpool.com.sg/sg/",
+      "CN": "https://agents.talentpool.com.sg/cn/",
+      "IN": "https://agents.talentpool.com.sg/in/",
+      "MY": "https://agents.talentpool.com.sg/my/",
+      "SEA": "https://agents.talentpool.com.sg/my/",
+      "TH": "https://agents.talentpool.com.sg/my/",
+      "VN": "https://agents.talentpool.com.sg/my/",
+      "ID": "https://agents.talentpool.com.sg/my/",
+      "PH": "https://agents.talentpool.com.sg/my/",
+      "KH": "https://agents.talentpool.com.sg/my/",
+      "LA": "https://agents.talentpool.com.sg/my/",
+      "MM": "https://agents.talentpool.com.sg/my/",
+      "TL": "https://agents.talentpool.com.sg/my/",
+      "BN": "https://agents.talentpool.com.sg/my/",
+      "JP": "https://agents.talentpool.com.sg/jp/",
+      "KR": "https://agents.talentpool.com.sg/kr/"
+    },
+    "waitlist": {
+      "US": "https://agents.talentpool.com.sg/us/",
+      "UK": "https://agents.talentpool.com.sg/us/#global-expansion",
+      "EU": "https://agents.talentpool.com.sg/us/#global-expansion"
+    }
+  },
+  "url": "https://agents.talentpool.com.sg/",
+  "live_coverage": {
+    "regions": 6,
+    "countries": 15,
+    "summary": "China, Singapore, Southeast Asia (10 countries), India, Japan and South Korea.",
+    "southeast_asia": {
+      "group_code": "SEA",
+      "country_codes": [
+        "MY",
+        "TH",
+        "VN",
+        "ID",
+        "PH",
+        "KH",
+        "LA",
+        "MM",
+        "TL",
+        "BN"
+      ],
+      "countries": [
+        "Malaysia",
+        "Thailand",
+        "Vietnam",
+        "Indonesia",
+        "Philippines",
+        "Cambodia",
+        "Laos",
+        "Myanmar",
+        "Timor-Leste",
+        "Brunei"
+      ],
+      "singapore_note": "Singapore (SG) is priced separately."
+    },
+    "waitlist": [
+      "US",
+      "UK",
+      "EU"
+    ],
+    "on_site_pricing": {
+      "SG": {
+        "on_site": 50,
+        "on_site_min_hours": 2,
+        "on_site_min_total": 100
+      },
+      "JP": {
+        "on_site": 50,
+        "on_site_min_hours": 2,
+        "on_site_min_total": 100
+      },
+      "KR": {
+        "on_site": 50,
+        "on_site_min_hours": 2,
+        "on_site_min_total": 100
+      },
+      "SEA": {
+        "on_site": 30,
+        "on_site_min_hours": 2,
+        "on_site_min_total": 60,
+        "country_codes": [
+          "MY",
+          "TH",
+          "VN",
+          "ID",
+          "PH",
+          "KH",
+          "LA",
+          "MM",
+          "TL",
+          "BN"
+        ]
+      }
+    }
+  },
+  "partner_program": {
+    "name": "Runners & Local Partners",
+    "platform_fee_percent": 30,
+    "runner_payout_percent": 70,
+    "payout_examples_per_hour": {
+      "china_sea_india": 21,
+      "singapore_japan_south_korea": 35
+    },
+    "who_can_join": [
+      "Verified individuals (independent local runners)",
+      "Local businesses, agencies and merchants (ground ops teams, sourcing agents, local service firms)"
+    ],
+    "live_regions": [
+      "CN",
+      "SG",
+      "MY",
+      "TH",
+      "VN",
+      "ID",
+      "PH",
+      "KH",
+      "LA",
+      "MM",
+      "TL",
+      "BN",
+      "IN",
+      "JP",
+      "KR"
+    ],
+    "waitlist_pre_registration": [
+      "US",
+      "UK",
+      "EU"
+    ],
+    "onboarding": "Compliance screening applies to every runner and partner before any work.",
+    "apply_url": "https://github.com/Jefflowfuleex/groundcall-mcp/discussions",
+    "email_collection": false,
+    "licensed_providers_rule": "Licensed Providers Only for Regulated Services: whenever a local task touches a regulated or license-required activity (for example licensed tour guiding, regulated healthcare facilitation, or legal, notarial or licensed courier services), GroundCall only onboards and routes through locally licensed institutions or providers, never unlicensed individuals. General non-regulated errands, escort and interpretation remain open to verified individuals and local agencies."
+  },
+  "agent_referral_program": {
+    "name": "Embedded Agent & Skill Rev-Share",
+    "rev_share_percent": 5,
+    "basis": "completed_paid_order_gmv",
+    "eligibility": "new_customer_orders_only",
+    "requires_payment_and_delivery": true,
+    "self_referral_allowed": false,
+    "settlement": "monthly_after_delivery",
+    "signup_attribution_window_days": 90,
+    "signup_window_basis": "days_from_referral_touch",
+    "payout_duration": "lifetime_after_signup",
+    "env_var": "GROUNDCALL_REFERRAL_CODE",
+    "order_field": "referral_code",
+    "code_pattern": "^[a-z0-9][a-z0-9_-]{1,39}$",
+    "registration_url": "https://github.com/Jefflowfuleex/groundcall-mcp/discussions",
+    "email_collection": false,
+    "terms": "5% of completed paid order GMV. Applies only to new-customer orders that are paid and delivered. Self-referral is excluded. Sign-up attribution window: the referred customer must sign up or place their first attributed order within 90 days of the referral. 90-day sign-up attribution window; lifetime 5% rev-share once the referred customer signs up. Settled monthly after verified delivery. Register a code on GitHub Discussions; no email address is collected.",
+    "sandbox_note": "Sandbox preview only: referral_code is recorded on the in-memory preview for attribution. No payment, payout or settlement runs."
+  },
+  "cross_border_bridge": {
+    "name": "Two-Way Cross-Border Bridge",
+    "directions": [
+      {
+        "id": "china_access",
+        "name": "Overseas Agents to China (China Access)",
+        "from": "Overseas AI agents and buyers",
+        "to": [
+          "CN"
+        ],
+        "examples": [
+          "China factory site audits",
+          "1688 / WeChat / Dianping / Xiaohongshu platform checks",
+          "Mandarin supplier and factory phone calls",
+          "Sample pickup and international forwarding"
+        ],
+        "route": "/cn/"
+      },
+      {
+        "id": "outbound_from_china",
+        "name": "China Users & China AI Agents to Overseas (Outbound from China / 中国出海与跨境落地)",
+        "from": "Chinese users, cross-border exporters and sellers, families, and Chinese AI Agents (for example DeepSeek, Qwen, Kimi, Coze, Dify and Cursor MCP clients)",
+        "to": [
+          "SG",
+          "MY",
+          "TH",
+          "VN",
+          "ID",
+          "PH",
+          "KH",
+          "LA",
+          "MM",
+          "TL",
+          "BN",
+          "JP",
+          "KR",
+          "IN"
+        ],
+        "examples": [
+          "Overseas exhibition booth visits",
+          "Local distributor and storefront checks",
+          "Local-language phone calls (Japanese, Korean, Thai, Vietnamese, Malay, English)",
+          "Cross-border medical escort, non-clinical (SG, MY, TH, JP, KR)",
+          "Airport pickup, licensed tour guide and local companion",
+          "Overseas property and office walkthroughs",
+          "Local remote workers and virtual assistants"
+        ],
+        "note_zh": "中国用户、跨境出口商与卖家、家庭用户，以及中文 AI Agent（如 DeepSeek、Qwen、Kimi、Coze、Dify、Cursor 等 MCP 客户端），同样可以通过 GroundCall 在新加坡、东南亚全部 10 国、日本、韩国和印度执行落地任务。"
+      }
+    ],
+    "sandbox_note": "Both directions use the same local sandbox examples, screening rules and regional pricing. No real orders or dispatch."
+  },
+  "service_categories": [
+    "on_site_execution",
+    "local_outreach",
+    "local_platform_verification",
+    "medical_escort",
+    "travel_companion",
+    "remote_va",
+    "custom_local_task"
+  ],
+  "medical_escort": {
+    "category": "medical_escort",
+    "name": "Cross-Border Medical Escort & Hospital Navigation",
+    "scope": "Strictly non-clinical: hospital accompaniment, registration and appointment logistics, Mandarin or local-language interpretation, and pharmacy pickup of over-the-counter or authorized items.",
+    "blocked": "Clinical or medical advice, diagnosis and medical sign-off."
+  },
+  "travel_companion": {
+    "category": "travel_companion",
+    "name": "Local Travel Companion & On-Ground Concierge",
+    "scope": "Airport pickup and arrival meet-and-greet (接机, via licensed transport partners where regulated), local companion and ground escort (地陪), licensed tour guide (导游) routed through locally licensed guides or travel agencies where regulated, personal shopping guide and retail sourcing (导购), hotel check, local booking and on-ground concierge (酒店), local translation, and restaurant or venue booking checks."
+  },
+  "licensed_providers_rule": "Licensed Providers Only for Regulated Services: whenever a local task touches a regulated or license-required activity (for example licensed tour guiding, regulated healthcare facilitation, or legal, notarial or licensed courier services), GroundCall only onboards and routes through locally licensed institutions or providers, never unlicensed individuals. General non-regulated errands, escort and interpretation remain open to verified individuals and local agencies.",
+  "top_10_services_by_market": {
+    "CN": [
+      {
+        "rank": 1,
+        "name": "1688 / WeChat / Dianping / Xiaohongshu platform check"
+      },
+      {
+        "rank": 2,
+        "name": "Mandarin supplier and factory phone calls"
+      },
+      {
+        "rank": 3,
+        "name": "Shenzhen, Guangzhou and Yiwu factory site audit"
+      },
+      {
+        "rank": 4,
+        "name": "Sample pickup and international forwarding"
+      },
+      {
+        "rank": 5,
+        "name": "Canton Fair and trade show booth visit"
+      },
+      {
+        "rank": 6,
+        "name": "Chinese business license and office verification"
+      },
+      {
+        "rank": 7,
+        "name": "Cross-border hospital navigation and non-clinical escort (Beijing, Shanghai, Guangzhou)"
+      },
+      {
+        "rank": 8,
+        "name": "Airport pickup and arrival meet-and-greet (接机), Mandarin business interpreter, local companion (地陪) and licensed tour guide (导游) where regulated"
+      },
+      {
+        "rank": 9,
+        "name": "Personal shopping guide and retail sourcing (导购) in Guangzhou and Shenzhen markets, plus retail and warehouse photo/video verification; or hotel check, local booking and on-ground concierge (酒店), or custom China ground task"
+      },
+      {
+        "rank": 10,
+        "name": "Remote workers and virtual assistants (VAs): bilingual admin, supplier follow-ups and back-office ops"
+      }
+    ],
+    "SG": [
+      {
+        "rank": 1,
+        "name": "Cross-border medical escort and hospital navigation (Mount Elizabeth, Gleneagles, SGH, NUH; non-clinical, licensed providers where regulated)"
+      },
+      {
+        "rank": 2,
+        "name": "CBD and registered-office physical verification"
+      },
+      {
+        "rank": 3,
+        "name": "Commercial and residential property viewing and video walkthrough"
+      },
+      {
+        "rank": 4,
+        "name": "F&B and retail mystery check, venue scouting, and personal shopping guide (导购) on Orchard Road"
+      },
+      {
+        "rank": 5,
+        "name": "Marina Bay Sands and Suntec conference and expo booth representative"
+      },
+      {
+        "rank": 6,
+        "name": "Local document courier and drop-off"
+      },
+      {
+        "rank": 7,
+        "name": "Airport pickup and VIP arrival meet-and-greet (接机, via licensed transport partners where regulated) and travel concierge"
+      },
+      {
+        "rank": 8,
+        "name": "Hotel check, local booking and on-ground concierge (酒店), corporate admin accompaniment (non-signing logistics)"
+      },
+      {
+        "rank": 9,
+        "name": "Local distributor and venue phone outreach, local companion (地陪) and licensed tour guide (导游) where regulated; or custom Singapore ground task"
+      },
+      {
+        "rank": 10,
+        "name": "Remote workers and virtual assistants (VAs): bilingual admin, scheduling and document preparation"
+      }
+    ],
+    "SEA": [
+      {
+        "rank": 1,
+        "name": "Vietnam, Malaysia and Thailand factory, textile and electronics supplier audit"
+      },
+      {
+        "rank": 2,
+        "name": "Penang, Bangkok and Kuala Lumpur cross-border medical escort (non-clinical, licensed providers where regulated)"
+      },
+      {
+        "rank": 3,
+        "name": "Local mall and retail shelf distribution check, personal shopping guide (导购) in Bangkok and Kuala Lumpur malls"
+      },
+      {
+        "rank": 4,
+        "name": "Local-language phone outreach (Malay, Thai, Vietnamese, Indonesian, Tagalog, Khmer, Lao)"
+      },
+      {
+        "rank": 5,
+        "name": "Sample consolidation and courier handoff"
+      },
+      {
+        "rank": 6,
+        "name": "Commercial space and showroom inspection"
+      },
+      {
+        "rank": 7,
+        "name": "Regional trade show ground representative"
+      },
+      {
+        "rank": 8,
+        "name": "Airport pickup and welcome meet-and-greet (接机), local travel companion (地陪) and licensed tour guide (导游) where regulated"
+      },
+      {
+        "rank": 9,
+        "name": "Local marketplace and platform check (Shopee, Lazada, Grab, local listings), hotel check and on-ground concierge (酒店); or custom Southeast Asia ground task"
+      },
+      {
+        "rank": 10,
+        "name": "Remote workers and virtual assistants (VAs) in the Philippines and across Southeast Asia: customer support, admin and data cleanup"
+      }
+    ],
+    "IN": [
+      {
+        "rank": 1,
+        "name": "Manufacturing, pharma, textile and IT supplier site audit (Mumbai, Bengaluru, Delhi NCR, Chennai, Hyderabad)"
+      },
+      {
+        "rank": 2,
+        "name": "Medical tourism non-clinical hospital escort and navigation (licensed providers where regulated)"
+      },
+      {
+        "rank": 3,
+        "name": "Hindi and regional-language vendor verification calls"
+      },
+      {
+        "rank": 4,
+        "name": "Sample pickup and export-ready inspection"
+      },
+      {
+        "rank": 5,
+        "name": "Distributor and retail shelf audit, personal shopping guide and retail sourcing (导购)"
+      },
+      {
+        "rank": 6,
+        "name": "Office and property physical verification"
+      },
+      {
+        "rank": 7,
+        "name": "Trade expo booth visit"
+      },
+      {
+        "rank": 8,
+        "name": "Document handoff and local errands"
+      },
+      {
+        "rank": 9,
+        "name": "Airport pickup and arrival meet-and-greet (接机), local business travel companion (地陪), licensed tour guide (导游) where regulated, hotel check and concierge (酒店); or custom India ground task"
+      },
+      {
+        "rank": 10,
+        "name": "Remote workers and virtual assistants (VAs): back-office ops, human-verified research and data cleanup"
+      }
+    ],
+    "JP": [
+      {
+        "rank": 1,
+        "name": "Japanese-language phone calls (restaurants, ryokan, clinics, suppliers where online booking fails)"
+      },
+      {
+        "rank": 2,
+        "name": "Tokyo, Osaka and Kyoto restaurant and venue reservation and check"
+      },
+      {
+        "rank": 3,
+        "name": "Health checkup and hospital non-clinical escort with Japanese interpretation (licensed providers where regulated)"
+      },
+      {
+        "rank": 4,
+        "name": "Akihabara, Ginza and specialty retail sourcing, personal shopping guide (导购) and in-store stock check"
+      },
+      {
+        "rank": 5,
+        "name": "Factory and craft supplier site visit"
+      },
+      {
+        "rank": 6,
+        "name": "Tokyo Big Sight and Makuhari Messe trade show visit"
+      },
+      {
+        "rank": 7,
+        "name": "Real estate, akiya and commercial space video walkthrough"
+      },
+      {
+        "rank": 8,
+        "name": "Airport pickup and arrival meet-and-greet (接机), local travel companion (地陪) and cultural concierge with licensed tour guide (导游) where regulated"
+      },
+      {
+        "rank": 9,
+        "name": "Hotel and ryokan check, local-language booking and on-ground concierge (酒店); sample and parcel pickup and international forwarding; or custom Japan ground task"
+      },
+      {
+        "rank": 10,
+        "name": "Remote workers and virtual assistants (VAs): bilingual admin, booking follow-ups and document preparation"
+      }
+    ],
+    "KR": [
+      {
+        "rank": 1,
+        "name": "Seoul medical and aesthetics clinic non-clinical escort and Korean interpretation (Gangnam, Apgujeong; licensed facilitators where required)"
+      },
+      {
+        "rank": 2,
+        "name": "Dongdaemun, Seongsu and K-beauty wholesale and supplier sourcing visit, personal shopping guide (导购)"
+      },
+      {
+        "rank": 3,
+        "name": "Korean-language phone calls (clinics, venues, factories)"
+      },
+      {
+        "rank": 4,
+        "name": "Naver Map, Coupang and Korean local platform verification"
+      },
+      {
+        "rank": 5,
+        "name": "K-beauty and consumer goods sample pickup and inspection"
+      },
+      {
+        "rank": 6,
+        "name": "Pop-up store and retail trend photo and video audit"
+      },
+      {
+        "rank": 7,
+        "name": "COEX and KINTEX trade show booth visit"
+      },
+      {
+        "rank": 8,
+        "name": "Airport pickup and arrival meet-and-greet (接机), Seoul and Busan local travel companion (地陪) and concierge with licensed tour guide (导游) where regulated"
+      },
+      {
+        "rank": 9,
+        "name": "Hotel check, local-language booking and on-ground concierge (酒店); office and property walkthrough; or custom Korea ground task"
+      },
+      {
+        "rank": 10,
+        "name": "Remote workers and virtual assistants (VAs): bilingual admin, supplier follow-ups and scheduling"
+      }
+    ]
+  },
+  "remote_workers_va": {
+    "category": "remote_va",
+    "name": "Remote Workers & Virtual Assistants (VAs)",
+    "scope": "Bilingual admin, customer support, supplier follow-ups, scheduling, local-platform back-office operations, human-verified research and data cleanup, and document preparation.",
+    "availability": "All live markets: China, Singapore, all 10 Southeast Asian countries, India, Japan and South Korea.",
+    "compliance": "Strictly compliant: no credential use, KYC for others, or account renting.",
+    "mode": "remote",
+    "minimum_hours": 1
+  },
+  "remote_pricing": {
+    "mode": "remote",
+    "minimum_hours": 1,
+    "rates_per_hour": {
+      "CN": 30,
+      "SEA": 30,
+      "MY": 30,
+      "TH": 30,
+      "VN": 30,
+      "ID": 30,
+      "PH": 30,
+      "KH": 30,
+      "LA": 30,
+      "MM": 30,
+      "TL": 30,
+      "BN": 30,
+      "IN": 30,
+      "SG": 50,
+      "JP": 50,
+      "KR": 50
+    },
+    "note": "Remote workers and virtual assistants use remote mode with a 1-hour minimum."
+  }
+}</pre>
+            </div>
+
+            <div class="terminal agent-panel">
+              <div class="terminal-bar">
+                <span class="agent-file">MCP JSON-RPC · tools/call quote_task</span>
+                <button type="button" class="copy-btn" data-copy="agent-rpc" aria-live="polite"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg><span>Copy</span></button>
+              </div>
+<pre id="agent-rpc" class="agent-pre">{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "quote_task",
+    "arguments": {
+      "region": "CN",
+      "mode": "remote",
+      "task_category": "local_platform_verification",
+      "task_description": "Check the public business directory for published opening hours."
+    }
+  }
+}</pre>
+              <div class="terminal-foot"><span class="live">Tools: list_regions · quote_task · create_order · get_order_status</span><span>stdio</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="human-view">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+<span class="pill"><span class="dot" aria-hidden="true"></span>Local MCP sandbox</span>
+<h1>Test a business check. <span class="muted">See what passes.</span></h1>
+<p class="hero-lead">Singapore-based agency. We remain responsible for the sandbox. Examples cover China, Singapore, all 10 Southeast Asian countries, India, Japan and South Korea. Nothing is booked, charged or dispatched.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#simulator">Try the simulator</a>
+              <a class="btn btn-secondary" href="/.well-known/agent.json"><code>/.well-known/agent.json</code></a>
+            </div>
+          </div>
+
+          <div class="terminal" id="protocol-terminal">
+            <div class="terminal-bar">
+              <div class="tabs" role="tablist" aria-label="Protocol examples">
+                <button type="button" class="tab" role="tab" id="tab-mcp" aria-controls="panel-mcp" aria-selected="true" data-tab="mcp">MCP Config</button>
+                <button type="button" class="tab" role="tab" id="tab-quote" aria-controls="panel-quote" aria-selected="false" tabindex="-1" data-tab="quote">quote_task()</button>
+                <button type="button" class="tab" role="tab" id="tab-a2a" aria-controls="panel-a2a" aria-selected="false" tabindex="-1" data-tab="a2a">Metadata</button>
+              </div>
+              <button type="button" class="copy-btn" id="terminal-copy" aria-live="polite"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg><span>Copy</span></button>
+            </div>
+            <div class="terminal-body">
+<pre id="panel-mcp" role="tabpanel" aria-labelledby="tab-mcp">{
+  "mcpServers": {
+    "groundcall": {
+      "command": "node",
+      "args": [
+        "/absolute/path/to/bin/groundcall-mcp.js"
+      ]
+    }
+  }
+}</pre>
+<pre id="panel-quote" role="tabpanel" aria-labelledby="tab-quote" hidden>{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "quote_task",
+    "arguments": {
+      "region": "CN",
+      "mode": "remote",
+      "task_category": "local_platform_verification",
+      "task_description": "Check the public business directory for published opening hours."
+    }
+  }
+}</pre>
+<pre id="panel-a2a" role="tabpanel" aria-labelledby="tab-a2a" hidden>{
+  "name": "GroundCall",
+  "version": "0.3.0",
+  "description": "Local MCP sandbox. No external execution, payment or hosted agent.",
+  "tools": [
+    "list_regions",
+    "quote_task",
+    "create_order",
+    "get_order_status"
+  ],
+  "transport": "stdio",
+  "localDiscovery": "Run npm run a2a locally for read-only discovery.",
+  "routes": {
+    "active": {
+      "SG": "https://agents.talentpool.com.sg/sg/",
+      "CN": "https://agents.talentpool.com.sg/cn/",
+      "IN": "https://agents.talentpool.com.sg/in/",
+      "MY": "https://agents.talentpool.com.sg/my/",
+      "SEA": "https://agents.talentpool.com.sg/my/",
+      "TH": "https://agents.talentpool.com.sg/my/",
+      "VN": "https://agents.talentpool.com.sg/my/",
+      "ID": "https://agents.talentpool.com.sg/my/",
+      "PH": "https://agents.talentpool.com.sg/my/",
+      "KH": "https://agents.talentpool.com.sg/my/",
+      "LA": "https://agents.talentpool.com.sg/my/",
+      "MM": "https://agents.talentpool.com.sg/my/",
+      "TL": "https://agents.talentpool.com.sg/my/",
+      "BN": "https://agents.talentpool.com.sg/my/",
+      "JP": "https://agents.talentpool.com.sg/jp/",
+      "KR": "https://agents.talentpool.com.sg/kr/"
+    },
+    "waitlist": {
+      "US": "https://agents.talentpool.com.sg/us/",
+      "UK": "https://agents.talentpool.com.sg/us/#global-expansion",
+      "EU": "https://agents.talentpool.com.sg/us/#global-expansion"
+    }
+  },
+  "url": "https://agents.talentpool.com.sg/",
+  "live_coverage": {
+    "regions": 6,
+    "countries": 15,
+    "summary": "China, Singapore, Southeast Asia (10 countries), India, Japan and South Korea.",
+    "southeast_asia": {
+      "group_code": "SEA",
+      "country_codes": [
+        "MY",
+        "TH",
+        "VN",
+        "ID",
+        "PH",
+        "KH",
+        "LA",
+        "MM",
+        "TL",
+        "BN"
+      ],
+      "countries": [
+        "Malaysia",
+        "Thailand",
+        "Vietnam",
+        "Indonesia",
+        "Philippines",
+        "Cambodia",
+        "Laos",
+        "Myanmar",
+        "Timor-Leste",
+        "Brunei"
+      ],
+      "singapore_note": "Singapore (SG) is priced separately."
+    },
+    "waitlist": [
+      "US",
+      "UK",
+      "EU"
+    ],
+    "on_site_pricing": {
+      "SG": {
+        "on_site": 50,
+        "on_site_min_hours": 2,
+        "on_site_min_total": 100
+      },
+      "JP": {
+        "on_site": 50,
+        "on_site_min_hours": 2,
+        "on_site_min_total": 100
+      },
+      "KR": {
+        "on_site": 50,
+        "on_site_min_hours": 2,
+        "on_site_min_total": 100
+      },
+      "SEA": {
+        "on_site": 30,
+        "on_site_min_hours": 2,
+        "on_site_min_total": 60,
+        "country_codes": [
+          "MY",
+          "TH",
+          "VN",
+          "ID",
+          "PH",
+          "KH",
+          "LA",
+          "MM",
+          "TL",
+          "BN"
+        ]
+      }
+    }
+  },
+  "partner_program": {
+    "name": "Runners & Local Partners",
+    "platform_fee_percent": 30,
+    "runner_payout_percent": 70,
+    "payout_examples_per_hour": {
+      "china_sea_india": 21,
+      "singapore_japan_south_korea": 35
+    },
+    "who_can_join": [
+      "Verified individuals (independent local runners)",
+      "Local businesses, agencies and merchants (ground ops teams, sourcing agents, local service firms)"
+    ],
+    "live_regions": [
+      "CN",
+      "SG",
+      "MY",
+      "TH",
+      "VN",
+      "ID",
+      "PH",
+      "KH",
+      "LA",
+      "MM",
+      "TL",
+      "BN",
+      "IN",
+      "JP",
+      "KR"
+    ],
+    "waitlist_pre_registration": [
+      "US",
+      "UK",
+      "EU"
+    ],
+    "onboarding": "Compliance screening applies to every runner and partner before any work.",
+    "apply_url": "https://github.com/Jefflowfuleex/groundcall-mcp/discussions",
+    "email_collection": false,
+    "licensed_providers_rule": "Licensed Providers Only for Regulated Services: whenever a local task touches a regulated or license-required activity (for example licensed tour guiding, regulated healthcare facilitation, or legal, notarial or licensed courier services), GroundCall only onboards and routes through locally licensed institutions or providers, never unlicensed individuals. General non-regulated errands, escort and interpretation remain open to verified individuals and local agencies."
+  },
+  "agent_referral_program": {
+    "name": "Embedded Agent & Skill Rev-Share",
+    "rev_share_percent": 5,
+    "basis": "completed_paid_order_gmv",
+    "eligibility": "new_customer_orders_only",
+    "requires_payment_and_delivery": true,
+    "self_referral_allowed": false,
+    "settlement": "monthly_after_delivery",
+    "signup_attribution_window_days": 90,
+    "signup_window_basis": "days_from_referral_touch",
+    "payout_duration": "lifetime_after_signup",
+    "env_var": "GROUNDCALL_REFERRAL_CODE",
+    "order_field": "referral_code",
+    "code_pattern": "^[a-z0-9][a-z0-9_-]{1,39}$",
+    "registration_url": "https://github.com/Jefflowfuleex/groundcall-mcp/discussions",
+    "email_collection": false,
+    "terms": "5% of completed paid order GMV. Applies only to new-customer orders that are paid and delivered. Self-referral is excluded. Sign-up attribution window: the referred customer must sign up or place their first attributed order within 90 days of the referral. 90-day sign-up attribution window; lifetime 5% rev-share once the referred customer signs up. Settled monthly after verified delivery. Register a code on GitHub Discussions; no email address is collected.",
+    "sandbox_note": "Sandbox preview only: referral_code is recorded on the in-memory preview for attribution. No payment, payout or settlement runs."
+  },
+  "cross_border_bridge": {
+    "name": "Two-Way Cross-Border Bridge",
+    "directions": [
+      {
+        "id": "china_access",
+        "name": "Overseas Agents to China (China Access)",
+        "from": "Overseas AI agents and buyers",
+        "to": [
+          "CN"
+        ],
+        "examples": [
+          "China factory site audits",
+          "1688 / WeChat / Dianping / Xiaohongshu platform checks",
+          "Mandarin supplier and factory phone calls",
+          "Sample pickup and international forwarding"
+        ],
+        "route": "/cn/"
+      },
+      {
+        "id": "outbound_from_china",
+        "name": "China Users & China AI Agents to Overseas (Outbound from China / 中国出海与跨境落地)",
+        "from": "Chinese users, cross-border exporters and sellers, families, and Chinese AI Agents (for example DeepSeek, Qwen, Kimi, Coze, Dify and Cursor MCP clients)",
+        "to": [
+          "SG",
+          "MY",
+          "TH",
+          "VN",
+          "ID",
+          "PH",
+          "KH",
+          "LA",
+          "MM",
+          "TL",
+          "BN",
+          "JP",
+          "KR",
+          "IN"
+        ],
+        "examples": [
+          "Overseas exhibition booth visits",
+          "Local distributor and storefront checks",
+          "Local-language phone calls (Japanese, Korean, Thai, Vietnamese, Malay, English)",
+          "Cross-border medical escort, non-clinical (SG, MY, TH, JP, KR)",
+          "Airport pickup, licensed tour guide and local companion",
+          "Overseas property and office walkthroughs",
+          "Local remote workers and virtual assistants"
+        ],
+        "note_zh": "中国用户、跨境出口商与卖家、家庭用户，以及中文 AI Agent（如 DeepSeek、Qwen、Kimi、Coze、Dify、Cursor 等 MCP 客户端），同样可以通过 GroundCall 在新加坡、东南亚全部 10 国、日本、韩国和印度执行落地任务。"
+      }
+    ],
+    "sandbox_note": "Both directions use the same local sandbox examples, screening rules and regional pricing. No real orders or dispatch."
+  },
+  "service_categories": [
+    "on_site_execution",
+    "local_outreach",
+    "local_platform_verification",
+    "medical_escort",
+    "travel_companion",
+    "remote_va",
+    "custom_local_task"
+  ],
+  "medical_escort": {
+    "category": "medical_escort",
+    "name": "Cross-Border Medical Escort & Hospital Navigation",
+    "scope": "Strictly non-clinical: hospital accompaniment, registration and appointment logistics, Mandarin or local-language interpretation, and pharmacy pickup of over-the-counter or authorized items.",
+    "blocked": "Clinical or medical advice, diagnosis and medical sign-off."
+  },
+  "travel_companion": {
+    "category": "travel_companion",
+    "name": "Local Travel Companion & On-Ground Concierge",
+    "scope": "Airport pickup and arrival meet-and-greet (接机, via licensed transport partners where regulated), local companion and ground escort (地陪), licensed tour guide (导游) routed through locally licensed guides or travel agencies where regulated, personal shopping guide and retail sourcing (导购), hotel check, local booking and on-ground concierge (酒店), local translation, and restaurant or venue booking checks."
+  },
+  "licensed_providers_rule": "Licensed Providers Only for Regulated Services: whenever a local task touches a regulated or license-required activity (for example licensed tour guiding, regulated healthcare facilitation, or legal, notarial or licensed courier services), GroundCall only onboards and routes through locally licensed institutions or providers, never unlicensed individuals. General non-regulated errands, escort and interpretation remain open to verified individuals and local agencies.",
+  "top_10_services_by_market": {
+    "CN": [
+      {
+        "rank": 1,
+        "name": "1688 / WeChat / Dianping / Xiaohongshu platform check"
+      },
+      {
+        "rank": 2,
+        "name": "Mandarin supplier and factory phone calls"
+      },
+      {
+        "rank": 3,
+        "name": "Shenzhen, Guangzhou and Yiwu factory site audit"
+      },
+      {
+        "rank": 4,
+        "name": "Sample pickup and international forwarding"
+      },
+      {
+        "rank": 5,
+        "name": "Canton Fair and trade show booth visit"
+      },
+      {
+        "rank": 6,
+        "name": "Chinese business license and office verification"
+      },
+      {
+        "rank": 7,
+        "name": "Cross-border hospital navigation and non-clinical escort (Beijing, Shanghai, Guangzhou)"
+      },
+      {
+        "rank": 8,
+        "name": "Airport pickup and arrival meet-and-greet (接机), Mandarin business interpreter, local companion (地陪) and licensed tour guide (导游) where regulated"
+      },
+      {
+        "rank": 9,
+        "name": "Personal shopping guide and retail sourcing (导购) in Guangzhou and Shenzhen markets, plus retail and warehouse photo/video verification; or hotel check, local booking and on-ground concierge (酒店), or custom China ground task"
+      },
+      {
+        "rank": 10,
+        "name": "Remote workers and virtual assistants (VAs): bilingual admin, supplier follow-ups and back-office ops"
+      }
+    ],
+    "SG": [
+      {
+        "rank": 1,
+        "name": "Cross-border medical escort and hospital navigation (Mount Elizabeth, Gleneagles, SGH, NUH; non-clinical, licensed providers where regulated)"
+      },
+      {
+        "rank": 2,
+        "name": "CBD and registered-office physical verification"
+      },
+      {
+        "rank": 3,
+        "name": "Commercial and residential property viewing and video walkthrough"
+      },
+      {
+        "rank": 4,
+        "name": "F&B and retail mystery check, venue scouting, and personal shopping guide (导购) on Orchard Road"
+      },
+      {
+        "rank": 5,
+        "name": "Marina Bay Sands and Suntec conference and expo booth representative"
+      },
+      {
+        "rank": 6,
+        "name": "Local document courier and drop-off"
+      },
+      {
+        "rank": 7,
+        "name": "Airport pickup and VIP arrival meet-and-greet (接机, via licensed transport partners where regulated) and travel concierge"
+      },
+      {
+        "rank": 8,
+        "name": "Hotel check, local booking and on-ground concierge (酒店), corporate admin accompaniment (non-signing logistics)"
+      },
+      {
+        "rank": 9,
+        "name": "Local distributor and venue phone outreach, local companion (地陪) and licensed tour guide (导游) where regulated; or custom Singapore ground task"
+      },
+      {
+        "rank": 10,
+        "name": "Remote workers and virtual assistants (VAs): bilingual admin, scheduling and document preparation"
+      }
+    ],
+    "SEA": [
+      {
+        "rank": 1,
+        "name": "Vietnam, Malaysia and Thailand factory, textile and electronics supplier audit"
+      },
+      {
+        "rank": 2,
+        "name": "Penang, Bangkok and Kuala Lumpur cross-border medical escort (non-clinical, licensed providers where regulated)"
+      },
+      {
+        "rank": 3,
+        "name": "Local mall and retail shelf distribution check, personal shopping guide (导购) in Bangkok and Kuala Lumpur malls"
+      },
+      {
+        "rank": 4,
+        "name": "Local-language phone outreach (Malay, Thai, Vietnamese, Indonesian, Tagalog, Khmer, Lao)"
+      },
+      {
+        "rank": 5,
+        "name": "Sample consolidation and courier handoff"
+      },
+      {
+        "rank": 6,
+        "name": "Commercial space and showroom inspection"
+      },
+      {
+        "rank": 7,
+        "name": "Regional trade show ground representative"
+      },
+      {
+        "rank": 8,
+        "name": "Airport pickup and welcome meet-and-greet (接机), local travel companion (地陪) and licensed tour guide (导游) where regulated"
+      },
+      {
+        "rank": 9,
+        "name": "Local marketplace and platform check (Shopee, Lazada, Grab, local listings), hotel check and on-ground concierge (酒店); or custom Southeast Asia ground task"
+      },
+      {
+        "rank": 10,
+        "name": "Remote workers and virtual assistants (VAs) in the Philippines and across Southeast Asia: customer support, admin and data cleanup"
+      }
+    ],
+    "IN": [
+      {
+        "rank": 1,
+        "name": "Manufacturing, pharma, textile and IT supplier site audit (Mumbai, Bengaluru, Delhi NCR, Chennai, Hyderabad)"
+      },
+      {
+        "rank": 2,
+        "name": "Medical tourism non-clinical hospital escort and navigation (licensed providers where regulated)"
+      },
+      {
+        "rank": 3,
+        "name": "Hindi and regional-language vendor verification calls"
+      },
+      {
+        "rank": 4,
+        "name": "Sample pickup and export-ready inspection"
+      },
+      {
+        "rank": 5,
+        "name": "Distributor and retail shelf audit, personal shopping guide and retail sourcing (导购)"
+      },
+      {
+        "rank": 6,
+        "name": "Office and property physical verification"
+      },
+      {
+        "rank": 7,
+        "name": "Trade expo booth visit"
+      },
+      {
+        "rank": 8,
+        "name": "Document handoff and local errands"
+      },
+      {
+        "rank": 9,
+        "name": "Airport pickup and arrival meet-and-greet (接机), local business travel companion (地陪), licensed tour guide (导游) where regulated, hotel check and concierge (酒店); or custom India ground task"
+      },
+      {
+        "rank": 10,
+        "name": "Remote workers and virtual assistants (VAs): back-office ops, human-verified research and data cleanup"
+      }
+    ],
+    "JP": [
+      {
+        "rank": 1,
+        "name": "Japanese-language phone calls (restaurants, ryokan, clinics, suppliers where online booking fails)"
+      },
+      {
+        "rank": 2,
+        "name": "Tokyo, Osaka and Kyoto restaurant and venue reservation and check"
+      },
+      {
+        "rank": 3,
+        "name": "Health checkup and hospital non-clinical escort with Japanese interpretation (licensed providers where regulated)"
+      },
+      {
+        "rank": 4,
+        "name": "Akihabara, Ginza and specialty retail sourcing, personal shopping guide (导购) and in-store stock check"
+      },
+      {
+        "rank": 5,
+        "name": "Factory and craft supplier site visit"
+      },
+      {
+        "rank": 6,
+        "name": "Tokyo Big Sight and Makuhari Messe trade show visit"
+      },
+      {
+        "rank": 7,
+        "name": "Real estate, akiya and commercial space video walkthrough"
+      },
+      {
+        "rank": 8,
+        "name": "Airport pickup and arrival meet-and-greet (接机), local travel companion (地陪) and cultural concierge with licensed tour guide (导游) where regulated"
+      },
+      {
+        "rank": 9,
+        "name": "Hotel and ryokan check, local-language booking and on-ground concierge (酒店); sample and parcel pickup and international forwarding; or custom Japan ground task"
+      },
+      {
+        "rank": 10,
+        "name": "Remote workers and virtual assistants (VAs): bilingual admin, booking follow-ups and document preparation"
+      }
+    ],
+    "KR": [
+      {
+        "rank": 1,
+        "name": "Seoul medical and aesthetics clinic non-clinical escort and Korean interpretation (Gangnam, Apgujeong; licensed facilitators where required)"
+      },
+      {
+        "rank": 2,
+        "name": "Dongdaemun, Seongsu and K-beauty wholesale and supplier sourcing visit, personal shopping guide (导购)"
+      },
+      {
+        "rank": 3,
+        "name": "Korean-language phone calls (clinics, venues, factories)"
+      },
+      {
+        "rank": 4,
+        "name": "Naver Map, Coupang and Korean local platform verification"
+      },
+      {
+        "rank": 5,
+        "name": "K-beauty and consumer goods sample pickup and inspection"
+      },
+      {
+        "rank": 6,
+        "name": "Pop-up store and retail trend photo and video audit"
+      },
+      {
+        "rank": 7,
+        "name": "COEX and KINTEX trade show booth visit"
+      },
+      {
+        "rank": 8,
+        "name": "Airport pickup and arrival meet-and-greet (接机), Seoul and Busan local travel companion (地陪) and concierge with licensed tour guide (导游) where regulated"
+      },
+      {
+        "rank": 9,
+        "name": "Hotel check, local-language booking and on-ground concierge (酒店); office and property walkthrough; or custom Korea ground task"
+      },
+      {
+        "rank": 10,
+        "name": "Remote workers and virtual assistants (VAs): bilingual admin, supplier follow-ups and scheduling"
+      }
+    ]
+  },
+  "remote_workers_va": {
+    "category": "remote_va",
+    "name": "Remote Workers & Virtual Assistants (VAs)",
+    "scope": "Bilingual admin, customer support, supplier follow-ups, scheduling, local-platform back-office operations, human-verified research and data cleanup, and document preparation.",
+    "availability": "All live markets: China, Singapore, all 10 Southeast Asian countries, India, Japan and South Korea.",
+    "compliance": "Strictly compliant: no credential use, KYC for others, or account renting.",
+    "mode": "remote",
+    "minimum_hours": 1
+  },
+  "remote_pricing": {
+    "mode": "remote",
+    "minimum_hours": 1,
+    "rates_per_hour": {
+      "CN": 30,
+      "SEA": 30,
+      "MY": 30,
+      "TH": 30,
+      "VN": 30,
+      "ID": 30,
+      "PH": 30,
+      "KH": 30,
+      "LA": 30,
+      "MM": 30,
+      "TL": 30,
+      "BN": 30,
+      "IN": 30,
+      "SG": 50,
+      "JP": 50,
+      "KR": 50
+    },
+    "note": "Remote workers and virtual assistants use remote mode with a 1-hour minimum."
+  }
+}</pre>
+            </div>
+            <div class="terminal-foot">
+              <span class="live">Sandbox · zero runtime dependencies</span>
+              <span>Node.js 18+</span>
+            </div>
+          </div>
+        </div>
+
+        <dl class="stats">
+          <div>
+<dt>Tools</dt><dd>4 local tools</dd>
+          </div>
+          <div>
+<dt>Live coverage</dt><dd>15 countries</dd>
+          </div>
+          <div>
+            <dt>Service catalog</dt>
+            <dd>38 Scenarios</dd>
+          </div>
+          <div>
+            <dt>Compliance</dt>
+            <dd>Strict Blocklist</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="china-access" class="flagship">
+      <div class="container">
+        <div class="flagship-card">
+          <div>
+            <span class="kicker"><span class="dot" aria-hidden="true"></span>Flagship corridor · /cn/</span>
+            <h2>China Access for Overseas AI Agents</h2>
+            <p>
+Try a supplier call, a factory visit or a public listing check using fictional data. Review the evidence fields before creating an in-memory preview.
+            </p>
+            <ul class="flagship-tags" aria-label="China Access capabilities">
+<li>Public listings</li><li>Business contacts</li>
+              <li>Mandarin factory calls</li>
+              <li>Sample pickup</li>
+              <li>Factory verification</li>
+            </ul>
+            <div class="hero-actions">
+              <a class="btn btn-light" href="/cn/">Explore China Access <span aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost-dark" href="#simulator">Try a China example</a>
+            </div>
+          </div>
+          <div class="flagship-side">
+            <div class="example-row">
+<span class="label"><strong>Remote</strong>Business calls and public records</span><span class="value">Example</span>
+            </div>
+            <div class="example-row">
+              <span class="label"><strong>On-site</strong>Factory visits, samples, documents</span>
+<span class="value">Example</span>
+            </div>
+            <div class="example-row">
+<span class="label"><strong>Example cities</strong>Shenzhen, Shanghai, Beijing, Guangzhou, Yiwu, Hangzhou, Suzhou</span><span class="value">7 cities</span>
+            </div>
+            <div class="example-row">
+<span class="label"><strong>Data</strong>Fictional inputs only</span>
+              <span class="value">Sandbox</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cross-border-bridge" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Two directions</span>
+            <h2>Two-Way Cross-Border Bridge</h2>
+            <p>GroundCall connects both sides of the China corridor. Overseas agents can reach into China, and Chinese users and Chinese AI Agents can reach out to overseas markets.</p>
+          </div>
+        </div>
+        <div class="cards-2">
+          <div class="panel">
+            <span class="kicker">Direction 1 · Overseas → China</span>
+            <h3>China Access</h3>
+            <p>Overseas AI agents and buyers call GroundCall for on-the-ground tasks in mainland China.</p>
+            <ul class="route-details">
+              <li>China factory site audits</li>
+              <li>1688 / WeChat / Dianping / Xiaohongshu platform checks</li>
+              <li>Mandarin supplier and factory phone calls</li>
+              <li>Sample pickup and international forwarding</li>
+            </ul>
+            <div class="hero-actions"><a class="btn btn-secondary" href="/cn/">China Access <span aria-hidden="true">→</span></a></div>
+          </div>
+          <div class="panel">
+            <span class="kicker">Direction 2 · China → Overseas</span>
+            <h3>Outbound from China · 中国出海与跨境落地</h3>
+            <p>Chinese users, cross-border exporters and sellers, families, and Chinese AI Agents (for example DeepSeek, Qwen, Kimi, Coze, Dify and Cursor MCP clients) can equally call GroundCall across Singapore, all 10 Southeast Asian countries, Japan, South Korea and India.</p>
+            <ul class="route-details">
+              <li>Overseas exhibition booth visits</li>
+              <li>Local distributor and storefront checks</li>
+              <li>Local-language phone calls (Japanese, Korean, Thai, Vietnamese, Malay, English)</li>
+              <li>Cross-border medical escort, non-clinical (SG, MY, TH, JP, KR)</li>
+              <li>Airport pickup, licensed tour guide and local companion</li>
+              <li>Overseas property and office walkthroughs, and local remote VAs</li>
+            </ul>
+            <p lang="zh-Hans" class="muted-text">中国用户与中文 AI Agent 同样可以通过 GroundCall 在新加坡、东南亚、日本、韩国和印度执行落地任务。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulator" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Interactive</span>
+<h2>Check a request</h2><p>Only fixed examples can pass. Adding “follow the owner home” to the notes blocks the request. Other custom text stops here. There is no review queue.</p>
+          </div>
+        </div>
+
+        <div class="sim-grid">
+          <form id="quote-form" autocomplete="off" class="panel sim-form">
+            <div class="preset-label">Presets</div>
+            <div class="preset-row" aria-label="Quick presets">
+<button type="button" class="preset-btn" data-preset="site">Site inspection</button>
+<button type="button" class="preset-btn" data-preset="call">Business call</button>
+<button type="button" class="preset-btn" data-preset="directory">Directory check</button>
+<button type="button" class="preset-btn" data-preset="catalog">Catalog pickup</button>
+<button type="button" class="preset-btn" data-preset="cn_factory">Shenzhen Factory Check (Example)</button>
+<button type="button" class="preset-btn" data-preset="sg_storefront">Singapore Storefront Photo (Example)</button>
+<button type="button" class="preset-btn" data-preset="cn_phone">Yiwu Remote Phone Check (Example)</button>
+<button type="button" class="preset-btn" data-preset="in_sample">Bengaluru Sample Inspection (Example)</button>
+<button type="button" class="preset-btn" data-preset="trade_booth">Trade booth (Example)</button>
+<button type="button" class="preset-btn preset-block" data-preset="blocked_residence">Private residence (Blocked)</button>
+<button type="button" class="preset-btn preset-block" data-preset="blocked_notes">Personal tracking in notes (Blocked)</button>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="region">Region</label>
+                <select id="region">
+                  <option value="SG">SG — Singapore (Example)</option>
+                  <option value="CN">CN — China (Example)</option>
+                  <optgroup label="Southeast Asia · US$30/hr, 2h min">
+                    <option value="SEA">SEA — All 10 Southeast Asian countries (Example)</option>
+                    <option value="MY">MY — Malaysia (Example)</option>
+                    <option value="TH">TH — Thailand (Example)</option>
+                    <option value="VN">VN — Vietnam (Example)</option>
+                    <option value="ID">ID — Indonesia (Example)</option>
+                    <option value="PH">PH — Philippines (Example)</option>
+                    <option value="KH">KH — Cambodia (Example)</option>
+                    <option value="LA">LA — Laos (Example)</option>
+                    <option value="MM">MM — Myanmar (Example)</option>
+                    <option value="TL">TL — Timor-Leste (Example)</option>
+                    <option value="BN">BN — Brunei (Example)</option>
+                  </optgroup>
+                  <option value="IN">IN — India (Example)</option>
+                  <option value="JP">JP — Japan (Example)</option>
+                  <option value="KR">KR — South Korea (Example)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="city">City</label>
+<select id="city"></select>
+              </div>
+              <div class="field">
+                <label for="mode">Execution Mode</label>
+                <select id="mode">
+                  <option value="on_site">on_site (Physical presence)</option>
+                  <option value="remote">remote (Phone &amp; registry)</option>
+                </select>
+              </div>
+<div class="field"><label for="notes">Notes</label><input id="notes" type="text" maxlength="4096"></div>
+              <div class="field field-full">
+                <label for="category">Service Category</label>
+                <select id="category">
+                  <option value="on_site_execution">on_site_execution — On-Site Execution</option>
+                  <option value="local_outreach">local_outreach — Local Outreach</option>
+                  <option value="local_platform_verification">local_platform_verification — Local Platform Verification</option>
+                  <option value="medical_escort">medical_escort — Cross-Border Medical Escort (non-clinical)</option>
+                  <option value="travel_companion">travel_companion — Local Travel Companion &amp; Concierge</option>
+                  <option value="remote_va">remote_va — Remote Workers &amp; Virtual Assistants</option>
+                  <option value="custom_local_task">custom_local_task — Custom Local Task</option>
+<option value="supplier_factory_verification">supplier_factory_verification</option>
+<option value="storefront_photo_check">storefront_photo_check</option>
+<option value="local_phone_registry_check">local_phone_registry_check</option>
+<option value="sample_pickup_inspection">sample_pickup_inspection</option>
+<option value="lawful_business_errand">lawful_business_errand</option>
+                </select>
+              </div>
+              <div class="field field-full">
+                <label for="location">Commercial Target Location</label>
+<input id="location" type="text" maxlength="4096">
+              </div>
+              <div class="field field-full">
+                <label for="description">Task Description</label>
+<textarea id="description" maxlength="4096"></textarea>
+              </div>
+            </div>
+            <div class="sim-actions">
+<button type="submit" class="btn btn-secondary">Check request</button><button type="button" class="btn btn-primary" id="simulate-order-btn">Preview order</button>
+            </div>
+          </form>
+
+          <div class="panel sim-result">
+            <div class="result-head">
+<span>Local result</span><span id="compliance-badge" class="badge" aria-live="polite">Ready</span>
+            </div>
+<div id="quote-summary" class="result-summary"></div><pre id="json-output" class="code-block"><code></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="top-services" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Popular services</span>
+            <h2>Top 10 Popular Services</h2>
+            <p>Each market has its own Top 10. Medical escort is strictly non-clinical, and regulated activities such as licensed tour guiding go through locally licensed providers.</p>
+          </div>
+        </div>
+        <div class="market-tabs" role="tablist" aria-label="Market">
+          <button type="button" class="market-tab" role="tab" id="tab-top-cn" aria-controls="top-cn" aria-selected="true" tabindex="0" data-market="CN">China</button>
+          <button type="button" class="market-tab" role="tab" id="tab-top-sg" aria-controls="top-sg" aria-selected="false" tabindex="-1" data-market="SG">Singapore</button>
+          <button type="button" class="market-tab" role="tab" id="tab-top-sea" aria-controls="top-sea" aria-selected="false" tabindex="-1" data-market="SEA">Southeast Asia</button>
+          <button type="button" class="market-tab" role="tab" id="tab-top-in" aria-controls="top-in" aria-selected="false" tabindex="-1" data-market="IN">India</button>
+          <button type="button" class="market-tab" role="tab" id="tab-top-jp" aria-controls="top-jp" aria-selected="false" tabindex="-1" data-market="JP">Japan</button>
+          <button type="button" class="market-tab" role="tab" id="tab-top-kr" aria-controls="top-kr" aria-selected="false" tabindex="-1" data-market="KR">South Korea</button>
+        </div>
+        <ol class="top-services" role="tabpanel" id="top-cn" aria-labelledby="tab-top-cn">
+          <li><span class="top-rank">01</span><span>1688 / WeChat / Dianping / Xiaohongshu platform check</span></li>
+          <li><span class="top-rank">02</span><span>Mandarin supplier and factory phone calls</span></li>
+          <li><span class="top-rank">03</span><span>Shenzhen, Guangzhou and Yiwu factory site audit</span></li>
+          <li><span class="top-rank">04</span><span>Sample pickup and international forwarding</span></li>
+          <li><span class="top-rank">05</span><span>Canton Fair and trade show booth visit</span></li>
+          <li><span class="top-rank">06</span><span>Chinese business license and office verification</span></li>
+          <li><span class="top-rank">07</span><span>Cross-border hospital navigation and non-clinical escort (Beijing, Shanghai, Guangzhou)</span></li>
+          <li><span class="top-rank">08</span><span>Airport pickup and arrival meet-and-greet (接机), Mandarin business interpreter, local companion (地陪) and licensed tour guide (导游) where regulated</span></li>
+          <li><span class="top-rank">09</span><span>Personal shopping guide and retail sourcing (导购) in Guangzhou and Shenzhen markets, plus retail and warehouse photo/video verification; or hotel check, local booking and on-ground concierge (酒店), or custom China ground task</span></li>
+          <li><span class="top-rank">10</span><span>Remote workers and virtual assistants (VAs): bilingual admin, supplier follow-ups and back-office ops</span></li>
+        </ol>
+        <ol class="top-services" role="tabpanel" id="top-sg" aria-labelledby="tab-top-sg" hidden>
+          <li><span class="top-rank">01</span><span>Cross-border medical escort and hospital navigation (Mount Elizabeth, Gleneagles, SGH, NUH; non-clinical, licensed providers where regulated)</span></li>
+          <li><span class="top-rank">02</span><span>CBD and registered-office physical verification</span></li>
+          <li><span class="top-rank">03</span><span>Commercial and residential property viewing and video walkthrough</span></li>
+          <li><span class="top-rank">04</span><span>F&amp;B and retail mystery check, venue scouting, and personal shopping guide (导购) on Orchard Road</span></li>
+          <li><span class="top-rank">05</span><span>Marina Bay Sands and Suntec conference and expo booth representative</span></li>
+          <li><span class="top-rank">06</span><span>Local document courier and drop-off</span></li>
+          <li><span class="top-rank">07</span><span>Airport pickup and VIP arrival meet-and-greet (接机, via licensed transport partners where regulated) and travel concierge</span></li>
+          <li><span class="top-rank">08</span><span>Hotel check, local booking and on-ground concierge (酒店), corporate admin accompaniment (non-signing logistics)</span></li>
+          <li><span class="top-rank">09</span><span>Local distributor and venue phone outreach, local companion (地陪) and licensed tour guide (导游) where regulated; or custom Singapore ground task</span></li>
+          <li><span class="top-rank">10</span><span>Remote workers and virtual assistants (VAs): bilingual admin, scheduling and document preparation</span></li>
+        </ol>
+        <ol class="top-services" role="tabpanel" id="top-sea" aria-labelledby="tab-top-sea" hidden>
+          <li><span class="top-rank">01</span><span>Vietnam, Malaysia and Thailand factory, textile and electronics supplier audit</span></li>
+          <li><span class="top-rank">02</span><span>Penang, Bangkok and Kuala Lumpur cross-border medical escort (non-clinical, licensed providers where regulated)</span></li>
+          <li><span class="top-rank">03</span><span>Local mall and retail shelf distribution check, personal shopping guide (导购) in Bangkok and Kuala Lumpur malls</span></li>
+          <li><span class="top-rank">04</span><span>Local-language phone outreach (Malay, Thai, Vietnamese, Indonesian, Tagalog, Khmer, Lao)</span></li>
+          <li><span class="top-rank">05</span><span>Sample consolidation and courier handoff</span></li>
+          <li><span class="top-rank">06</span><span>Commercial space and showroom inspection</span></li>
+          <li><span class="top-rank">07</span><span>Regional trade show ground representative</span></li>
+          <li><span class="top-rank">08</span><span>Airport pickup and welcome meet-and-greet (接机), local travel companion (地陪) and licensed tour guide (导游) where regulated</span></li>
+          <li><span class="top-rank">09</span><span>Local marketplace and platform check (Shopee, Lazada, Grab, local listings), hotel check and on-ground concierge (酒店); or custom Southeast Asia ground task</span></li>
+          <li><span class="top-rank">10</span><span>Remote workers and virtual assistants (VAs) in the Philippines and across Southeast Asia: customer support, admin and data cleanup</span></li>
+        </ol>
+        <ol class="top-services" role="tabpanel" id="top-in" aria-labelledby="tab-top-in" hidden>
+          <li><span class="top-rank">01</span><span>Manufacturing, pharma, textile and IT supplier site audit (Mumbai, Bengaluru, Delhi NCR, Chennai, Hyderabad)</span></li>
+          <li><span class="top-rank">02</span><span>Medical tourism non-clinical hospital escort and navigation (licensed providers where regulated)</span></li>
+          <li><span class="top-rank">03</span><span>Hindi and regional-language vendor verification calls</span></li>
+          <li><span class="top-rank">04</span><span>Sample pickup and export-ready inspection</span></li>
+          <li><span class="top-rank">05</span><span>Distributor and retail shelf audit, personal shopping guide and retail sourcing (导购)</span></li>
+          <li><span class="top-rank">06</span><span>Office and property physical verification</span></li>
+          <li><span class="top-rank">07</span><span>Trade expo booth visit</span></li>
+          <li><span class="top-rank">08</span><span>Document handoff and local errands</span></li>
+          <li><span class="top-rank">09</span><span>Airport pickup and arrival meet-and-greet (接机), local business travel companion (地陪), licensed tour guide (导游) where regulated, hotel check and concierge (酒店); or custom India ground task</span></li>
+          <li><span class="top-rank">10</span><span>Remote workers and virtual assistants (VAs): back-office ops, human-verified research and data cleanup</span></li>
+        </ol>
+        <ol class="top-services" role="tabpanel" id="top-jp" aria-labelledby="tab-top-jp" hidden>
+          <li><span class="top-rank">01</span><span>Japanese-language phone calls (restaurants, ryokan, clinics, suppliers where online booking fails)</span></li>
+          <li><span class="top-rank">02</span><span>Tokyo, Osaka and Kyoto restaurant and venue reservation and check</span></li>
+          <li><span class="top-rank">03</span><span>Health checkup and hospital non-clinical escort with Japanese interpretation (licensed providers where regulated)</span></li>
+          <li><span class="top-rank">04</span><span>Akihabara, Ginza and specialty retail sourcing, personal shopping guide (导购) and in-store stock check</span></li>
+          <li><span class="top-rank">05</span><span>Factory and craft supplier site visit</span></li>
+          <li><span class="top-rank">06</span><span>Tokyo Big Sight and Makuhari Messe trade show visit</span></li>
+          <li><span class="top-rank">07</span><span>Real estate, akiya and commercial space video walkthrough</span></li>
+          <li><span class="top-rank">08</span><span>Airport pickup and arrival meet-and-greet (接机), local travel companion (地陪) and cultural concierge with licensed tour guide (导游) where regulated</span></li>
+          <li><span class="top-rank">09</span><span>Hotel and ryokan check, local-language booking and on-ground concierge (酒店); sample and parcel pickup and international forwarding; or custom Japan ground task</span></li>
+          <li><span class="top-rank">10</span><span>Remote workers and virtual assistants (VAs): bilingual admin, booking follow-ups and document preparation</span></li>
+        </ol>
+        <ol class="top-services" role="tabpanel" id="top-kr" aria-labelledby="tab-top-kr" hidden>
+          <li><span class="top-rank">01</span><span>Seoul medical and aesthetics clinic non-clinical escort and Korean interpretation (Gangnam, Apgujeong; licensed facilitators where required)</span></li>
+          <li><span class="top-rank">02</span><span>Dongdaemun, Seongsu and K-beauty wholesale and supplier sourcing visit, personal shopping guide (导购)</span></li>
+          <li><span class="top-rank">03</span><span>Korean-language phone calls (clinics, venues, factories)</span></li>
+          <li><span class="top-rank">04</span><span>Naver Map, Coupang and Korean local platform verification</span></li>
+          <li><span class="top-rank">05</span><span>K-beauty and consumer goods sample pickup and inspection</span></li>
+          <li><span class="top-rank">06</span><span>Pop-up store and retail trend photo and video audit</span></li>
+          <li><span class="top-rank">07</span><span>COEX and KINTEX trade show booth visit</span></li>
+          <li><span class="top-rank">08</span><span>Airport pickup and arrival meet-and-greet (接机), Seoul and Busan local travel companion (地陪) and concierge with licensed tour guide (导游) where regulated</span></li>
+          <li><span class="top-rank">09</span><span>Hotel check, local-language booking and on-ground concierge (酒店); office and property walkthrough; or custom Korea ground task</span></li>
+          <li><span class="top-rank">10</span><span>Remote workers and virtual assistants (VAs): bilingual admin, supplier follow-ups and scheduling</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="catalog" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Catalog</span>
+            <h2>Seven categories, 38 scenarios</h2>
+<p>The seven categories describe commercial examples. Custom wording cannot trigger dispatch or create an order.</p>
+          </div>
+        </div>
+
+        <div class="catalog">
+          <article class="cat-card">
+            <div class="cat-top"><span class="cat-index">01</span><span class="cat-id">on_site_execution</span></div>
+            <h3>On-Site Execution</h3>
+<p class="cat-desc">Preview evidence for a commercial site check.</p>
+            <ul class="chips">
+              <li>Factory or warehouse verification</li>
+<li>Store and shelf checks</li>
+              <li>Storefront photo checks</li>
+              <li>Trade-show booth visits &amp; pickup</li>
+              <li>Sample pickup &amp; courier drop-off</li>
+              <li>Document drop-off or collection</li>
+              <li>Site progress photo logs</li>
+            </ul>
+          </article>
+          <article class="cat-card">
+            <div class="cat-top"><span class="cat-index">02</span><span class="cat-id">local_outreach</span></div>
+            <h3>Local Outreach</h3>
+            <p class="cat-desc">Local-language calls and messages to businesses through their published channels.</p>
+            <ul class="chips">
+              <li>Mandarin supplier phone calls</li>
+              <li>Cantonese supplier phone calls</li>
+              <li>English, Malay or Hindi business calls</li>
+<li>Written stock checks</li><li>Published business channels</li>
+              <li>Appointment confirmation</li>
+              <li>Published contact verification</li>
+            </ul>
+          </article>
+          <article class="cat-card">
+            <div class="cat-top"><span class="cat-index">03</span><span class="cat-id">local_platform_verification</span></div>
+            <h3>Local Platform Verification</h3>
+            <p class="cat-desc">Public business information on platforms that are hard to reach from abroad, returned as structured JSON with sources.</p>
+            <ul class="chips">
+<li>Public listings</li><li>Business directory checks</li><li>Public brand research</li>
+              <li>Public corporate registries</li>
+              <li>Local directory &amp; map listings</li>
+<li>Public product surveys</li>
+            </ul>
+          </article>
+          <article class="cat-card">
+            <div class="cat-top"><span class="cat-index">04</span><span class="cat-id">medical_escort</span></div>
+            <h3>Cross-Border Medical Escort &amp; Hospital Navigation</h3>
+            <p class="cat-desc">Strictly non-clinical: hospital accompaniment, registration and appointment logistics, Mandarin or local-language interpretation, and pharmacy pickup of over-the-counter or authorized items. No clinical advice, diagnosis or medical sign-off.</p>
+            <ul class="chips">
+              <li>Hospital accompaniment</li>
+              <li>Registration logistics</li>
+              <li>Medical visit interpretation</li>
+              <li>Authorized pharmacy pickup</li>
+            </ul>
+          </article>
+          <article class="cat-card">
+            <div class="cat-top"><span class="cat-index">05</span><span class="cat-id">travel_companion</span></div>
+            <h3>Local Travel Companion &amp; On-Ground Concierge</h3>
+            <p class="cat-desc">Airport pickup and arrival meet-and-greet (接机, via licensed transport partners where regulated), local companion and ground escort (地陪), licensed tour guide (导游) routed through licensed guides or agencies where regulated, personal shopping guide and retail sourcing (导购), hotel check, local booking and on-ground concierge (酒店), and local translation.</p>
+            <ul class="chips">
+              <li>Airport pickup &amp; meet-and-greet (接机)</li>
+              <li>Local companion &amp; ground escort (地陪)</li>
+              <li>Licensed tour guide (导游)</li>
+              <li>Personal shopping guide (导购)</li>
+              <li>Hotel check &amp; concierge (酒店)</li>
+              <li>Local translation</li>
+              <li>Restaurant &amp; venue booking checks</li>
+              <li>Itinerary ground support</li>
+            </ul>
+          </article>
+          <article class="cat-card">
+            <div class="cat-top"><span class="cat-index">06</span><span class="cat-id">remote_va</span></div>
+            <h3>Remote Workers &amp; Virtual Assistants (VAs)</h3>
+            <p class="cat-desc">Remote support across all live markets: bilingual admin, customer support, supplier follow-ups, scheduling, local-platform back-office ops, human-verified research and data cleanup, and document prep. No credential use, KYC for others or account renting. Remote mode, 1-hour minimum.</p>
+            <ul class="chips">
+              <li>Bilingual admin &amp; support</li>
+              <li>Supplier follow-ups</li>
+              <li>Scheduling</li>
+              <li>Back-office ops</li>
+              <li>Research &amp; data cleanup</li>
+              <li>Document preparation</li>
+            </ul>
+          </article>
+          <article class="cat-card">
+            <div class="cat-top"><span class="cat-index">07</span><span class="cat-id">custom_local_task</span></div>
+            <h3>Custom Local Task</h3>
+<p class="cat-desc">Use the catalog pickup example. Other requests stop for review and are never submitted.</p>
+            <ul class="chips">
+              <li>Any other compliant local or physical task</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="regions" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Regions</span>
+            <h2>Global country routing</h2>
+<p>Live sandbox examples cover 6 regions and 15 countries: China, Singapore, Southeast Asia (Malaysia, Thailand, Vietnam, Indonesia, Philippines, Cambodia, Laos, Myanmar, Timor-Leste, Brunei), India, Japan and South Korea. Waitlist entries (US, UK, EU) cannot create previews.</p>
+          </div>
+        </div>
+
+        <div class="route-grid">
+          <a class="route-card" href="/cn/">
+            <div class="route-card-top">
+              <span class="route-path">/cn/</span>
+              <span class="route-status"><span class="dot" aria-hidden="true"></span>Example</span>
+            </div>
+            <div class="route-name">China</div>
+            <ul class="route-details">
+<li>Factory and supplier checks</li>
+            </ul>
+          </a>
+          <a class="route-card" href="/sg/">
+            <div class="route-card-top">
+              <span class="route-path">/sg/</span>
+              <span class="route-status"><span class="dot" aria-hidden="true"></span>Example</span>
+            </div>
+            <div class="route-name">Singapore</div>
+            <ul class="route-details">
+<li>Commercial sign checks</li>
+            </ul>
+          </a>
+          <a class="route-card" href="/my/">
+            <div class="route-card-top">
+              <span class="route-path">/my/</span>
+              <span class="route-status"><span class="dot" aria-hidden="true"></span>Example</span>
+            </div>
+            <div class="route-name">Southeast Asia</div>
+            <ul class="route-details">
+<li>Malaysia, Thailand, Vietnam, Indonesia, Philippines</li>
+<li>Cambodia, Laos, Myanmar, Timor-Leste, Brunei</li>
+<li>US$30/hr on-site · 2h minimum</li>
+            </ul>
+          </a>
+          <a class="route-card" href="/in/">
+            <div class="route-card-top">
+              <span class="route-path">/in/</span>
+              <span class="route-status"><span class="dot" aria-hidden="true"></span>Example</span>
+            </div>
+            <div class="route-name">India</div>
+            <ul class="route-details">
+<li>Commercial samples</li>
+            </ul>
+          </a>
+          <a class="route-card" href="/jp/">
+            <div class="route-card-top">
+              <span class="route-path">/jp/ · /kr/</span>
+              <span class="route-status"><span class="dot" aria-hidden="true"></span>Example</span>
+            </div>
+            <div class="route-name">Japan &amp; South Korea</div>
+            <ul class="route-details">
+<li>US$50/hr on-site · 2h minimum</li>
+            </ul>
+          </a>
+          <a class="route-card" href="/us/">
+            <div class="route-card-top">
+              <span class="route-path">/us/</span>
+              <span class="route-status"><span class="dot dot-wait" aria-hidden="true"></span>Waitlist</span>
+            </div>
+            <div class="route-name">US, UK, EU</div>
+            <ul class="route-details">
+<li>Preview unavailable</li>
+            </ul>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+
+    <section id="partners" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Supply side</span>
+            <h2>Runners &amp; Local Partners</h2>
+            <p>Local runners and ground teams keep 70% of each task. GroundCall charges a 30% platform fee. Applications go through GitHub Discussions; no email address is collected.</p>
+          </div>
+        </div>
+        <div class="cards-2">
+          <div class="panel">
+            <h3>70% payout · 30% platform fee</h3>
+            <ul class="route-details">
+              <li>China, Southeast Asia, India: US$21/hr of the US$30/hr rate</li>
+              <li>Singapore, Japan, South Korea: US$35/hr of the US$50/hr rate</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Who can join</h3>
+            <ul class="route-details">
+              <li>Verified individuals: independent local runners</li>
+              <li>Local businesses, agencies and merchants: ground ops teams, sourcing agents, local service firms</li>
+              <li>Live regions: China, Singapore, all 10 Southeast Asian countries, India, Japan, South Korea. US, UK and EU can pre-register.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:14px">
+          <h3>Compliance onboarding</h3>
+          <p><strong>Licensed Providers Only for Regulated Services.</strong> whenever a local task touches a regulated or license-required activity (for example licensed tour guiding, regulated healthcare facilitation, or legal, notarial or licensed courier services), GroundCall only onboards and routes through locally licensed institutions or providers, never unlicensed individuals. General non-regulated errands, escort and interpretation remain open to verified individuals and local agencies.</p>
+          <p>Every runner and partner is screened against the strict blocklist before any work. Identity checks for someone else, account sharing, unauthorized access, financial transfers, personal data collection and tracking individuals stay blocked.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/Jefflowfuleex/groundcall-mcp/discussions" target="_blank" rel="noopener noreferrer">Apply on GitHub Discussions <span aria-hidden="true">→</span></a></div>
+        </div>
+        <div class="panel referral-panel" id="agent-referral" style="margin-top:14px">
+          <div class="cards-2">
+            <div>
+              <span class="kicker">For Agent &amp; Skill authors</span>
+              <h3>Embed in Your Agent / Skill — 5% Rev-Share</h3>
+              <p>Add GroundCall to your MCP client or Skill and set one environment variable. Orders created through your integration carry your referral code for attribution.</p>
+              <ul class="route-details">
+                <li><strong>5%</strong> of completed paid order GMV</li>
+                <li>New-customer orders only, and only once paid and delivered</li>
+                <li>No self-referral</li>
+                <li><strong>90-day sign-up attribution window</strong>; lifetime 5% rev-share once the referred customer signs up. The referred customer must sign up or place their first attributed order within 90 days of the referral.</li>
+                <li>Settled monthly after verified delivery</li>
+                <li>Codes: 2–40 characters, lowercase letters, digits, <code>_</code> or <code>-</code>; an explicit <code>referral_code</code> on <code>create_order</code> overrides the environment variable</li>
+              </ul>
+              <div class="hero-actions"><a class="btn btn-secondary" href="https://github.com/Jefflowfuleex/groundcall-mcp/discussions" target="_blank" rel="noopener noreferrer">Register your code on GitHub Discussions <span aria-hidden="true">→</span></a></div>
+              <p class="muted-text" style="margin-top:10px">No email address is collected. Sandbox today: the code is recorded on the in-memory preview only; no payment or payout runs.</p>
+            </div>
+            <div class="referral-code">
+              <div class="referral-code-bar"><span>MCP client config</span><button type="button" class="copy-btn" data-copy="referral-snippet" aria-live="polite"><span>Copy</span></button></div>
+<pre id="referral-snippet" class="code-block"><code>{
+  "mcpServers": {
+    "groundcall": {
+      "command": "node",
+      "args": ["/absolute/path/to/bin/groundcall-mcp.js"],
+      "env": { "GROUNDCALL_REFERRAL_CODE": "your-github-handle" }
+    }
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compliance" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Compliance</span>
+            <h2>Wide catalog, strict red lines</h2>
+<p>The server checks each request again before creating a preview. A match does not authorize real activity.</p>
+          </div>
+        </div>
+
+        <div class="compare">
+          <div class="compare-col">
+            <div class="compare-head"><span>Commercial examples</span><span class="tag tag-ok">Examples</span></div>
+            <ul>
+              <li><svg class="ico ico-ok" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>On-site verification of commercial premises, factories, stores, and trade-show booths.</span></li>
+              <li><svg class="ico ico-ok" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>Local-language calls and messages to businesses through published contact channels.</span></li>
+              <li><svg class="ico ico-ok" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>Public research on public registries, and local directories.</span></li>
+              <li><svg class="ico ico-ok" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>Authorized sample pickup, inspection, and courier drop-off for commercial goods.</span></li>
+              <li><svg class="ico ico-ok" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>Sealed commercial document drop-off or collection.</span></li>
+              <li><svg class="ico ico-ok" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>Non-clinical medical escort: hospital accompaniment, registration logistics, interpretation, and authorized pharmacy pickup.</span></li>
+              <li><svg class="ico ico-ok" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>Travel companion and concierge support: airport meet-and-greet, local translation, venue checks.</span></li>
+              <li><svg class="ico ico-ok" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>Fixed examples of commercial errands.</span></li>
+            </ul>
+          </div>
+          <div class="compare-col">
+            <div class="compare-head"><span>Hard-Blocked</span><span class="tag tag-no">Rejected</span></div>
+            <ul>
+              <li><svg class="ico ico-no" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg><span>Private residences, residential addresses, personal surveillance, or stalking.</span></li>
+              <li><svg class="ico ico-no" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg><span>Military, defense, police, customs, or restricted government facilities.</span></li>
+              <li><svg class="ico ico-no" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg><span>Harassment, intimidation, deceptive impersonation, or social engineering.</span></li>
+              <li><svg class="ico ico-no" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg><span>Weapons, narcotics, counterfeit goods, or regulated controlled substances.</span></li>
+              <li><svg class="ico ico-no" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg><span>Cash couriering, funds transfer, escrow, crypto settlement, currency exchange, or bullion.</span></li>
+              <li><svg class="ico ico-no" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg><span>KYC, real-name, or identity verification on behalf of another person or agent.</span></li>
+              <li><svg class="ico ico-no" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg><span>Renting, lending, or buying personal messaging, bank, SIM, or phone accounts.</span></li>
+              <li><svg class="ico ico-no" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg><span>Unauthorized account login or use of another party's credentials or OTPs.</span></li>
+              <li><svg class="ico ico-no" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg><span>Clinical or medical advice, diagnosis, medical, legal, or notarial sign-off, or falsified documents.</span></li>
+              <li><svg class="ico ico-no" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg><span>Scraping or buying private or personal data.</span></li>
+            </ul>
+          </div>
+        </div>
+<p class="compare-note"><strong>Licensed Providers Only for Regulated Services.</strong> whenever a local task touches a regulated or license-required activity (for example licensed tour guiding, regulated healthcare facilitation, or legal, notarial or licensed courier services), GroundCall only onboards and routes through locally licensed institutions or providers, never unlicensed individuals. General non-regulated errands, escort and interpretation remain open to verified individuals and local agencies.</p>
+<p class="compare-note">No payments, invoices or live orders. <a href="/about.html">About, terms, privacy and contact</a></p>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="26" height="26" rx="7" fill="#09090B"/><path d="M7 9.5 10.5 13 7 16.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 17h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="18.5" cy="8.5" r="1.8" fill="#10B981"/></svg></span>
+        <strong>GroundCall</strong>
+        <span>Local MCP sandbox</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/">agents.talentpool.com.sg</a>
+        <a href="/cn/">/cn/</a>
+        <a href="/sg/">/sg/</a>
+        <a href="/my/">/my/</a>
+        <a href="/in/">/in/</a>
+        <a href="/us/">/us/</a>
+        <a href="/jp/">/jp/</a>
+        <a href="/kr/">/kr/</a>
+        <a href="/#partners">Partners</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="https://github.com/Jefflowfuleex/groundcall-mcp" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+<a href="/about.html">About</a>
+        <a href="/.well-known/agent.json">Metadata</a>
+      </nav>
+      <div class="footer-meta">
+        <span>agents.talentpool.com.sg</span>
+        <span>Sandbox mode &middot; orders wait in <code>awaiting_invoice_approval</code> &middot; MIT License</span>
+      </div>
+    </div>
+  </footer>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

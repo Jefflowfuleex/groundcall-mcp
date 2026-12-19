@@ -1,3 +1,4 @@
+import { readLegacy } from "./legacy.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { once } from "node:events";
@@ -5,9 +6,9 @@ import { readFileSync, existsSync } from "node:fs";
 import { startCatalog } from "../src/local-a2a.js";
 import { TASK_CATEGORY_IDS, REGIONS, TOOLS } from "../src/index.js";
 
-const read = path => readFileSync(new URL("../docs/" + path, import.meta.url), "utf8");
+const read = path => readLegacy("docs", path);
 
-test("static metadata names only real MCP tools and existing routes", () => {
+test("Historical snapshot: static metadata names only real MCP tools and existing routes", () => {
   const meta = JSON.parse(read(".well-known/agent.json"));
   assert.deepEqual(meta.tools, TOOLS.map(t => t.name));
   for (const entry of Object.values(REGIONS)) {
@@ -29,7 +30,7 @@ test("loopback discovery points to an actual read-only SendMessage endpoint", as
   const res = await fetch(root + "/.well-known/agent-card.json");
   assert.equal(res.status, 200);
   const card = await res.json();
-  const example = JSON.parse(read(".well-known/agent-card.json"));
+  const example = JSON.parse(readFileSync(new URL("../src/local-agent-card.json", import.meta.url), "utf8"));
   assert.equal(example.supportedInterfaces[0].url, "http://127.0.0.1:47831/a2a");
   example.supportedInterfaces[0].url = root + "/a2a";
   assert.deepEqual(card, example);
